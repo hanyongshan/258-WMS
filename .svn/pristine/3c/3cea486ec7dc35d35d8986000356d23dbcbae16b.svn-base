@@ -1,0 +1,170 @@
+<!-- 用户编辑弹窗 -->
+<template>
+  <el-dialog
+    width="1400px"
+    title="检索"
+    :lock-scroll="false"
+    @update:visible="updateVisible"
+    :visible="visible"
+    :close-on-click-modal="false"
+    v-dialog-resizable
+    v-dialog-set-top
+    v-dialog-movable="moveOut"
+  >
+    <el-form
+      :model="where"
+      label-width="100px"
+      class="ele-form-search"
+      @keyup.enter.native="reload"
+      @submit.native.prevent
+    >
+      <el-row :gutter="15">
+        <el-col :md="6" :sm="12">
+          <el-form-item label="单据状态:">
+            <el-select v-model="where.zt" placeholder="单据状态" class="ele-fluid" :clearable="false">
+              <el-option label="审核" :value="1" />
+              <el-option label="未审核" :value="0" />
+              <el-option label="全部" :value="2" />
+            </el-select>
+          </el-form-item>
+        </el-col>
+        <el-col :md="6" :sm="12">
+          <el-form-item label="单据编号:">
+            <el-input clearable v-model="where.dh" placeholder="请输入" />
+          </el-form-item>
+        </el-col>
+        <el-col :md="6" :sm="12">
+          <el-form-item label="单据类型:">
+            <djlx-select v-model="where.djlx" ></djlx-select>
+          </el-form-item>
+        </el-col>
+        </el-row>
+       <el-row :gutter="15">
+        <el-col :md="6" :sm="12">
+          <el-form-item label="物料编号:">
+            <el-input clearable v-model="where.cpbh" placeholder="请输入" />
+          </el-form-item>
+        </el-col>
+        <el-col :md="6" :sm="12">
+          <el-form-item label="物料名称:">
+            <el-input clearable v-model="where.cpmc" placeholder="请输入" />
+          </el-form-item>
+        </el-col>
+          <el-col :md="6" :sm="12">
+          <el-form-item label="客户:">
+            <el-input clearable v-model="where.cpgg1" placeholder="请输入" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row :gutter="15">
+        <el-col :md="6" :sm="12">
+          <el-form-item label="批号:">
+            <el-input clearable v-model="where.lpxx" placeholder="请输入" />
+          </el-form-item>
+        </el-col>
+        <el-col :md="6" :sm="12">
+          <el-form-item label="托盘编号:">
+            <el-input clearable v-model="where.tpbh" placeholder="请输入" />
+          </el-form-item>
+        </el-col>
+        <el-col :md="6" :sm="12">
+          <el-form-item label="库位号:">
+            <el-input clearable v-model="where.kwbh" placeholder="请输入" />
+          </el-form-item>
+        </el-col>
+      </el-row>
+      <el-row :gutter="15">
+        <el-col :md="12">
+          <el-form-item label="日期:">
+            <el-date-picker
+              v-model="where.rq"
+              value-format="yyyy-MM-dd"
+              type="daterange"
+              unlink-panels
+              range-separator="至"
+              start-placeholder="开始日期"
+              end-placeholder="结束日期"
+              class="ele-fluid"
+              :clearable="false"
+            />
+          </el-form-item>
+        </el-col>
+        <el-col :md="12">
+          <el-form-item label="完成时间:">
+            <el-date-picker
+                v-model="where.wcsj"
+                suffix-icon="el-icon-date"
+                type="datetimerange"
+                range-separator="至"
+                start-placeholder="开始时间"
+                end-placeholder="结束时间"
+                value-format="yyyy-MM-dd HH:mm:ss"
+                :clearable="true"
+              ></el-date-picker>
+          </el-form-item>
+        </el-col>
+      </el-row>
+    </el-form>
+    <div slot="footer" class>
+      <el-button type="primary" icon="el-icon-search" class="ele-btn-icon" @click="reload">查询</el-button>
+      <el-button @click="reset">重置</el-button>
+      <el-button @click="updateVisible(false)">取消</el-button>
+    </div>
+  </el-dialog>
+</template>
+
+
+<script>
+import DjlxSelect from '@/skcomponents/zldjlx-select.vue';
+export default {
+  name: "CPZYZLQDSEARCH",
+  components: { DjlxSelect },
+  props: {
+    // 弹窗是否打开
+    visible: Boolean,
+  },
+  data() {
+    return {
+      // visible: false,
+      moveOut: true,
+      where: { rq: undefined, zt: 2,},
+      currpage :1,
+    };
+  },
+  watch: { where: {
+        handler: function() {
+           this.currpage = 1
+        },
+
+      }},
+  created() {
+      this.initrq()
+  },
+  methods: {
+    /* 保存编辑 */
+    /* 刷新表格 */
+    reload() {
+      this.$emit('search', this.where, this.currpage );
+      this.updateVisible(false)
+    },
+    /* 重置搜索 */
+    reset() {
+      this.where = {};
+      this.initrq()
+    },
+    /* 更新visible */
+    updateVisible(value) {
+      this.where = {}
+      this.initrq()
+      this.$emit("update:visible", value)
+    },
+    initrq()
+    {
+       this.where.rq = [this.$util.toDateString(new Date(), "yyyy-MM-dd"), this.$util.toDateString(new Date(), "yyyy-MM-dd")]
+    },
+  },
+};
+</script>
+
+<style scoped>
+</style>

@@ -1,0 +1,16 @@
+{
+  "id": "4690860",
+  "name": "test",
+  "font_family": "element-icons",
+  "css_prefix_text": "el-icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "34113355",
+      "name": "立体库nor",
+      "font_class": "litikunor",
+      "unicode": "e6d1",
+      "unicode_decimal": 59089
+    }
+  ]
+}

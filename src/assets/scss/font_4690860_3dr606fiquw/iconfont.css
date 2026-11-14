@@ -1,0 +1,19 @@
+@font-face {
+  font-family: "element-icons"; /* Project id 4690860 */
+  src: url('iconfont.woff2?t=1726906250971') format('woff2'),
+       url('iconfont.woff?t=1726906250971') format('woff'),
+       url('iconfont.ttf?t=1726906250971') format('truetype');
+}
+
+.element-icons {
+  font-family: "element-icons" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.el-icon-litikunor:before {
+  content: "\e6d1";
+}
+

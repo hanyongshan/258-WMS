@@ -1,0 +1,18 @@
+import axios from '@/utils/request';
+
+
+/**
+ * 查询集合
+ * @param params 查询条件
+ */
+ export async function listWMSlog(data) {
+  const res = await axios.post('/wms/servlet/server/wmslog/getlist', data,
+  {headers: {
+    'class':'2023',
+    'method':'0'
+  }});
+  if (res.data.code === 0) {
+    return res.data.data;
+  }
+  return Promise.reject(new Error(res.data.message));
+}

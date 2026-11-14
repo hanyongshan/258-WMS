@@ -1,0 +1,16 @@
+{
+  "id": "4690860",
+  "name": "test",
+  "font_family": "element-icons",
+  "css_prefix_text": "el-icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "40749463",
+      "name": "数据进度",
+      "font_class": "a-shujuleixianxingtubiaoyi617_shujujindu",
+      "unicode": "e60a",
+      "unicode_decimal": 58890
+    }
+  ]
+}

@@ -1,0 +1,741 @@
+<template>
+  <div>
+    <div class="ele-body" style="padding-bottom: 0px">
+      <el-card shadow="never" body-style="padding: 22px 22px 0 22px;">
+        <el-form ref="form" :model="form" label-width="100px" label-position="center" custom-class="ele-dialog-form"
+          :rules="rules" @submit.native.prevent>
+          <el-row :gutter="15">
+            <el-col :span="12">
+              <el-form-item label="条形码" prop="txm">
+                <el-input clearable v-model="form.txm" type="email" :disabled="false"
+                  @keydown.enter.native="carriageReturn($event)" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="6">
+              <el-form-item label="物料信息" prop="cpbh">
+                <el-input v-model="form.cpbh" :disabled="true" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="6">
+              <cpxx-select @change="setMXcpxx" ref="cpxx"></cpxx-select>
+            </el-col>
+          </el-row>
+          <el-row :gutter="15">
+            <el-col :span="8">
+              <el-form-item label="批号:" prop="lpxx">
+                <el-input clearable v-model="form.lpxx" placeholder="请输入批号" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="8">
+              <el-form-item label="炉批号:" prop="lph">
+                <el-input clearable v-model="form.lph" placeholder="请输入炉批号" />
+              </el-form-item>
+            </el-col>
+            <el-col :span="8">
+              <el-form-item label="箱号:" prop="xh">
+                <el-input clearable v-model="form.xh" placeholder="请输入箱号" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <el-row :gutter="15">
+            <el-col :sm="8">
+              <el-form-item label="工厂:" prop="gc">
+                <!-- <el-input clearable v-model="form.gc" placeholder="请输入工厂" /> -->
+                <scgc-select v-model="form.gc"></scgc-select>
+              </el-form-item>
+            </el-col>
+            <el-col :sm="4">
+              <el-form-item prop="ywbq">
+                <el-checkbox v-model="form.ywbq">有无标签</el-checkbox>
+              </el-form-item>
+            </el-col>
+            <el-col :sm="4">
+              <el-form-item prop="ywbg">
+                <el-checkbox v-model="form.ywbg">有无发货报告</el-checkbox>
+              </el-form-item>
+            </el-col>
+            <el-col :sm="8">
+              <el-form-item label="备注:" prop="bz">
+                <el-input clearable v-model="form.bz" placeholder="请输入备注" />
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <el-row :gutter="2">
+            <el-col :span="12">
+              <ele-pro-table :datasource="yzrData" :columns="zrxxColumns" sub-title="新装入的物料信息" :need-page="false"
+                :toolkit="[]" highlight-current-row height="200px" size="mini" @update:current="yzrcurrentChange">
+                <template slot="toolkit">
+                  <el-checkbox v-model="form.ptjc">配套检查</el-checkbox>
+                  <el-checkbox v-model="form.zdzr">自动装入</el-checkbox>
+                  <el-input v-model="form.frsl" placeholder="放入数量" :style="{ width: '90px', paddingRight: '10px' }"
+                    oninput="value=value.replace(/[^0-9.]/g,'')" clearable />
+                  <el-button type="primary" size="small" @click="handleAttributeAdd"
+                    :disabled="form.cpbh === undefined || form.frsl === undefined || form.frsl === '' || form.frsl === null">装入
+                  </el-button>
+                  <el-button type="danger" size="small" @click="handleAttributeRemove" :disabled="yzrData.length === 0">删除
+                  </el-button>
+                </template>
+              </ele-pro-table>
+            </el-col>
+            <el-col :span="12">
+              <ele-pro-table :datasource="kwykcxxData" :columns="kwkcColumns" sub-title="库位原库存信息" :need-page="false"
+                :toolkit="[]" highlight-current-row height="220px" size="mini"></ele-pro-table>
+            </el-col>
+          </el-row>
+          <el-row :gutter="20">
+            <el-col :span="20">
+              <ele-pro-table :datasource="handletqkrkw" :columns="kwxxColumns" sub-title="库位提取" :need-page="true"
+                :toolkit="[]" highlight-current-row height="220px" ref="kwtqtable" @done="done" size="mini"
+                @update:current="krkwxxcurrentChange">
+                <template slot="toolkit">
+                  <el-select v-model="form.ceng" placeholder="层号" multiple clearable
+                    :style="{ width: '250px', paddingRight: '10px' }">
+                    <el-option v-for="item in cengOptions" :key="item" :value="item" :label="item" />
+                  </el-select>
+                  <el-select v-model="form.pai" placeholder="排号" multiple clearable
+                    :style="{ width: '250px', paddingRight: '10px' }">
+                    <el-option v-for="item in paiOptions" :key="item.dm" :value="item.dm" :label="item.mc" />
+                  </el-select>
+                  <el-input v-model="form.kwbh" placeholder="库位编号" :style="{ width: '150px', paddingRight: '10px' }"
+                    :clearable="true" />
+                  <el-input v-model="form.cxtp" placeholder="托盘号" :style="{ width: '150px', paddingRight: '10px' }"
+                    :clearable="true" />
+                  <el-select v-model="form.kwzt" :style="{ width: '200px', paddingRight: '10px' }" placeholder="筛选库位">
+                    <el-option v-for="state in kwztOptions" :key="state.dm" :value="state.dm" :label="state.mc" />
+                  </el-select>
+                  <el-select v-model="form.kwlx" :style="{ width: '110px' }" placeholder="库位类型">
+                    <el-option v-for="state in kwlxOptions" :key="state.dm" :value="state.dm" :label="state.mc" />
+                  </el-select>
+                </template>
+              </ele-pro-table>
+            </el-col>
+            <el-col :span="3">
+              <el-row :style="{ paddingTop: '10px' }">
+                <el-col :span="3">
+                  <el-button type="primary" @click="cliktqkrkw" :style="{ width: '130px', height: '35px' }">提取可入库位
+                  </el-button>
+                </el-col>
+              </el-row>
+              <el-row :style="{ paddingTop: '10px' }">
+                <el-col :span="3">
+                  <el-form-item label-width="0">
+                    <crkk-select v-model="form.entrance" :style="{ width: '130px', height: '35px' }"></crkk-select>
+                  </el-form-item>
+                </el-col>
+              </el-row>
+              <el-row :style="{ paddingTop: '10px' }">
+                <el-col :span="3">
+                  <el-button type="warning" @click="takeOutPallete" :style="{ width: '130px', height: '35px' }"
+                    :disabled="!this.form.kwxxrow">取出托盘</el-button>
+                </el-col>
+              </el-row>
+              <el-row :style="{ paddingTop: '10px' }">
+                <el-col :span="3">
+                  <el-form-item label-width="15px" label=" " prop="tpbh">
+                    <el-input v-model="form.tpbh" placeholder="托盘号" :style="{ width: '115px' }" />
+                  </el-form-item>
+                </el-col>
+              </el-row>
+            </el-col>
+          </el-row>
+
+          <div class="ele-bottom-tool">
+            <div class="ele-bottom-tool-actions">
+              <el-button type="primary" @click="handleSubmit">
+                提交
+              </el-button>
+            </div>
+          </div>
+        </el-form>
+      </el-card>
+    </div>
+  </div>
+</template>
+
+<script>
+import crkkSelect from '@/skcomponents/crkk-select.vue'
+import cpxxSelect from '@/skcomponents/cpxx-select.vue'
+import 'splitpanes/dist/splitpanes.css'
+import { listSqlData, listSqlDataWithPage } from '@/api/common/simpleData'
+import { genCprkzl, maintainCprkzl } from '@/api/cprkgl/cprkgl'
+import { listCkDmMc } from '@/api/inventory/echarts';
+import ScgcSelect from '@/skcomponents/scgc-select';
+import { e } from 'mathjs'
+// import { yellow } from '@ant-design/colors'
+export default {
+  name: 'split_pane_page',
+  components: { crkkSelect, cpxxSelect, ScgcSelect },
+  created() {
+    if (this.$getJbjs() === 2) //只能看到自己创建的单据
+    {
+      if (this.defaultFilter.length > 0) {
+        this.defaultFilter += ' AND yhm=' + '\'' + this.$store.state.user.info.username + '\''
+      }
+      else {
+        this.defaultFilter += ' yhm=' + '\'' + this.$store.state.user.info.username + '\''
+      }
+    }
+
+    this.loadPaiOptions()
+  },
+  props: {
+  },
+  data() {
+    return {
+      rules: {
+        tpbh: [
+          {
+            required: true,
+            message: '请输入',
+            trigger: 'blur'
+          }
+        ],
+      },
+      defaultFilter: '',
+      form: {
+        cpbh: undefined, frsl: undefined, ywbg: false, ywbq: false,
+        tpbh: '', kwlx: undefined, kwzt: undefined, yzrrow: undefined,
+        kwxxrow: undefined, kwbh: undefined, cxtp: undefined, pai: [], ceng: [],
+        zdzr: false, ptjc: true,lpxx:''
+      },
+      //已装入托盘物料明细信息
+      yzrData: [],
+      //库位原库存信息
+      kwykcxxData: [],
+      //可入库位数据信息
+      krkwxxData: [],
+      kwztOptions: [
+        { dm: 'NULL', mc: '扫托盘条码后自动确定' },
+        { dm: 'M', mc: '存放同一物资库位' },
+        { dm: 'T', mc: '存放空盘库位' },
+        { dm: '0', mc: '空库位' },
+        { dm: '', mc: '无限制' }
+      ],
+      kwlxOptions: [
+        { dm: '0', mc: '常规库位' },
+        { dm: '1', mc: '虚拟库位' },
+      ],
+      showEdit: true,
+      //装入
+      zrxxColumns: [
+        {
+          columnKey: 'index',
+          type: 'index',
+          width: 35,
+          align: 'center',
+        },
+        {
+          prop: 'cpbh',
+          label: '物料编号',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'cpmc',
+          label: '物料名称',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'cpgg1',
+          label: this.$t('table.cpgg1'),
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'lpxx',
+          label: '批号',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'frsl',
+          label: '数量',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'lph',
+          label: '炉批号',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'gc',
+          label: '工厂',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'xh',
+          label: '箱号',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'ywbq',
+          label: '有无标签',
+          showOverflowTooltip: true,
+          formatter: (row, column, cellValue) => {
+            return this.formatter(cellValue);
+          }
+        },
+        {
+          prop: 'ywbg',
+          label: '有无报告',
+          showOverflowTooltip: true,
+          formatter: (row, column, cellValue) => {
+            return this.formatter(cellValue);
+          }
+        },
+        {
+          prop: 'bz',
+          label: '备注',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'txm',
+          label: '条形码',
+          showOverflowTooltip: true,
+        },
+      ],
+      //库位库存
+      kwkcColumns: [
+        {
+          columnKey: 'index',
+          type: 'index',
+          width: 40,
+          align: 'center',
+        },
+        {
+          prop: 'cpbh',
+          label: '物料编号',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'cpmc',
+          label: '物料名称',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'sl',
+          label: '数量',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'lpxx',
+          label: '批号',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'gydw',
+          label: '工厂',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'rksj',
+          label: '入库时间',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'bz',
+          label: '备注',
+          showOverflowTooltip: true,
+        },
+      ],
+      //可入库位筛选
+      kwxxColumns: [
+        {
+          columnKey: 'index',
+          type: 'index',
+          width: 50,
+          align: 'center',
+        },
+        {
+          prop: 'kwbh',
+          label: '库位编号',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'zsl',
+          label: '库存数',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'kp',
+          label: '空盘?',
+          formatter: (row, column, cellValue) => {
+            return ['否', '是'][cellValue];
+          }
+        },
+        {
+          prop: 'qc',
+          label: '已取出？',
+        },
+        {
+          prop: 'ckk',
+          label: '取出口',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'tpbh',
+          label: '托盘号',
+          showOverflowTooltip: true,
+        },
+      ],
+      paiOptions: [],
+      cengOptions: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    }
+  },
+  methods: {
+    formatter(cellValue) {
+      if (cellValue || cellValue == '1' || cellValue == 1) {
+        return 'TRUE';
+      }
+      else {
+        return 'FALSE';
+      }
+    },
+    handleSubmit() {
+      this.$refs['form'].validate((valid) => {
+        if (!valid) {
+          return false
+        }
+        if (this.yzrData.length != 0) {
+          this.yzrData.map(v => {
+            this.$set(v, 'tpbh', this.form.tpbh)
+            this.$set(v, 'ckdm', 'LTCK')
+            this.$set(v, 'kwbh', this.form.kwxxrow?.kwbh)
+            this.$set(v, 'ykcs', this.form.kwxxrow?.zsl)
+          })
+          const loading = this.$loading({ lock: true });
+          genCprkzl({ 'data': this.yzrData, 'ywdj': '0' }).then(res => {
+            loading.close();
+            this.$message({ type: 'success', message: res });
+            this.handleClose()
+          }).catch(e => {
+            loading.close();
+            this.$message.error(e.message);
+          });
+        }
+        else {
+          this.$message.warning('请先装入物料');
+        }
+      })
+    },
+    /**
+       * 取消和关闭对话框会调用这个方法 提交完成
+       */
+    handleClose() {
+      this.yzrData = []
+      this.kwykcxxData = []
+      this.krkwxxData = []
+      this.form.frsl = undefined
+      this.form.row = undefined
+      this.form.tpbh = undefined
+      this.form.kwlx = undefined
+      this.form.kwzt = undefined
+      this.form.yzrrow = undefined
+      this.form.kwxxrow = undefined
+    },
+    /**
+     * 待入库项当前行发生改变
+     * @param {*} row
+     */
+    currentChange(row) {
+      if (row) {
+        this.form.frsl = row.wapsl
+        this.form.row = row
+      }
+    },
+    /**
+     * 已装入的表格，当前行发生变化
+     * @param {*} row
+     */
+    yzrcurrentChange(row) {
+      this.form.yzrrow = row
+    },
+    /**
+     * 组盘删除已加入项
+     */
+    handleAttributeRemove() {
+      if (this.form.yzrrow) {
+        this.yzrData.splice(this.yzrData.indexOf(this.form.yzrrow), 1);
+      }
+      else {
+        this.$message.warning('请先选择需要删除的明细');
+      }
+    },
+    /**
+     * 组盘增加新装入明细
+     */
+    handleAttributeAdd() {
+      let found = false
+      this.yzrData.map(v => {
+        if (v.cpbh === this.form.cpbh && v.lpxx === this.form.lpxx
+          && v.lph === this.form.lph && v.gc === this.form.gc) {
+          found = true
+        }
+        if (v.txm != null && this.form.txm != null &&v.txm.length>0 && this.form.txm.length>0 && v.txm === this.form.txm) {
+          found = true
+        }
+      })
+      if (found) {
+        this.$message.error('已装入该物料');
+        return
+      }
+      if (this.form.ptjc) {
+        listSqlData({ sql: 'SELECT dm,cpbh,cpmc,cpgg1,sl FROM  ptxx_detl WHERE dm in (select dm from ptxx_detl where cpbh=\'' + this.form.cpbh + '\')' }).then(res => {
+          if (res.length > 0) {
+            res.map(v => {
+              this.yzrData.push({
+                cpbh: v.cpbh, cpmc: v.cpmc, cpgg1: v.cpgg1, lpxx: this.form.lpxx, frsl: v.sl, xh: this.form.xh,
+                lph: this.form.lph, gc: this.form.gc, ywbq: this.form.ywbq, ywbg: this.form.ywbg, bz: this.form.bz
+              })
+            })
+            this.form.txm = ''
+          }
+          else {
+            let temp = {}
+            Object.assign(temp, this.form)
+            this.yzrData.push(temp)
+            this.form.txm = ''
+          }
+        }).catch(e => {
+          this.$message.error(e.message);
+        });
+      }
+      else {
+        let temp = {}
+        Object.assign(temp, this.form)
+        this.yzrData.push(temp)
+        this.form.txm = ''
+      }
+
+    },
+    cliktqkrkw() {
+      this.$refs.kwtqtable.reload()
+      this.form.kwxxrow = undefined
+    },
+    done(res) {
+      this.krkwxxData = res.data
+    },
+    handletqkrkw({ page, limit }) {
+      let sql =
+        "SELECT kwbh,zsl,CASE WHEN sfwzzl='T' THEN 1 ELSE 0 END kp,CASE WHEN zsl>0 THEN '否' ELSE '不用取' END qc,NULL,tpbh,NULL,xnkw" +
+        ",COUNT(*) OVER(PARTITION BY '') AS total FROM kwjbxx A " +
+        "WHERE sfyx=1 AND (sfsd=0) "
+      if (this.form.pai != undefined && this.form.pai.length > 0) {
+        sql += "AND pai IN("
+        this.form.pai.forEach((v, index) => {
+          sql += "'"
+          sql += v
+          sql += "'"
+          if (index != this.form.pai.length - 1) {
+            sql += ","
+          }
+        })
+        sql += ") "
+      }
+      if (this.form.ceng != undefined && this.form.ceng.length > 0) {
+        sql += "AND ceng IN("
+        this.form.ceng.forEach((v, index) => {
+          // sql += "'"
+          sql += v
+          // sql += "'"
+          if (index != this.form.ceng.length - 1) {
+            sql += ","
+          }
+        })
+        sql += ") "
+      }
+      if (this.form.kwlx != undefined) {
+        sql += "AND xnkw=" + this.form.kwlx
+      }
+      if (this.form.kwbh != undefined && this.form.kwbh != '') {
+        sql += "AND kwbh=" + "'" + this.form.kwbh + "'"
+      }
+      if (this.form.cxtp != undefined && this.form.cxtp != '') {
+        sql += "AND tpbh=" + "'" + this.form.cxtp + "'"
+      }
+      if (this.form.kwzt != undefined) {
+        if (this.form.kwzt === 'NULL') {
+          sql += "AND 1=2 "
+        }
+        else if (this.form.kwzt === 'M') {
+          if (this.yzrData.length > 0) {
+            sql += "\nAND EXISTS(SELECT 2 FROM cpkcxx K\nWHERE K.ckmc=A.ckmc"
+            sql += "\nAND K.kwbh=A.kwbh"
+            sql += "\nAND (cpbh IN("
+            this.yzrData.forEach((v, index) => {
+              sql += "'"
+              sql += v.cpbh
+              sql += "'"
+              if (index != this.yzrData.length - 1) {
+                sql += ","
+              }
+            })
+            sql += "))"
+            sql += ")"
+          }
+        }
+        else if (this.form.kwzt === '0') {
+          sql += "\nAND "
+          sql += "zsl=0"
+        }
+        else if (this.form.kwzt === 'T') {
+          sql += "\nAND "
+          sql += "zsl>0 AND sfwzzl='T'"
+        }
+      }
+      sql += " AND (zlzt IS NULL OR zlzt='2') "
+      sql += "ORDER BY zsl,storeDist,pai"
+      sql += ' OFFSET ' + (page - 1) * limit + ' ROWS FETCH NEXT ' + limit + ' ROWS ONLY'
+      this.form.kwxxrow = undefined
+      return new Promise((resolve, reject) => {
+        listSqlDataWithPage({ sql }).then((res) => {
+          if (res) {
+            resolve(res);
+          }
+        }).catch((e) => {
+          this.$message.error(e.message);
+          reject(e);
+        });
+      });
+    },
+    /**
+     * 入库库位，当前行发生变化
+     * @param {*} row
+     */
+    krkwxxcurrentChange(row) {
+      //无记录时this.form.kwxxrow 为null
+      this.form.kwxxrow = row
+      if (this.form.kwxxrow) {
+        let sql = "select cpbh,cpmc,sl,lpxx,gydw,rksj,bz from cpkcxx where kwbh='" + row.kwbh + "'"
+        listSqlData({ sql }).then(res => {
+          this.kwykcxxData = res
+          this.form.tpbh = this.form.kwxxrow.tpbh
+        }).catch(e => {
+          this.$message.error(e.message);
+        });
+      }
+    },
+    //取出托盘
+    takeOutPallete() {
+      if (this.form.kwxxrow) {
+        // if(this.form.kwxxrow.xnkw === '1')
+        // {
+        //   this.$message.error('虚拟库位不需要下发任务');
+        //   return
+        // }
+        if (this.form.kwxxrow.qc === '不用取' || this.form.kwxxrow.qc === '是') {
+          this.$message.error('库位不需要下发任务');
+          return
+        }
+        // if (this.form.entrance === undefined || this.form.entrance === null || this.form.entrance === '') {
+        //   this.$message.error('请选择库口');
+        //   return
+        // }
+        if (this.$clientUtil.isNull(this.form.entrance)) {
+          this.$message.error('请选择库口');
+          return
+        }
+        const loading = this.$loading({ lock: true })
+        maintainCprkzl({
+          'data': [this.form.kwxxrow], 'type': 200, 'kpbj': this.form.kwxxrow.kp,
+          'producer': this.form.entrance, 'ckdm': 'LTCK'
+        }).then((msg) => {
+          this.$message.success(msg)
+          this.form.kwxxrow.qc = '是'
+          loading.close();
+        })
+          .catch((e) => {
+            loading.close();
+            this.$message.error(e.message)
+          });
+      }
+    },
+    setMXcpxx(value) {
+      if (value != null) {
+        this.form.cpbh = value.cpbh
+        this.form.cpmc = value.cpmc
+        this.form.cpgg1 = value.cpgg1
+        this.form.jldw = value.jldw
+        this.form.jzl = value.jzl
+        this.form.wzlb = value.wzlb
+      }
+      else {
+        this.form.cpbh = undefined
+        this.form.cpmc = undefined
+        this.form.cpgg1 = undefined
+        this.form.jldw = undefined
+        this.form.jzl = undefined
+        this.form.wzlb = undefined
+      }
+    },
+    loadPaiOptions() {
+      listCkDmMc({
+        'table': 'kwjbxx',
+        'sbm': 'pai'
+      }).then(res => {
+        this.paiOptions = res.data
+      }).catch(e => {
+        this.$message.error(e.message);
+      });
+    },
+    carriageReturn() {
+      let e = window.event || arguments[0];
+      // 英文下｜中文下： 13 Enter Enter
+      // 中文下有文字没进入输入框情况是：299 Enter Enter
+      // console.log(e);
+      //20240514:M2SR00000008-SZ0101000055-1-64-TFTM-64x
+      //流水号-物料号-批次-数量-客户(文本字符串)-包装方案(文本字符串)
+      if (e.key == "Enter" || e.code == "Enter" || e.keyCode == 13) {
+        e.returnValue = false;
+        if (this.form.txm == null || this.form.txm == '') {
+          this.$message.error('无条码信息');
+          return false;
+        }
+        if (this.$clientUtil.AntiSqlValid(this.form.txm)) {
+          this.$message.error('请您不要在参数中输入特殊字符和SQL关键字！');
+          return false;
+        }
+        let temp = this.form.txm.split("-")
+        let sql = "select cpbh,cpmc,cpgg1,jldw,jzl,wzlb from cpxx where cpbh='" + temp[1] + "'"
+        listSqlData({ sql }).then(res => {
+          if (res.length == 0) {
+            this.$message.error('未找到物料的基础信息');
+            return false;
+          }
+          this.form.cpbh = res[0].cpbh
+          this.form.cpmc = res[0].cpmc
+          this.form.cpgg1 = res[0].cpgg1
+          this.form.jldw = res[0].jldw
+          this.form.jzl = res[0].jzl
+          this.form.wzlb = res[0].wzlb
+
+          this.form.lpxx = temp[2]
+          this.form.frsl = temp[3]
+          if (this.form.zdzr) {
+            this.handleAttributeAdd()
+          }
+        }).catch(e => {
+          this.$message.error(e.message);
+        });    
+      }
+    },
+  }
+}
+</script>
+<style lang="scss">
+.splitpanes {
+  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+}
+
+.splitpanes--vertical>.splitpanes__splitter {
+  min-width: 3px;
+  background: linear-gradient(90deg, #ccc, #111);
+}
+
+.splitpanes--horizontal>.splitpanes__splitter {
+  min-height: 3px;
+  background: linear-gradient(45deg, #ccc, #111);
+  //  background-image: linear-gradient(to bottom right, red , yellow);
+}
+
+.contentrkMain tr.current-row>td {
+  background-color: #00FF7F !important;
+}
+</style>

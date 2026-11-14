@@ -1,0 +1,303 @@
+<template>
+    <div>
+        <rk-main :djlx="djlx" :hasAddPermission="hasAddPermission" :hasGenPermission="hasGenPermission"
+            :hasFinishPermission="hasFinishPermission" :hasUncheckPermission="hasUncheckPermission"
+            :hasQueryPermission="hasQueryPermission" :hasPrintPermission="hasPrintPermission"
+            :hasModifyPermission="hasModifyPermission" :hasDeletePermission="hasDeletePermission"
+            :hasCreateCodePermission="hasCreateCodePermission" :hasDelInstPermission="hasDelInstPermission"
+            :hasExecInstPermission="hasExecInstPermission" :hasManualInstPermission="hasManualInstPermission"
+            :hasModifyInstPermission="hasModifyInstPermission" :cprkdColumns="cprkdColumns"
+            :cprkdmxColumns="cprkdmxColumns"></rk-main>
+    </div>
+</template>
+
+<script>
+import rkMain from "@/skcomponents/rkMain.vue"
+export default {
+    name: 'wmsrk',
+    components: { rkMain },
+    data() {
+        return {
+            djlx: '14',
+            hasAddPermission: this.$hasPermission('cprk:wmsrk:add'),
+            hasGenPermission: this.$hasPermission('cprk:wmsrk:generate'),
+            hasFinishPermission: this.$hasPermission('cprk:wmsrk:finish'),
+            hasUncheckPermission: this.$hasPermission('cprk:wmsrk:cancel'),
+            hasQueryPermission: this.$hasPermission('cprk:wmsrk:query'),
+            hasPrintPermission: this.$hasPermission('cprk:wmsrk:print'),
+            hasModifyPermission: this.$hasPermission('cprk:wmsrk:modify'),
+            //   hasCreateCodePermission: this.$hasPermission('cprk:wmsrk:createcode'),
+            hasCreateCodePermission: false,
+            hasDeletePermission: this.$hasPermission('cprk:wmsrk:delete'),
+            hasDelInstPermission: this.$hasPermission('cprk:wmsrk:deleteInst'),
+            hasExecInstPermission: this.$hasPermission('cprk:wmsrk:exec'),
+            hasManualInstPermission: this.$hasPermission('cprk:wmsrk:manual'),
+            hasModifyInstPermission: this.$hasPermission('cprk:wmsrk:modifyInst'),
+            cprkdColumns: [
+                {
+                    columnKey: 'selection',
+                    type: 'selection',
+                    width: 20,
+                    align: 'center'
+                },
+                {
+                    columnKey: 'index',
+                    type: 'index',
+                    width: 35,
+                    align: 'center',
+                    showOverflowTooltip: true
+                },
+                {
+                    prop: 'ysdh',
+                    label: '入库单号',
+                    showOverflowTooltip: true,
+                    width: 110
+                },
+                {
+                    prop: 'ysrq',
+                    label: '入库日期',
+                    showOverflowTooltip: true,
+                    sortable: 'custom'
+                },
+                // {
+                //     prop: 'MessageID',
+                //     label: '消息ID',
+                //     showOverflowTooltip: true
+                // },
+                // {
+                //     prop: 'MessageLine',
+                //     label: '消息行',
+                //     showOverflowTooltip: true
+                // },
+                // {
+                //     prop: 'djbh',
+                //     label: 'IFS单据编号',
+                //     showOverflowTooltip: true
+                // },
+                // {
+                //     prop: 'cERPck',
+                //     label: '工厂'
+                // },
+                // {
+                //     prop: 'rERPck',
+                //     label: '存储位置'
+                // },
+                {
+                    prop: 'ckbh',
+                    label: '仓库编号',
+                },
+                // {
+                //     prop: 'SLocation',
+                //     label: 'IFS库位',
+                // },
+                // {
+                //     prop: 'DocType',
+                //     label: '接口类型',
+                // },
+                {
+                    prop: 'yhm',
+                    label: '操作人',
+                    showOverflowTooltip: true,
+                },
+                {
+                    prop: 'sflz',
+                    label: '红蓝/标识',
+                    showOverflowTooltip: true,
+                    formatter: (row, column, cellValue) => {
+                        return ['红字', '篮字'][cellValue];
+                    }
+                },
+                {
+                    prop: 'zl',
+                    label: '质量状态',
+                    showOverflowTooltip: true,
+                    slot: 'zl',
+                },
+                //  {
+                //     prop: 'ERPgzzt',
+                //     label: 'IFS过账状态',
+                //     slot: 'ERPgzzt',
+                //      width: 110
+                // },
+                {
+                    prop: 'zt',
+                    label: '状态',
+                    slot: 'zt',
+                },
+                {
+                    prop: 'slr',
+                    label: '制单人',
+                },
+                {
+                    prop: 'shr',
+                    label: '审核人',
+                    showOverflowTooltip: true,
+                },
+                {
+                    prop: 'shsj',
+                    label: '审核时间',
+                    showOverflowTooltip: true,
+                    formatter: (row, column, cellValue) => {
+                        return this.$util.toDateString(cellValue);
+                    }
+                },
+                {
+                    prop: 'bz',
+                    label: '备注',
+                    showOverflowTooltip: true,
+                },
+                {
+                    columnKey: 'action',
+                    label: '操作',
+                    width: 130,
+                    align: 'center',
+                    resizable: false,
+                    slot: 'action'
+                }
+            ],
+            cprkdmxColumns: [
+                {
+                    columnKey: 'selection',
+                    type: 'selection',
+                    width: 40,
+                    align: 'center'
+                },
+                {
+                    columnKey: 'index',
+                    type: 'index',
+                    width: 35,
+                    align: 'center',
+                    showOverflowTooltip: true
+                },
+                {
+                    prop: 'ysdh',
+                    label: '入库单号',
+                    showOverflowTooltip: true,
+                    sortable: 'custom',
+                },
+                {
+                    prop: 'mxbh',
+                    label: '明细编号',
+                    showOverflowTooltip: true,
+                    sortable: 'custom',
+                },
+                // {
+                //     prop: 'banb',
+                //     label: '版本号',
+                //     showOverflowTooltip: true,
+                //     sortable: 'custom',
+                // },
+                // {
+                //     prop: 'SLocation',
+                //     label: 'WMS存储位置',
+                //     showOverflowTooltip: true,
+                //     sortable: 'custom',
+                // },
+                // {
+                //     prop: 'packid',
+                //     label: 'WMS包装',
+                //     showOverflowTooltip: true,
+                //     sortable: 'custom',
+                // },
+                // {
+                //     prop: 'owen',
+                //     label: '物料所有权',
+                //     showOverflowTooltip: true,
+                //     sortable: 'custom',
+                // },
+                // {
+                //     prop: 'jyrq',
+                //     label: '交货日期',
+                //     showOverflowTooltip: true,
+                //     sortable: 'custom',
+                // },
+                // {
+                //     prop: 'yxrq',
+                //     label: '有效日期',
+                //     showOverflowTooltip: true,
+                //     sortable: 'custom',
+                // },
+
+                {
+                    prop: 'cpbh',
+                    label: '物料编号',
+                    showOverflowTooltip: true,
+                    sortable: 'custom',
+                },
+                {
+                    prop: 'cpmc',
+                    label: '物料名称',
+                    showOverflowTooltip: true,
+                },
+                {
+                    prop: 'cpgg1',
+                    label: '物料规格',
+                    showOverflowTooltip: true,
+                },
+                {
+                    prop: 'cpgg2',
+                    label: '零件类型',
+                    showOverflowTooltip: true,
+                },
+                {
+                    prop: 'cpgg3',
+                    label: '物料状态',
+                    showOverflowTooltip: true,
+                },
+                {
+                    prop: 'jldw',
+                    label: '计量单位',
+                    showOverflowTooltip: true,
+                },
+                {
+                    prop: 'lpxx',
+                    label: '批号',
+                    width: 200,
+                    showOverflowTooltip: true,
+                },
+                //  {
+                //     prop: 'clpxx',
+                //     label: '采购接收批次号',
+                //     showOverflowTooltip: true,
+                //     sortable: 'custom',
+                // },
+                {
+                    prop: 'wzlb',
+                    label: '类别',
+                    showOverflowTooltip: true,
+                },
+                {
+                    prop: 'rksl',
+                    label: '应收数量',
+                    showOverflowTooltip: true,
+                },
+                {
+                    prop: 'yapsl',
+                    label: '已安排数量',
+                    showOverflowTooltip: true,
+                    slot: 'yapsl',
+                },
+                {
+                    prop: 'wapsl',
+                    label: '未安排数量',
+                    showOverflowTooltip: true,
+                },
+                {
+                    prop: 'bz',
+                    label: '备注',
+                    showOverflowTooltip: true,
+                },
+            ]
+
+        }
+    },
+    methods: {
+
+    }
+}
+</script>
+
+<style scoped>
+
+</style>
+

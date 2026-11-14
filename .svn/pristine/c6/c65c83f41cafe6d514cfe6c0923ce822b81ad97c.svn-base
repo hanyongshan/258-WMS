@@ -1,0 +1,501 @@
+<template>
+  <div>
+    <ck-main :djlx="cklx" :hasAddPermission="hasAddPermission" :hasGenPermission="hasGenPermission"
+      :hasFinishPermission="hasFinishPermission" :hasUncheckPermission="hasUncheckPermission"
+      :hasQueryPermission="hasQueryPermission" :hasPrintPermission="hasPrintPermission"
+      :hasModifyPermission="hasModifyPermission" :hasDeletePermission="hasDeletePermission"
+      :hasDelInstPermission="hasDelInstPermission" :hasExecInstPermission="hasExecInstPermission"
+      :hasManualInstPermission="hasManualInstPermission" :hasModifyInstPermission="hasModifyInstPermission"
+      :hasMxModifyPermission="hasMxModifyPermission" :ckdcolumns="ckdcolumns" :ckdmxcolumns="ckdmxcolumns"
+      :ckdzlcolumns="ckzlcolumns" ref="ckdfkcjck">
+      <template slot="ckdappend">
+        <el-button @click="openEdit" type="success" icon="el-icon-sort" class="ele-btn-icon" size="small"
+          v-if="hasSetPriorityPermission">设置优先级
+        </el-button>
+          <el-button @click="openEdit3" type="warning" icon="el-icon-_transfer" class="ele-btn-icon" size="small"
+          v-if="true">执行
+        </el-button>
+      </template>
+    </ck-main>
+      <el-dialog :title="'选择优先级'" :visible.sync="showEdit" width="400px" :close-on-click-modal="false">
+      <djyxj-select v-model="djyxj"></djyxj-select>
+      <div slot="footer" class>
+        <el-button type="primary" @click="updatePriority" :loading="loading">确 定</el-button>
+        <el-button @click="showEdit = false">取 消</el-button>
+      </div>
+    </el-dialog>
+
+      <el-dialog :title="'选择库口'" :visible.sync="showEdit3" width="400px" :close-on-click-modal="false">
+      <crkk-select v-model="entrance" style="width: 260px;"></crkk-select>
+      <div slot="footer" class>
+        <el-button type="primary" @click="zhixing" :loading="loading">确 定</el-button>
+        <el-button @click="showEdit3 = false">取 消</el-button>
+      </div>
+    </el-dialog>
+  </div>
+</template>
+
+<script>
+import ckMain from "@/skcomponents/ckMain.vue"
+import { setPriority,executeCkdXK } from '@/api/cpckgl/cpckgl';
+import djyxjSelect from '@/skcomponents/djyxj-select.vue';
+import crkkSelect from '@/skcomponents/crkk-select.vue';
+export default {
+  name: 'fkcjck',
+  components: { ckMain,djyxjSelect,crkkSelect },
+  data() {
+    return {
+      cklx: '24',
+      showEdit: false,
+      entrance: undefined,//限定出库口
+      showEdit3: false,
+      loading: false,
+      hasAddPermission: this.$hasPermission('cpck:fkcjck:add'),
+      hasGenPermission: this.$hasPermission('cpck:fkcjck:generate'),
+      hasFinishPermission: this.$hasPermission('cpck:fkcjck:finish'),
+      hasUncheckPermission: false,
+      hasQueryPermission: this.$hasPermission('cpck:fkcjck:query'),
+      hasPrintPermission: this.$hasPermission('cpck:fkcjck:print'),
+      hasModifyPermission: this.$hasPermission('cpck:fkcjck:modify'),
+      hasDeletePermission: this.$hasPermission('cpck:fkcjck:delete'),
+      hasDelInstPermission: this.$hasPermission('cpck:fkcjck:deleteInst'),
+      hasExecInstPermission: this.$hasPermission('cpck:fkcjck:exec'),
+      hasManualInstPermission: this.$hasPermission('cpck:fkcjck:manual'),
+      hasModifyInstPermission: this.$hasPermission('cpck:fkcjck:modifyInst'),
+      hasMxModifyPermission: this.$hasPermission('cpck:fkcjck:mxModify'),
+      hasSetPriorityPermission: this.$hasPermission('cpck:fkcjck:setPriority'),
+      ckdcolumns: [
+        {
+          columnKey: 'selection',
+          type: 'selection',
+          width: 20,
+          align: 'center'
+        },
+        {
+          columnKey: 'index',
+          type: 'index',
+          width: 35,
+          align: 'center',
+          showOverflowTooltip: true
+        },
+        {
+          prop: 'ckdh',
+          label: '出库单号',
+          showOverflowTooltip: true,
+          width: 110,
+          sortable: true
+        },
+        {
+          prop: 'shrq',
+          label: '出库日期',
+          showOverflowTooltip: true,
+          sortable: true,
+        },
+        // {
+        //     prop: 'MessageID',
+        //     label: '消息ID',
+        //     showOverflowTooltip: true
+        //   },
+        //   {
+        //     prop: 'MessageLine',
+        //     label: '消息行',
+        //     showOverflowTooltip: true
+        //   },
+        // {
+        //   prop: 'djbh',
+        //   label: 'IFS单据编号',
+        //   showOverflowTooltip: true,
+        //   width: 110
+        // },
+        {
+          prop: 'zxzt',
+          label: '执行状态',
+          slot: 'zxzt',
+        },
+        {
+          prop: 'yxdj',
+          label: '优先级',
+          slot: 'yxdj'
+        },
+        {
+          prop: 'cERPck',
+          label: '仓库编号',
+        },
+        {
+          prop: 'ckbh',
+          label: '仓库编号',
+        },
+        // {
+        //   prop: 'shdw',
+        //   label: '去向',
+        //   showOverflowTooltip: true
+        // },
+        {
+          prop: 'yhm',
+          label: '操作人',
+          showOverflowTooltip: true,
+        },
+        // {
+        //   prop: '限定出库口',
+        //   label: '限定出库口',
+        //   showOverflowTooltip: true,
+        // },
+        {
+          prop: 'sflz',
+          label: '红蓝/标识',
+          showOverflowTooltip: true,
+          sortable: true,
+          formatter: (row, column, cellValue) => {
+            return ['红字', '篮字'][cellValue];
+          }
+        },
+        {
+          prop: 'zl',
+          label: '质量状态',
+          showOverflowTooltip: true,
+          slot: 'zl',
+        },
+        {
+          prop: 'zt',
+          label: '状态',
+          slot: 'zt',
+        },
+        {
+          prop: 'shr',
+          label: '审核人',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'shsj',
+          label: '审核时间',
+          sortable: true,
+          showOverflowTooltip: true,
+          formatter: (row, column, cellValue) => {
+            return this.$util.toDateString(cellValue);
+          }
+        },
+        {
+          prop: 'bz',
+          label: '备注',
+          showOverflowTooltip: true,
+        },
+        {
+          columnKey: 'action',
+          label: '操作',
+          width: 130,
+          align: 'center',
+          resizable: false,
+          slot: 'action'
+        }
+      ],
+      ckdmxcolumns: [
+        {
+          columnKey: 'selection',
+          type: 'selection',
+          width: 40,
+          align: 'center'
+        },
+        {
+          columnKey: 'index',
+          type: 'index',
+          width: 50,
+          align: 'center',
+          showOverflowTooltip: true
+        },
+        {
+          prop: 'ckdh',
+          label: '出库单号',
+          showOverflowTooltip: true,
+          sortable: true,
+        },
+        {
+          prop: 'mxbh',
+          label: '明细编号',
+          showOverflowTooltip: true,
+          sortable: true,
+        },
+        {
+          prop: 'cpbh',
+          label: '物料编号',
+          showOverflowTooltip: true,
+          sortable: true,
+        },
+        {
+          prop: 'cpmc',
+          label: '物料名称',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'cpgg1',
+          label: '物料规格',
+          showOverflowTooltip: true,
+        },
+        // {
+        //   prop: 'cpgg2',
+        //   label: '物料材质',
+        //   showOverflowTooltip: true,
+        // },
+        // {
+        //   prop: 'cpgg3',
+        //   label: '品牌',
+        //   showOverflowTooltip: true,
+        // },
+
+        {
+          prop: 'lpxx',
+          label: '批号',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'shsl',
+          label: '请领数量',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'yapsl',
+          label: '已安排数量',
+          showOverflowTooltip: true,
+          slot: 'yapsl',
+        },
+        {
+          prop: 'wapsl',
+          label: '未安排数量',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'jldw',
+          label: '计量单位',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'djbh',
+          label: '计划单号',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'bz',
+          label: '备注',
+          showOverflowTooltip: true,
+        }
+        ,
+        {
+          columnKey: 'action',
+          label: '操作',
+          width: 130,
+          align: 'center',
+          resizable: false,
+          slot: 'action'
+        }
+      ],
+      ckzlcolumns: [
+        {
+          columnKey: 'selection',
+          type: 'selection',
+          width: 40,
+          align: 'center'
+        },
+        {
+          columnKey: 'index',
+          type: 'index',
+          width: 35,
+          align: 'center',
+          showOverflowTooltip: true
+        },
+        {
+          prop: 'pzbh',
+          label: '出库单号',
+          showOverflowTooltip: true,
+          sortable: true
+        },
+        {
+          prop: 'mxbh',
+          label: '明细编号',
+          showOverflowTooltip: true,
+          sortable: true
+        },
+        {
+          prop: 'cpbh',
+          label: '物料编号',
+          showOverflowTooltip: true,
+          sortable: true
+        },
+        {
+          prop: 'cpmc',
+          label: '物料名称',
+          showOverflowTooltip: true
+        },
+        {
+          prop: 'lpxx',
+          label: '批号',
+          showOverflowTooltip: true
+        },
+        {
+          prop: 'ykcs',
+          label: '可出数量',
+          showOverflowTooltip: true
+        },
+        {
+          prop: 'sl',
+          label: '出库数量',
+          showOverflowTooltip: true
+        },
+        {
+          prop: 'kwbh',
+          label: '库位编号',
+          sortable: true,
+          showOverflowTooltip: true
+        },
+        {
+          prop: 'tpbh',
+          label: '托盘编号',
+          sortable: true,
+          showOverflowTooltip: true
+        },
+        {
+          prop: 'zt',
+          label: '出库状态',
+          showOverflowTooltip: true,
+          slot: 'zt'
+        },
+        {
+          prop: 'xzt',
+          label: 'WCS执行',
+          showOverflowTooltip: true,
+          slot: 'xzt'
+        },
+        {
+          prop: 'hkzt',
+          label: '回库状态',
+          showOverflowTooltip: true,
+          slot: 'hkzt'
+        },
+        {
+          prop: 'wcsj',
+          label: '完成时间',
+          showOverflowTooltip: true,
+          formatter: (row, column, cellValue) => {
+            return this.$util.toDateString(cellValue);
+          }
+        },
+        {
+          prop: 'zlbh',
+          label: '指令号',
+          sortable: true,
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'qrr',
+          label: '确认人',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'ckqrzt',
+          label: '确认状态',
+          showOverflowTooltip: true,
+          slot: 'ckqrzt'
+        },
+        {
+          prop: 'ckqrsj',
+          label: '确认时间',
+          sortable: true,
+          showOverflowTooltip: true,
+          formatter: (row, column, cellValue) => {
+            return this.$util.toDateString(cellValue);
+          }
+        },
+        {
+          prop: 'ckqrsl',
+          label: '确认数量',
+          showOverflowTooltip: true,
+        },
+        {
+          prop: 'tpcrk',
+          label: '库口',
+          sortable: true,
+          showOverflowTooltip: true,
+        },
+        {
+          columnKey: 'action',
+          label: '操作',
+          width: 130,
+          align: 'center',
+          resizable: false,
+          slot: 'action'
+        }
+      ],
+      djyxj: '2',
+    }
+  },
+  methods: {
+    updatePriority() {
+      let data = []
+      this.$refs.ckdfkcjck.ckdSelection.forEach((item) => {
+        data.push(item.ckdh)
+      })
+      this.loading = true;
+      setPriority({ 'data': data, 'priority': this.djyxj }).then((msg) => {
+        this.loading = false;
+        this.$message.success(msg)
+        this.$refs.ckdfkcjck.reloadCkd()
+        this.showEdit = false
+      }).catch(e => {
+        this.loading = false;
+        this.$message.error(e.message);
+      })
+    },
+      openEdit3() {
+      if (this.$refs.ckdfkcjck.ckdSelection.length > 0) {
+        this.showEdit3 = true;
+      }
+      else {
+        this.$message.warning('请先勾选需要执行的出库单据');
+      }
+    },
+    zhixing() {
+       if(this.entrance==='')
+       {
+        this.$message.warning('请先选择库口！');
+        this.loading = false;
+        // this.showEdit3 = false;
+       }
+       else
+       {
+        if (this.$refs.ckdfkcjck.ckdSelection.length > 0) {
+        let data = []
+        //采集需要出库的选中的单据
+      this.$refs.ckdfkcjck.ckdSelection.forEach((item) => {
+        data.push({'pzbh':item.ckdh})
+      })
+      this.loading = true;
+      executeCkdXK({'crkk':this.entrance, 'data': data}).then((msg) => {
+        this.loading = false;
+        this.$message.success(msg)
+        this.$refs.ckdfkcjck.reloadCkd()
+        this.showEdit3 = false
+      }).catch(e => {
+        this.loading = false;
+        this.$message.error(e.message);
+      })
+      }
+      else {
+        this.$message.warning('请先勾选需要执行的出库单据');
+      }
+       }
+
+    },
+    openEdit() {
+      if (this.$refs.ckdfkcjck.ckdSelection.length > 0) {
+        this.showEdit = true;
+      }
+      else {
+        this.$message.warning('请先勾选需要设置优先级的出库单据');
+      }
+    },
+  }
+}
+</script>
+
+<style scoped>
+
+</style>
+

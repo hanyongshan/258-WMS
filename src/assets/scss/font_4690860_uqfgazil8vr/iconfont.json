@@ -1,0 +1,44 @@
+{
+  "id": "4690860",
+  "name": "test",
+  "font_family": "element-icons",
+  "css_prefix_text": "el-icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "5306518",
+      "name": "未完成",
+      "font_class": "weiwancheng",
+      "unicode": "e663",
+      "unicode_decimal": 58979
+    },
+    {
+      "icon_id": "23191221",
+      "name": "未完成任务",
+      "font_class": "weiwanchengrenwu",
+      "unicode": "e615",
+      "unicode_decimal": 58901
+    },
+    {
+      "icon_id": "4314610",
+      "name": "出库off",
+      "font_class": "chukuoff",
+      "unicode": "e613",
+      "unicode_decimal": 58899
+    },
+    {
+      "icon_id": "3702983",
+      "name": "入库业务",
+      "font_class": "navicon-rkyw",
+      "unicode": "e657",
+      "unicode_decimal": 58967
+    },
+    {
+      "icon_id": "34113355",
+      "name": "立体库nor",
+      "font_class": "litikunor",
+      "unicode": "e6d1",
+      "unicode_decimal": 59089
+    }
+  ]
+}

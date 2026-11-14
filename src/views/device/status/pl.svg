@@ -1,0 +1,71 @@
+
+<svg xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" x="0px" y="0px" enable-background="new 0 0 1100.9 432" xml:space="preserve" id="svg22907" sodipodi:docname="flight-seats.svg" inkscape:version="1.0.2 (e86c8708, 2021-01-15)"><metadata id="metadata22913"><rdf:RDF><cc:Work rdf:about=""><dc:format>image/svg+xml</dc:format><dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/></cc:Work></rdf:RDF></metadata><defs id="defs22911"/><sodipodi:namedview pagecolor="#ffffff" bordercolor="#666666" borderopacity="1" objecttolerance="10" gridtolerance="10" guidetolerance="10" inkscape:pageopacity="0" inkscape:pageshadow="2" inkscape:window-width="1757" inkscape:window-height="1075" id="namedview22909" showgrid="false" inkscape:zoom="2.8207371" inkscape:cx="316.7151" inkscape:cy="1737.9541" inkscape:window-x="0" inkscape:window-y="23" inkscape:window-maximized="0" inkscape:current-layer="body" inkscape:document-rotation="0"/>
+  <g name="1005">
+  <rect stroke="#000" id="svg_4" height="52.000001" width="190.999995" y="78.109375" x="63.5" fill-opacity="null" stroke-opacity="null" stroke-width="1.5" fill="#fff"/>
+  </g>
+  <g name="1004">
+  <rect stroke="#000" id="svg_5" height="69.999999" width="59" y="134.109376" x="62.5" fill-opacity="null" stroke-opacity="null" stroke-width="1.5" fill="#fff"/>
+  </g>
+  <g name="1003">
+  <rect stroke="#000" id="svg_6" height="69.999999" width="59" y="209.109376" x="61.5" fill-opacity="null" stroke-opacity="null" stroke-width="1.5" fill="#fff"/>
+ </g>
+ <g name="1006">
+  <rect stroke="#000" id="svg_7" height="52.000001" width="190.999995" y="77.109375" x="257.5" fill-opacity="null" stroke-opacity="null" stroke-width="1.5" fill="#fff"/>
+  </g>
+ <g name="1002">
+  <rect stroke="#000" id="svg_8" height="52.000001" width="190.999995" y="284.109375" x="62.5" fill-opacity="null" stroke-opacity="null" stroke-width="1.5" fill="#fff"/>
+   </g>
+  <g name="1001">
+  <rect stroke="#000" id="svg_9" height="52.000001" width="190.999995" y="283.109375" x="259.5" fill-opacity="null" stroke-opacity="null" stroke-width="1.5" fill="#fff"/>
+   </g>
+    <g name="1006_A">
+  <path stroke="#000" id="svg_11" d="m395.579998,88.945609l0,0c3.497876,0 6.333465,-2.537102 6.333465,-5.666778l25.333102,0l0,0c0,3.129674 2.83559,5.666778 6.333463,5.666778l0,22.666432l0,0c-3.497874,0 -6.333463,2.5371 -6.333463,5.666775l-25.333102,0c0,-3.129676 -2.83559,-5.666775 -6.333465,-5.666775l0,-22.666432z" fill-opacity="null" stroke-opacity="null" stroke-width="1.5" fill="#fff"/>
+   </g>
+  <g name="1006_B">
+  <path id="svg_13" d="m277.58,89.94561l0,0c2.94558,0 5.33345,-2.5371 5.33345,-5.66678l21.33314,0l0,0c0,3.12968 2.38787,5.66678 5.33344,5.66678l0,22.66643l0,0c-2.94557,0 -5.33344,2.5371 -5.33344,5.66678l-21.33314,0c0,-3.12968 -2.38787,-5.66678 -5.33345,-5.66678l0,-22.66643z" fill-opacity="null" stroke-opacity="null" stroke-width="1.5" stroke="#000" fill="#fff"/>
+  </g>
+  <g name="1005_B">
+  <path id="svg_14" d="m85.58,91.94561l0,0c2.94558,0 5.33345,-2.5371 5.33345,-5.66678l21.33314,0l0,0c0,3.12968 2.38787,5.66678 5.33344,5.66678l0,22.66643l0,0c-2.94557,0 -5.33344,2.5371 -5.33344,5.66678l-21.33314,0c0,-3.12968 -2.38787,-5.66678 -5.33345,-5.66678l0,-22.66643z" fill-opacity="null" stroke-opacity="null" stroke-width="1.5" stroke="#000" fill="#fff"/>
+  </g>
+  <g name="1005_A">
+  <path id="svg_15" d="m212.58,89.94561l0,0c2.94558,0 5.33345,-2.5371 5.33345,-5.66678l21.33314,0l0,0c0,3.12968 2.38787,5.66678 5.33344,5.66678l0,22.66643l0,0c-2.94557,0 -5.33344,2.5371 -5.33344,5.66678l-21.33314,0c0,-3.12968 -2.38787,-5.66678 -5.33345,-5.66678l0,-22.66643z" fill-opacity="null" stroke-opacity="null" stroke-width="1.5" stroke="#000" fill="#fff"/>
+  </g>
+  <g name="1001_MOVE">
+  <path id="svg_16" d="m361.68425,321.81813c7.456191,0 13.499999,-6.044189 13.499999,-13.500011c0,-7.455837 -6.043808,-13.500014 -13.499999,-13.500014c-7.455826,0 -13.500006,6.044178 -13.500006,13.500014c0,7.455822 6.04418,13.500011 13.500006,13.500011zm2.168858,-22.532267l3.284625,3.286423l-5.746868,5.74654l5.746868,5.746888l-3.284625,3.285338l-9.03119,-9.032225l9.03119,-9.032963l0,-0.000001z" fill-opacity="null" stroke-opacity="null" stroke-width="1.5" stroke="#000" fill="#fff"/>
+  </g>
+   <g name="1002_MOVE">
+  <path id="svg_18" d="m173.68425,324.81813c7.45619,0 13.5,-6.04419 13.5,-13.50001c0,-7.45584 -6.04381,-13.50001 -13.5,-13.50001c-7.45583,0 -13.50001,6.04417 -13.50001,13.50001c0,7.45582 6.04418,13.50001 13.50001,13.50001zm2.16886,-22.53227l3.28462,3.28643l-5.74686,5.74654l5.74686,5.74688l-3.28462,3.28534l-9.03119,-9.03222l9.03119,-9.03297l0,0z" fill-opacity="null" stroke-opacity="null" stroke-width="1.5" stroke="#000" fill="#fff"/>
+  </g>
+  <g name="1006_MOVE">
+  <path id="svg_19" d="m360.694501,87.452995c-7.455826,0 -13.500004,6.268035 -13.500004,14.000008c0,7.731943 6.04418,14.000007 13.500004,14.000007c7.455825,0 13.499996,-6.268063 13.499996,-14.000007c0,-7.731973 -6.044171,-14.000008 -13.499996,-14.000008zm-2.168852,23.367893l-3.284653,-3.409268l5.746892,-5.959361l-5.746892,-5.959358l3.284653,-3.40632l9.03223,9.365678l-9.03223,9.368629z" fill-opacity="null" stroke-opacity="null" stroke-width="1.5" stroke="#000" fill="#fff"/>
+ </g>
+ <g name="1005_MOVE">
+  <path id="svg_21" d="m168.6945,89.453c-7.45582,0 -13.5,6.26803 -13.5,14c0,7.73195 6.04418,14.00001 13.5,14.00001c7.45583,0 13.5,-6.26806 13.5,-14.00001c0,-7.73197 -6.04417,-14 -13.5,-14zm-2.16885,23.36789l-3.28465,-3.40927l5.74689,-5.95936l-5.74689,-5.95936l3.28465,-3.40632l9.03223,9.36568l-9.03223,9.36863z" fill-opacity="null" stroke-opacity="null" stroke-width="1.5" stroke="#000" fill="#fff"/>
+ </g>
+ <g name="1004_A">
+  <path stroke="#000" id="svg_24" d="m74.58,153.778961l0,0c3.497876,0 6.333471,-2.910203 6.333471,-6.50013l25.333099,0l0,0c0,3.589927 2.835595,6.50013 6.333459,6.50013l0,25.999728l0,0c-3.497864,0 -6.333459,2.910203 -6.333459,6.50013l-25.333099,0c0,-3.589927 -2.835595,-6.50013 -6.333471,-6.50013l0,-25.999728z" fill-opacity="null" stroke-opacity="null" stroke-width="1.5" fill="#fff"/>
+  </g>
+  <g name="1002_A">
+  <path id="svg_26" d="m82.58,296.94561l0,0c2.94558,0 5.33345,-2.5371 5.33345,-5.66678l21.33314,0l0,0c0,3.12968 2.38787,5.66678 5.33344,5.66678l0,22.66643l0,0c-2.94557,0 -5.33344,2.5371 -5.33344,5.66678l-21.33314,0c0,-3.12968 -2.38787,-5.66678 -5.33345,-5.66678l0,-22.66643z" fill-opacity="null" stroke-opacity="null" stroke-width="1.5" stroke="#000" fill="#fff"/>
+ </g>
+  <g name="1002_B">
+  <path id="svg_27" d="m211.58,297.94561l0,0c2.94558,0 5.33345,-2.5371 5.33345,-5.66678l21.33314,0l0,0c0,3.12968 2.38787,5.66678 5.33344,5.66678l0,22.66643l0,0c-2.94557,0 -5.33344,2.5371 -5.33344,5.66678l-21.33314,0c0,-3.12968 -2.38787,-5.66678 -5.33345,-5.66678l0,-22.66643z" fill-opacity="null" stroke-opacity="null" stroke-width="1.5" stroke="#000" fill="#fff"/>
+  </g>
+  <g name="1001_A">
+  <path id="svg_28" d="m270.58,296.94561l0,0c2.94558,0 5.33345,-2.5371 5.33345,-5.66678l21.33314,0l0,0c0,3.12968 2.38787,5.66678 5.33344,5.66678l0,22.66643l0,0c-2.94557,0 -5.33344,2.5371 -5.33344,5.66678l-21.33314,0c0,-3.12968 -2.38787,-5.66678 -5.33345,-5.66678l0,-22.66643z" fill-opacity="null" stroke-opacity="null" stroke-width="1.5" stroke="#000" fill="#fff"/>
+  </g>
+   <g name="1001_B">
+  <path id="svg_29" d="m407.58,296.94561l0,0c2.94558,0 5.33345,-2.5371 5.33345,-5.66678l21.33314,0l0,0c0,3.12968 2.38787,5.66678 5.33344,5.66678l0,22.66643l0,0c-2.94557,0 -5.33344,2.5371 -5.33344,5.66678l-21.33314,0c0,-3.12968 -2.38787,-5.66678 -5.33345,-5.66678l0,-22.66643z" fill-opacity="null" stroke-opacity="null" stroke-width="1.5" stroke="#000" fill="#fff"/>
+   </g>
+   <g name="1003_A">
+  <path id="svg_25" d="m78.58,232.94561l0,0c2.94558,0 5.33345,-2.5371 5.33345,-5.66678l21.33314,0l0,0c0,3.12968 2.38787,5.66678 5.33344,5.66678l0,22.66643l0,0c-2.94557,0 -5.33344,2.5371 -5.33344,5.66678l-21.33314,0c0,-3.12968 -2.38787,-5.66678 -5.33345,-5.66678l0,-22.66643z" fill-opacity="null" stroke-opacity="null" stroke-width="1.5" stroke="#000" fill="#fff"/>
+ </g>
+  <rect id="svg_30" height="40" width="426" y="82.109375" x="462" fill-opacity="null" stroke-opacity="null" stroke-width="1.5" stroke="#000" fill="#fff"/>
+  <rect id="svg_31" height="40" width="426" y="289.109375" x="461" fill-opacity="null" stroke-opacity="null" stroke-width="1.5" stroke="#000" fill="#fff"/>
+  <g name="1003_MOVE">
+  <path id="svg_33" d="m85.037484,243.288655l8.500003,-15.961592l8.500003,15.961592l-4.250002,0l0,16.038396l-8.500002,0l0,-16.038396l-4.250002,0z" fill-opacity="null" stroke-opacity="null" stroke-width="1.5" stroke="#000" fill="#fff"/>
+   </g>
+  <g name="1004_MOVE">
+  <path id="svg_34" d="m85.037484,165.288655l8.500003,-15.961592l8.500003,15.961592l-4.250002,0l0,16.038396l-8.500002,0l0,-16.038396l-4.250002,0z" fill-opacity="null" stroke-opacity="null" stroke-width="1.5" stroke="#000" fill="#fff"/>
+   </g>
+</svg>
