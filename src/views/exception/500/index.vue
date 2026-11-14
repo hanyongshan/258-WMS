@@ -1,15 +1,7 @@
 <template>
-  <ele-exception
-    title="500"
-    description="抱歉, 服务器出错了"
-    style="margin: 145px 0"
-  >
+  <ele-exception title="500" description="抱歉, 服务器出错了" style="margin: 145px 0">
     <template slot="icon">
-      <img
-        alt=""
-        src="@/assets/ic-500.svg"
-        style="width: 400px; height: 185px"
-      />
+      <img alt="" src="@/assets/ic-500.svg" style="width: 400px; height: 185px" />
     </template>
     <template slot="extra">
       <router-link to="/">

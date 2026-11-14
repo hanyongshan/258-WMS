@@ -5,8 +5,7 @@ import axios from '@/utils/request';
  * @param params 查询条件
  */
 export async function listAssets(params) {
-  const res = await axios.post('/wms/servlet/server/assets/getlist', 
-    params);
+  const res = await axios.post('/wms/servlet/server/assets/getlist', params);
   if (res.data.state === 1) {
     return res.data;
   }

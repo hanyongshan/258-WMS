@@ -2,11 +2,7 @@
   <el-card shadow="never" body-style="padding: 0;">
     <div class="ele-cell demo-monitor-tool">
       <div class="ele-cell-content">
-        <el-tabs
-          v-model="saleSearch.type"
-          class="demo-monitor-tabs"
-          @tab-click="onSaleTypeChange"
-        >
+        <el-tabs v-model="saleSearch.type" class="demo-monitor-tabs" @tab-click="onSaleTypeChange">
           <el-tab-pane label="销售额" name="saleroom" />
           <el-tab-pane label="访问量" name="visits" />
         </el-tabs>
@@ -19,20 +15,8 @@
           <el-radio-button :label="3">本年</el-radio-button>
         </el-radio-group>
       </div>
-      <div
-        class="ele-inline-block hidden-sm-and-down"
-        style="width: 260px; margin-left: 10px"
-      >
-        <el-date-picker
-          unlink-panels
-          type="daterange"
-          class="ele-fluid"
-          end-placeholder="结束日期"
-          start-placeholder="开始日期"
-          v-model="saleSearch.datetime"
-          range-separator="至"
-          size="small"
-        />
+      <div class="ele-inline-block hidden-sm-and-down" style="width: 260px; margin-left: 10px">
+        <el-date-picker unlink-panels type="daterange" class="ele-fluid" end-placeholder="结束日期" start-placeholder="开始日期" v-model="saleSearch.datetime" range-separator="至" size="small" />
       </div>
     </div>
     <el-divider />
@@ -42,11 +26,7 @@
           <span v-if="saleSearch.type === 'saleroom'">销售额趋势</span>
           <span v-else>访问量趋势</span>
         </div>
-        <v-chart
-          ref="saleChart"
-          style="height: 285px"
-          :option="saleChartOption"
-        />
+        <v-chart ref="saleChart" style="height: 285px" :option="saleChartOption" />
       </el-col>
       <el-col :lg="6" :md="8">
         <div class="demo-monitor-title" style="display: flex">
@@ -57,20 +37,8 @@
           </div>
           <div>排名</div>
         </div>
-        <div
-          v-for="(item, index) in saleroomRankData"
-          :key="index"
-          class="demo-monitor-rank-item ele-cell"
-          style="margin-bottom: 15px"
-        >
-          <el-tag
-            size="mini"
-            type="info"
-            :effect="index < 3 ? 'dark' : 'light'"
-            :color="index < 3 ? '#314659' : 'hsla(0, 0%, 60%, .2)'"
-            style="border-color: transparent"
-            class="ele-tag-round"
-          >
+        <div v-for="(item, index) in saleroomRankData" :key="index" class="demo-monitor-rank-item ele-cell" style="margin-bottom: 15px">
+          <el-tag size="mini" type="info" :effect="index < 3 ? 'dark' : 'light'" :color="index < 3 ? '#314659' : 'hsla(0, 0%, 60%, .2)'" style="border-color: transparent" class="ele-tag-round">
             {{ index + 1 }}
           </el-tag>
           <div class="ele-cell-content">{{ item.name }}</div>

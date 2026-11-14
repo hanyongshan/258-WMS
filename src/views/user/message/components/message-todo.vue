@@ -1,18 +1,8 @@
 <template>
-  <ele-pro-table
-    ref="table"
-    :columns="columns"
-    :datasource="datasource"
-    :selection.sync="selection"
-    tool-class="ele-toolbar-actions"
-  >
+  <ele-pro-table ref="table" :columns="columns" :datasource="datasource" :selection.sync="selection" tool-class="ele-toolbar-actions">
     <template slot="toolbar">
-      <el-button size="small" type="primary" @click="read">
-        批量完成
-      </el-button>
-      <el-button size="small" type="danger" @click="removeBatch">
-        删除待办
-      </el-button>
+      <el-button size="small" type="primary" @click="read"> 批量完成 </el-button>
+      <el-button size="small" type="danger" @click="removeBatch"> 删除待办 </el-button>
     </template>
     <template slot="status" slot-scope="{ row }">
       <span :class="['ele-text-danger', 'ele-text-info'][row.status]">
@@ -20,27 +10,9 @@
       </span>
     </template>
     <template slot="action" slot-scope="{ row }">
-      <el-link
-        type="primary"
-        :underline="false"
-        icon="el-icon-finished"
-        @click="view(row)"
-      >
-        完成
-      </el-link>
-      <el-popconfirm
-        class="ele-action"
-        title="确定要取消此待办吗?"
-        @confirm="remove(row)"
-      >
-        <el-link
-          type="danger"
-          slot="reference"
-          :underline="false"
-          icon="el-icon-circle-close"
-        >
-          取消
-        </el-link>
+      <el-link type="primary" :underline="false" icon="el-icon-finished" @click="view(row)"> 完成 </el-link>
+      <el-popconfirm class="ele-action" title="确定要取消此待办吗?" @confirm="remove(row)">
+        <el-link type="danger" slot="reference" :underline="false" icon="el-icon-circle-close"> 取消 </el-link>
       </el-popconfirm>
     </template>
   </ele-pro-table>

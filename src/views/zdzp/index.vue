@@ -2,15 +2,7 @@
   <div>
     <div class="ele-body" style="padding-bottom: 0px">
       <el-card shadow="never">
-        <el-form
-          ref="form"
-          :model="form"
-          label-width="100px"
-          label-position="center"
-          custom-class="ele-dialog-form"
-          :rules="rules"
-          @submit.native.prevent
-        >
+        <el-form ref="form" :model="form" label-width="100px" label-position="center" custom-class="ele-dialog-form" :rules="rules" @submit.native.prevent>
           <el-row :gutter="15">
             <el-col :span="6">
               <el-form-item label="物料信息" prop="cpbh">
@@ -25,31 +17,19 @@
           <el-row :gutter="15">
             <el-col :span="8">
               <el-form-item label="批号:" prop="lpxx">
-                <el-input
-                  clearable
-                  v-model="form.lpxx"
-                  placeholder="请输入批号"
-                />
+                <el-input clearable v-model="form.lpxx" placeholder="请输入批号" />
               </el-form-item>
             </el-col>
 
             <el-col :span="8">
               <el-form-item label="需求重量:" prop="xqsl">
-                <el-input
-                  clearable
-                  v-model="form.xqsl"
-                  placeholder="请输入重量"
-                />
+                <el-input clearable v-model="form.xqsl" placeholder="请输入重量" />
               </el-form-item>
             </el-col>
 
             <el-col :span="8">
               <el-form-item label="每托重量:" prop="mtsl">
-                <el-input
-                  clearable
-                  v-model="form.mtsl"
-                  placeholder="请输入重量"
-                />
+                <el-input clearable v-model="form.mtsl" placeholder="请输入重量" />
               </el-form-item>
             </el-col>
           </el-row>
@@ -63,11 +43,7 @@
 
             <el-col :sm="8">
               <el-form-item label="备注:" prop="bz">
-                <el-input
-                  clearable
-                  v-model="form.bz"
-                  placeholder="请输入备注"
-                />
+                <el-input clearable v-model="form.bz" placeholder="请输入备注" />
               </el-form-item>
             </el-col>
 
@@ -86,63 +62,23 @@
           </el-row> -->
         </el-form>
         <!-- 数据表格 -->
-        <ele-pro-table
-          ref="table"
-          row-key="cpbh"
-          :columns="columns"
-          :datasource="datasource"
-          default-expand-all
-          :need-page="false"
-          @done="onDone"
-          :parse-data="parseData"
-        >
+        <ele-pro-table ref="table" row-key="cpbh" :columns="columns" :datasource="datasource" default-expand-all :need-page="false" @done="onDone" :parse-data="parseData">
           <template slot="action2" slot-scope="{ row }">
-            <el-switch
-              v-model="row.status"
-              active-value="ENABLE"
-              inactive-value="DISABLE"
-              active-text="启用"
-              inactive-text="禁用"
-              @change="StatusChange(row.status, row.cpbh)"
-            />
+            <el-switch v-model="row.status" active-value="ENABLE" inactive-value="DISABLE" active-text="启用" inactive-text="禁用" @change="StatusChange(row.status, row.cpbh)" />
           </template>
 
           <!-- 操作列 -->
           <template slot="action" slot-scope="{ row }">
-            <el-link
-              type="primary"
-              :underline="false"
-              icon="el-icon-plus"
-              @click="openEdit(null, row.cpbh)"
-              v-permission="'base:wzlb:add'"
-              >修改需求入库数量</el-link
-            >
+            <el-link type="primary" :underline="false" icon="el-icon-plus" @click="openEdit(null, row.cpbh)" v-permission="'base:wzlb:add'">修改需求入库数量</el-link>
 
-            <el-popconfirm
-              class="ele-action"
-              title="确定要删除此物料编号吗？"
-              @confirm="remove(row)"
-            >
-              <el-link
-                type="danger"
-                slot="reference"
-                :underline="false"
-                v-permission="'base:goods:delete'"
-                icon="el-icon-delete"
-                >删除</el-link
-              >
+            <el-popconfirm class="ele-action" title="确定要删除此物料编号吗？" @confirm="remove(row)">
+              <el-link type="danger" slot="reference" :underline="false" v-permission="'base:goods:delete'" icon="el-icon-delete">删除</el-link>
             </el-popconfirm>
           </template>
         </ele-pro-table>
       </el-card>
     </div>
-    <wzlb-edit
-      :data="current"
-      :parent-id="parentId"
-      :menu-list="menuList"
-      :visible.sync="showEdit"
-      @done="reload"
-    />
+    <wzlb-edit :data="current" :parent-id="parentId" :menu-list="menuList" :visible.sync="showEdit" @done="reload" />
   </div>
 </template>
 
@@ -308,8 +244,7 @@
     },
     methods: {
       datasource() {
-        let sql =
-          'select zdzpbh as cpbh,lpxx,gc,bz,zdzpmc as cpmc,xqsl,yrksl,wrksl,status,mtsl from zdzpsz';
+        let sql = 'select zdzpbh as cpbh,lpxx,gc,bz,zdzpmc as cpmc,xqsl,yrksl,wrksl,status,mtsl from zdzpsz';
         return listSqlData({ sql });
       },
 
@@ -328,10 +263,7 @@
                 this.$message({ type: 'success', message: res });
                 this.reload();
                 this.$refs.form.resetFields();
-                this.formd = Object.assign(
-                  this.form,
-                  this.$options.data().form
-                );
+                this.formd = Object.assign(this.form, this.$options.data().form);
               })
               .catch((e) => {
                 this.loading = false;

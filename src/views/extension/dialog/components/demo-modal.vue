@@ -51,20 +51,10 @@
     >
       <el-form ref="form" :model="form" :rules="rules" label-width="82px">
         <el-form-item label="用户名:" prop="nickname">
-          <el-input
-            clearable
-            v-model="form.nickname"
-            placeholder="请输入用户名"
-          />
+          <el-input clearable v-model="form.nickname" placeholder="请输入用户名" />
         </el-form-item>
         <el-form-item label="性别:" prop="sex">
-          <el-select
-            clearable
-            class="ele-fluid"
-            v-model="form.sex"
-            placeholder="请选择性别"
-            :popper-append-to-body="false"
-          >
+          <el-select clearable class="ele-fluid" v-model="form.sex" placeholder="请选择性别" :popper-append-to-body="false">
             <el-option label="男" value="男" />
             <el-option label="女" value="女" />
           </el-select>
@@ -76,13 +66,7 @@
           <el-input clearable v-model="form.email" placeholder="请输入邮箱" />
         </el-form-item>
         <el-form-item label="个人简介:">
-          <el-input
-            :rows="4"
-            clearable
-            type="textarea"
-            v-model="form.introduction"
-            placeholder="请输入个人简介"
-          />
+          <el-input :rows="4" clearable type="textarea" v-model="form.introduction" placeholder="请输入个人简介" />
         </el-form-item>
       </el-form>
       <component-test />
@@ -161,11 +145,7 @@
     },
     computed: {
       modalResizable() {
-        return this.resizable === 'true'
-          ? true
-          : this.resizable === 'false'
-          ? false
-          : this.resizable;
+        return this.resizable === 'true' ? true : this.resizable === 'false' ? false : this.resizable;
       }
     },
     methods: {

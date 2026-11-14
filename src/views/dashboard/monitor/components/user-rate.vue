@@ -5,29 +5,18 @@
         <div class="ele-cell ele-cell-align-bottom">
           <div class="ele-text-heading" style="font-size: 48px">4.5</div>
           <div class="ele-cell-content" style="padding-bottom: 8px">
-            <el-rate
-              v-model="userRate"
-              disabled
-              show-score
-              text-color="#F7BA2A"
-              score-template="很棒"
-            />
+            <el-rate v-model="userRate" disabled show-score text-color="#F7BA2A" score-template="很棒" />
           </div>
         </div>
         <div class="ele-cell" style="margin: 15px 0">
           <div style="font-size: 29px" class="ele-text-placeholder">-0%</div>
-          <div class="ele-cell-content ele-text-small ele-text-secondary">
-            当前没有评价波动
-          </div>
+          <div class="ele-cell-content ele-text-small ele-text-secondary"> 当前没有评价波动 </div>
         </div>
         <div class="ele-cell">
           <div class="ele-cell-content">
             <el-progress :percentage="60" :show-text="false" status="success" />
           </div>
-          <div
-            style="width: 80px; white-space: nowrap"
-            class="ele-text-secondary"
-          >
+          <div style="width: 80px; white-space: nowrap" class="ele-text-secondary">
             <span><s></s><i class="el-icon-star-on"></i></span>
             <span> 5 : 368人</span>
           </div>
@@ -36,10 +25,7 @@
           <div class="ele-cell-content">
             <el-progress :percentage="40" :show-text="false" />
           </div>
-          <div
-            style="width: 80px; white-space: nowrap"
-            class="ele-text-secondary"
-          >
+          <div style="width: 80px; white-space: nowrap" class="ele-text-secondary">
             <span><s></s><i class="el-icon-star-on"></i></span>
             <span> 4 : 256人</span>
           </div>
@@ -48,26 +34,16 @@
           <div class="ele-cell-content">
             <el-progress :percentage="20" :show-text="false" status="warning" />
           </div>
-          <div
-            style="width: 80px; white-space: nowrap"
-            class="ele-text-secondary"
-          >
+          <div style="width: 80px; white-space: nowrap" class="ele-text-secondary">
             <span><s></s><i class="el-icon-star-on"></i></span>
             <span> 3 : 49人</span>
           </div>
         </div>
         <div class="ele-cell">
           <div class="ele-cell-content">
-            <el-progress
-              :percentage="10"
-              :show-text="false"
-              status="exception"
-            />
+            <el-progress :percentage="10" :show-text="false" status="exception" />
           </div>
-          <div
-            style="width: 80px; white-space: nowrap"
-            class="ele-text-secondary"
-          >
+          <div style="width: 80px; white-space: nowrap" class="ele-text-secondary">
             <span><s></s><i class="el-icon-star-on"></i></span>
             <span> 2 : 14人</span>
           </div>
@@ -76,10 +52,7 @@
           <div class="ele-cell-content">
             <el-progress :percentage="0" :show-text="false" />
           </div>
-          <div
-            style="width: 80px; white-space: nowrap"
-            class="ele-text-secondary"
-          >
+          <div style="width: 80px; white-space: nowrap" class="ele-text-secondary">
             <span><s></s><i class="el-icon-star-on"></i></span>
             <span> 1 : 0人</span>
           </div>
@@ -89,39 +62,23 @@
     <el-col :lg="8" :md="12">
       <el-card shadow="never" header="用户满意度">
         <div class="ele-cell" style="margin: 15px 0">
-          <div
-            class="ele-cell-content ele-text-center ele-text-heading"
-            style="font-size: 24px"
-          >
-            856
-          </div>
+          <div class="ele-cell-content ele-text-center ele-text-heading" style="font-size: 24px"> 856 </div>
           <div class="ele-cell-content ele-text-center">
             <div class="monitor-face-smile">
               <span></span>
             </div>
-            <div class="ele-text-secondary" style="margin-top: 5px">
-              正面评论
-            </div>
+            <div class="ele-text-secondary" style="margin-top: 5px"> 正面评论 </div>
           </div>
-          <h2 class="ele-cell-content ele-text-success ele-text-center">
-            82%
-          </h2>
+          <h2 class="ele-cell-content ele-text-success ele-text-center"> 82% </h2>
         </div>
         <el-divider />
         <div class="ele-cell" style="margin: 15px 0 12px 0">
-          <div
-            class="ele-cell-content ele-text-center ele-text-heading"
-            style="font-size: 24px"
-          >
-            60
-          </div>
+          <div class="ele-cell-content ele-text-center ele-text-heading" style="font-size: 24px"> 60 </div>
           <div class="ele-cell-content ele-text-center">
             <div class="monitor-face-cry">
               <span></span>
             </div>
-            <div class="ele-text-secondary" style="margin-top: 5px">
-              负面评论
-            </div>
+            <div class="ele-text-secondary" style="margin-top: 5px"> 负面评论 </div>
           </div>
           <h2 class="ele-cell-content ele-text-danger ele-text-center">9%</h2>
         </div>
@@ -131,28 +88,9 @@
       <el-card shadow="never" header="用户活跃度">
         <div class="ele-cell" style="padding: 35px 0; justify-content: center">
           <div class="monitor-progress-group">
-            <el-progress
-              type="circle"
-              :percentage="70"
-              status="success"
-              :show-text="false"
-              :width="140"
-            />
-            <el-progress
-              type="circle"
-              :percentage="60"
-              :show-text="false"
-              :width="115"
-              :stroke-width="5"
-            />
-            <el-progress
-              type="circle"
-              :percentage="35"
-              status="exception"
-              :show-text="false"
-              :width="90"
-              :stroke-width="4"
-            />
+            <el-progress type="circle" :percentage="70" status="success" :show-text="false" :width="140" />
+            <el-progress type="circle" :percentage="60" :show-text="false" :width="115" :stroke-width="5" />
+            <el-progress type="circle" :percentage="35" status="exception" :show-text="false" :width="90" :stroke-width="4" />
           </div>
           <div class="monitor-progress-legends" style="padding-left: 12px">
             <div class="ele-text-small">

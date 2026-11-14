@@ -5,9 +5,8 @@ import axios from '@/utils/request';
  * @param params 查询条件
  */
 export async function listDepartment(params) {
-  const res = await axios.post('/wms/servlet/server/department/getlist', 
-    params);
- if (res.data.state === 1) {
+  const res = await axios.post('/wms/servlet/server/department/getlist', params);
+  if (res.data.state === 1) {
     return res.data;
   }
   return Promise.reject(new Error(res.data.msg));
@@ -48,6 +47,3 @@ export async function removeDepartment(menuId) {
   }
   return Promise.reject(new Error(res.data.msg));
 }
-
-
-

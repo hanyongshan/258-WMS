@@ -1,18 +1,7 @@
 <!-- 机构类型选择下拉框 -->
 <template>
-  <el-select
-    clearable
-    :value="value"
-    class="ele-fluid"
-    :placeholder="placeholder"
-    @input="updateValue"
-  >
-    <el-option
-      v-for="item in data"
-      :key="item.dictDataId"
-      :value="item.dictDataCode"
-      :label="item.dictDataName"
-    />
+  <el-select clearable :value="value" class="ele-fluid" :placeholder="placeholder" @input="updateValue">
+    <el-option v-for="item in data" :key="item.dictDataId" :value="item.dictDataCode" :label="item.dictDataName" />
   </el-select>
 </template>
 

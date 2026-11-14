@@ -32,10 +32,7 @@
       printAnyHtml() {
         printHtml({
           ...this.option,
-          html: [
-            '<h1 style="color: #1890ff;">EleAdmin 后台管理模板</h1>',
-            '<div style="color: #F51D2C;">通用型后台管理模板, 界面美观、开箱即用</div>'
-          ].join('')
+          html: ['<h1 style="color: #1890ff;">EleAdmin 后台管理模板</h1>', '<div style="color: #F51D2C;">通用型后台管理模板, 界面美观、开箱即用</div>'].join('')
         });
       },
       /* 打印设置页眉页脚 */
@@ -43,11 +40,7 @@
         printHtml({
           ...this.option,
           margin: 0,
-          html: [
-            '<div style="padding: 0 60px;">',
-            Array(38).join('<h3>EleAdmin 后台管理模板</h3>'),
-            '</div>'
-          ].join(''),
+          html: ['<div style="padding: 0 60px;">', Array(38).join('<h3>EleAdmin 后台管理模板</h3>'), '</div>'].join(''),
           header: `
           <div style="display: flex;font-size: 12px;padding: 15px 30px 25px;">
             <div>我是页眉左侧</div>

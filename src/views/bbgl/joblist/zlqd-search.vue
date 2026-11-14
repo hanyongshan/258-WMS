@@ -11,13 +11,7 @@
     v-dialog-set-top
     v-dialog-movable="moveOut"
   >
-    <el-form
-      :model="where"
-      label-width="100px"
-      class="ele-form-search"
-      @keyup.enter.native="reload"
-      @submit.native.prevent
-    >
+    <el-form :model="where" label-width="100px" class="ele-form-search" @keyup.enter.native="reload" @submit.native.prevent>
       <el-row :gutter="15">
         <el-col :md="8" :sm="12">
           <el-form-item label="单据状态:">
@@ -35,11 +29,11 @@
         </el-col>
         <el-col :md="8" :sm="12">
           <el-form-item label="单据类型:">
-            <djlx-select v-model="where.djlx" ></djlx-select>
+            <djlx-select v-model="where.djlx"></djlx-select>
           </el-form-item>
         </el-col>
-        </el-row>
-       <el-row :gutter="15">
+      </el-row>
+      <el-row :gutter="15">
         <el-col :md="8" :sm="12">
           <el-form-item label="品号:">
             <el-input clearable v-model="where.cpbh" placeholder="请输入" />
@@ -55,7 +49,7 @@
             <el-input clearable v-model="where.lpxx" placeholder="请输入" />
           </el-form-item>
         </el-col>
-          <!-- <el-col :md="6" :sm="12">
+        <!-- <el-col :md="6" :sm="12">
           <el-form-item label="客户:">
             <el-input clearable v-model="where.cpgg1" placeholder="请输入" />
           </el-form-item>
@@ -92,16 +86,16 @@
         <el-col :md="12">
           <el-form-item label="完成时间:">
             <el-date-picker
-                v-model="where.wcsj"
-                suffix-icon="el-icon-date"
-                type="datetimerange"
-                range-separator="至"
-                start-placeholder="开始时间"
-                end-placeholder="结束时间"
-                value-format="yyyy-MM-dd HH:mm:ss"
-                :clearable="true"
-                style="width: 100%;"
-              ></el-date-picker>
+              v-model="where.wcsj"
+              suffix-icon="el-icon-date"
+              type="datetimerange"
+              range-separator="至"
+              start-placeholder="开始时间"
+              end-placeholder="结束时间"
+              value-format="yyyy-MM-dd HH:mm:ss"
+              :clearable="true"
+              style="width: 100%"
+            ></el-date-picker>
           </el-form-item>
         </el-col>
       </el-row>
@@ -114,58 +108,56 @@
   </el-dialog>
 </template>
 
-
 <script>
-import DjlxSelect from '@/skcomponents/zldjlx-select.vue';
-export default {
-  name: "CPZYZLQDSEARCH",
-  components: { DjlxSelect },
-  props: {
-    // 弹窗是否打开
-    visible: Boolean,
-  },
-  data() {
-    return {
-      // visible: false,
-      moveOut: true,
-      where: { rq: undefined, zt: 2,},
-      currpage :1,
-    };
-  },
-  watch: { where: {
-        handler: function() {
-           this.currpage = 1
-        },
-
-      }},
-  created() {
-      this.initrq()
-  },
-  methods: {
-    /* 保存编辑 */
-    /* 刷新表格 */
-    reload() {
-      this.$emit('search', this.where, this.currpage );
-      this.updateVisible(false)
+  import DjlxSelect from '@/skcomponents/zldjlx-select.vue';
+  export default {
+    name: 'CPZYZLQDSEARCH',
+    components: { DjlxSelect },
+    props: {
+      // 弹窗是否打开
+      visible: Boolean
     },
-    /* 重置搜索 */
-    reset() {
-      this.where = {};
-      this.initrq()
+    data() {
+      return {
+        // visible: false,
+        moveOut: true,
+        where: { rq: undefined, zt: 2 },
+        currpage: 1
+      };
     },
-    /* 更新visible */
-    updateVisible(value) {
-      this.where = {}
-      this.initrq()
-      this.$emit("update:visible", value)
+    watch: {
+      where: {
+        handler: function () {
+          this.currpage = 1;
+        }
+      }
     },
-    initrq()
-    {
-       this.where.rq = [this.$util.toDateString(new Date(), "yyyy-MM-dd"), this.$util.toDateString(new Date(), "yyyy-MM-dd")]
+    created() {
+      this.initrq();
     },
-  },
-};
+    methods: {
+      /* 保存编辑 */
+      /* 刷新表格 */
+      reload() {
+        this.$emit('search', this.where, this.currpage);
+        this.updateVisible(false);
+      },
+      /* 重置搜索 */
+      reset() {
+        this.where = {};
+        this.initrq();
+      },
+      /* 更新visible */
+      updateVisible(value) {
+        this.where = {};
+        this.initrq();
+        this.$emit('update:visible', value);
+      },
+      initrq() {
+        this.where.rq = [this.$util.toDateString(new Date(), 'yyyy-MM-dd'), this.$util.toDateString(new Date(), 'yyyy-MM-dd')];
+      }
+    }
+  };
 </script>
 
-<style scoped>
-</style>
+<style scoped></style>

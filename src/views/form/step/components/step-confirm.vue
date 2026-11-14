@@ -1,18 +1,7 @@
 <template>
-  <el-form
-    ref="form"
-    :model="form"
-    :rules="rules"
-    label-width="100px"
-    class="ele-form-detail"
-  >
+  <el-form ref="form" :model="form" :rules="rules" label-width="100px" class="ele-form-detail">
     <div style="margin-bottom: 20px; padding: 0 20px">
-      <el-alert
-        title="确认转账后, 资金将直接打入对方账户, 无法退回。"
-        type="info"
-        show-icon
-        class="ele-alert-border"
-      />
+      <el-alert title="确认转账后, 资金将直接打入对方账户, 无法退回。" type="info" show-icon class="ele-alert-border" />
     </div>
     <el-form-item label="付款账户:">
       <span>{{ data.account }}</span>
@@ -32,17 +21,11 @@
     </div>
     <el-form-item label="支付密码:" prop="password" style="margin-bottom: 22px">
       <div style="max-width: 280px; padding-right: 15px">
-        <el-input
-          v-model="form.password"
-          placeholder="请输入支付密码"
-          show-password
-        />
+        <el-input v-model="form.password" placeholder="请输入支付密码" show-password />
       </div>
     </el-form-item>
     <el-form-item>
-      <el-button type="primary" :loading="loading" @click="submit">
-        下一步
-      </el-button>
+      <el-button type="primary" :loading="loading" @click="submit"> 下一步 </el-button>
       <el-button class="hidden-xs-only" @click="back">上一步</el-button>
     </el-form-item>
   </el-form>

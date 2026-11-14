@@ -6,12 +6,7 @@
     </template>
     <div class="workplace-goal-wrap">
       <div class="workplace-goal-group">
-        <el-progress
-          :width="170"
-          :percentage="80"
-          type="dashboard"
-          :format="() => ''"
-        />
+        <el-progress :width="170" :percentage="80" type="dashboard" :format="() => ''" />
         <div class="workplace-goal-content">
           <el-tag size="large" class="ele-tag-round">
             <i class="el-icon-s-data"></i>

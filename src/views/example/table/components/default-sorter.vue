@@ -1,15 +1,7 @@
 <template>
   <el-card shadow="never">
     <!-- 数据表格 -->
-    <ele-pro-table
-      ref="table"
-      row-key="userId"
-      title="设置默认排序和筛选"
-      :columns="columns"
-      :datasource="datasource"
-      :default-sort="{ prop: 'username', order: 'ascending' }"
-      size="mini"
-    />
+    <ele-pro-table ref="table" row-key="userId" title="设置默认排序和筛选" :columns="columns" :datasource="datasource" :default-sort="{ prop: 'username', order: 'ascending' }" size="mini" />
   </el-card>
 </template>
 

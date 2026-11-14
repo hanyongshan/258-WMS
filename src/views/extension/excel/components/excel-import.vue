@@ -2,64 +2,29 @@
   <el-card shadow="never" header="导入excel">
     <!-- 操作按钮 -->
     <div class="ele-table-tool ele-action-group">
-      <el-upload
-        action=""
-        :before-upload="importFile"
-        :show-file-list="false"
-        class="ele-action"
-        accept=".xls,.xlsx,.csv"
-      >
+      <el-upload action="" :before-upload="importFile" :show-file-list="false" class="ele-action" accept=".xls,.xlsx,.csv">
         <el-button size="small" class="hidden-xs-only">导入excel</el-button>
       </el-upload>
-      <el-upload
-        action=""
-        :before-upload="importFile2"
-        :show-file-list="false"
-        class="ele-action"
-        accept=".xls,.xlsx,.csv"
-      >
+      <el-upload action="" :before-upload="importFile2" :show-file-list="false" class="ele-action" accept=".xls,.xlsx,.csv">
         <el-button size="small">导入自动拆分合并</el-button>
       </el-upload>
-      <el-upload
-        action=""
-        :before-upload="importFile3"
-        :show-file-list="false"
-        class="ele-action"
-        accept=".xls,.xlsx,.csv"
-      >
+      <el-upload action="" :before-upload="importFile3" :show-file-list="false" class="ele-action" accept=".xls,.xlsx,.csv">
         <el-button size="small">导入保持合并样式</el-button>
       </el-upload>
     </div>
     <!-- 数据表格 -->
-    <el-table
-      :data="importData"
-      :span-method="spanMethod"
-      size="mini"
-      border
-      style="width: 100%"
-    >
+    <el-table :data="importData" :span-method="spanMethod" size="mini" border style="width: 100%">
       <el-table-column type="index" width="45" align="center" />
-      <el-table-column
-        v-for="(key, index) in importTitle"
-        :key="index"
-        :prop="key"
-        :label="key"
-        align="center"
-        show-overflow-tooltip
-      />
+      <el-table-column v-for="(key, index) in importTitle" :key="index" :prop="key" :label="key" align="center" show-overflow-tooltip />
     </el-table>
     <el-row :gutter="30">
       <el-col :md="12">
         <div style="padding: 15px 0">二维数组格式数据:</div>
-        <pre style="max-height: 300px; overflow: auto">{{
-          JSON.stringify(importDataAoa, null, 4)
-        }}</pre>
+        <pre style="max-height: 300px; overflow: auto">{{ JSON.stringify(importDataAoa, null, 4) }}</pre>
       </el-col>
       <el-col :md="12">
         <div style="padding: 15px 0">JSON格式数据:</div>
-        <pre style="max-height: 300px; overflow: auto">{{
-          JSON.stringify(importData, null, 4)
-        }}</pre>
+        <pre style="max-height: 300px; overflow: auto">{{ JSON.stringify(importData, null, 4) }}</pre>
       </el-col>
     </el-row>
   </el-card>
@@ -210,34 +175,7 @@
       },
       /* 生成 Excel 列字母序号 */
       getCharByIndex(index) {
-        const chars = [
-          'A',
-          'B',
-          'C',
-          'D',
-          'E',
-          'F',
-          'G',
-          'H',
-          'I',
-          'J',
-          'K',
-          'L',
-          'M',
-          'N',
-          'O',
-          'P',
-          'Q',
-          'R',
-          'S',
-          'T',
-          'U',
-          'V',
-          'W',
-          'X',
-          'Y',
-          'Z'
-        ];
+        const chars = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
         if (index < chars.length) {
           return chars[index];
         }

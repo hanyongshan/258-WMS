@@ -62,8 +62,7 @@
             infoWindow.open(this.mapInsLocation, [114.346084, 30.511215]);
             const icon = new AMap.Icon({
               size: new AMap.Size(25, 34),
-              image:
-                '//a.amap.com/jsapi_demos/static/demo-center/icons/poi-marker-red.png',
+              image: '//a.amap.com/jsapi_demos/static/demo-center/icons/poi-marker-red.png',
               imageSize: new AMap.Size(25, 34)
             });
             const marker = new AMap.Marker({

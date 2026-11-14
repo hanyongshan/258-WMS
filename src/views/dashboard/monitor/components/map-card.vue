@@ -2,26 +2,14 @@
   <el-card shadow="never" header="用户分布">
     <el-row>
       <el-col :sm="18">
-        <v-chart
-          ref="userCountMapChart"
-          style="height: 444px"
-          :option="userCountMapOption"
-        />
+        <v-chart ref="userCountMapChart" style="height: 444px" :option="userCountMapOption" />
       </el-col>
       <el-col :sm="6">
         <div style="padding: 10px 5px 0 0">
-          <div
-            v-for="(item, index) in userCountDataRank"
-            :key="index"
-            class="monitor-user-count-item ele-cell"
-          >
+          <div v-for="(item, index) in userCountDataRank" :key="index" class="monitor-user-count-item ele-cell">
             <div>{{ item.name }}</div>
             <div class="ele-cell-content">
-              <el-progress
-                :stroke-width="10"
-                :show-text="false"
-                :percentage="item.percent"
-              />
+              <el-progress :stroke-width="10" :show-text="false" :percentage="item.percent" />
             </div>
             <div>{{ item.value }}</div>
           </div>
@@ -35,22 +23,12 @@
   import { use, registerMap } from 'echarts/core';
   import { CanvasRenderer } from 'echarts/renderers';
   import { MapChart } from 'echarts/charts';
-  import {
-    VisualMapComponent,
-    GeoComponent,
-    TooltipComponent
-  } from 'echarts/components';
+  import { VisualMapComponent, GeoComponent, TooltipComponent } from 'echarts/components';
   import VChart from 'vue-echarts';
   import { getChinaMapData, getUserCountList } from '@/api/dashboard/monitor';
   import { echartsMixin } from '@/utils/echarts-mixin';
 
-  use([
-    CanvasRenderer,
-    MapChart,
-    VisualMapComponent,
-    GeoComponent,
-    TooltipComponent
-  ]);
+  use([CanvasRenderer, MapChart, VisualMapComponent, GeoComponent, TooltipComponent]);
 
   export default {
     name: 'MapCard',

@@ -1,16 +1,7 @@
 <template>
   <el-card shadow="never" header="支持多选">
-    <ele-image-upload
-      v-model="images"
-      :limit="8"
-      :drag="true"
-      :multiple="true"
-      :upload-handler="uploadHandler"
-      @upload="onUpload"
-    />
-    <el-button type="primary" size="small" @click="getData">
-      获取数据
-    </el-button>
+    <ele-image-upload v-model="images" :limit="8" :drag="true" :multiple="true" :upload-handler="uploadHandler" @upload="onUpload" />
+    <el-button type="primary" size="small" @click="getData"> 获取数据 </el-button>
   </el-card>
 </template>
 

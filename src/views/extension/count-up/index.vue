@@ -2,12 +2,7 @@
   <div class="ele-body">
     <el-card shadow="never" header="滚动数字">
       <h1 style="padding-left: 10px">
-        <vue-count-up
-          :delay="0"
-          :end-val="demoNum"
-          :options="option"
-          @ready="onReady"
-        />
+        <vue-count-up :delay="0" :end-val="demoNum" :options="option" @ready="onReady" />
       </h1>
       <div style="margin-top: 15px">
         <el-button size="mini" @click="restart">重新开始</el-button>

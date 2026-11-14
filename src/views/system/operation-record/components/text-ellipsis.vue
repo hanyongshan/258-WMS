@@ -1,16 +1,8 @@
 <!-- 文本超出隐藏 -->
 <template>
-  <div
-    :class="[
-      'demo-text-ellipsis ele-bg-white ele-border-lighter',
-      { expanded: expanded }
-    ]"
-  >
+  <div :class="['demo-text-ellipsis ele-bg-white ele-border-lighter', { expanded: expanded }]">
     <div>{{ content }}</div>
-    <div
-      class="demo-text-ellipsis-footer ele-border-lighter ele-bg-white"
-      @click="expanded = !expanded"
-    >
+    <div class="demo-text-ellipsis-footer ele-border-lighter ele-bg-white" @click="expanded = !expanded">
       <i :class="expanded ? 'el-icon-arrow-up' : 'el-icon-arrow-down'"></i>
     </div>
   </div>

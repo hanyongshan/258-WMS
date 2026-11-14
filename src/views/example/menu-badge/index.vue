@@ -3,29 +3,13 @@
     <el-card shadow="never">
       <el-form label-width="90px" style="max-width: 360px; padding-top: 20px">
         <el-form-item label="菜单:">
-          <ele-tree-select
-            clearable
-            v-model="path"
-            :data="menus"
-            default-expand-all
-            placeholder="请选择菜单"
-          />
+          <ele-tree-select clearable v-model="path" :data="menus" default-expand-all placeholder="请选择菜单" />
         </el-form-item>
         <el-form-item label="徽章值:">
-          <el-input
-            v-model="badge"
-            placeholder="请输入徽章值"
-            clearable
-            :maxlength="20"
-          />
+          <el-input v-model="badge" placeholder="请输入徽章值" clearable :maxlength="20" />
         </el-form-item>
         <el-form-item label="徽章颜色:">
-          <el-select
-            v-model="color"
-            placeholder="请选择徽章颜色"
-            clearable
-            class="ele-fluid"
-          >
+          <el-select v-model="color" placeholder="请选择徽章颜色" clearable class="ele-fluid">
             <el-option label="primary" value="primary" />
             <el-option label="success" value="success" />
             <el-option label="warning" value="warning" />

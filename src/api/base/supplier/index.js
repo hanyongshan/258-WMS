@@ -5,8 +5,7 @@ import axios from '@/utils/request';
  * @param params 查询条件
  */
 export async function listSupplier(params) {
-  const res = await axios.post('/wms/servlet/server/supplier/getlist', 
-    params);
+  const res = await axios.post('/wms/servlet/server/supplier/getlist', params);
   if (res.data.state === 1) {
     return res.data;
   }

@@ -6,98 +6,30 @@
           <div>默认样式:</div>
           <div class="ele-cell-content">
             <el-tag :size="tagSize" :effect="tagTheme">标签一</el-tag>
-            <el-tag :size="tagSize" :effect="tagTheme" type="success">
-              标签二
-            </el-tag>
-            <el-tag :size="tagSize" :effect="tagTheme" type="info">
-              标签三
-            </el-tag>
-            <el-tag :size="tagSize" :effect="tagTheme" type="warning">
-              标签四
-            </el-tag>
-            <el-tag :size="tagSize" :effect="tagTheme" type="danger">
-              标签五
-            </el-tag>
+            <el-tag :size="tagSize" :effect="tagTheme" type="success"> 标签二 </el-tag>
+            <el-tag :size="tagSize" :effect="tagTheme" type="info"> 标签三 </el-tag>
+            <el-tag :size="tagSize" :effect="tagTheme" type="warning"> 标签四 </el-tag>
+            <el-tag :size="tagSize" :effect="tagTheme" type="danger"> 标签五 </el-tag>
           </div>
         </div>
         <div class="ele-cell">
           <div>圆角样式:</div>
           <div class="ele-cell-content">
-            <el-tag :size="tagSize" :effect="tagTheme" class="ele-tag-radius">
-              标签一
-            </el-tag>
-            <el-tag
-              :size="tagSize"
-              :effect="tagTheme"
-              type="success"
-              class="ele-tag-radius"
-            >
-              标签二
-            </el-tag>
-            <el-tag
-              :size="tagSize"
-              :effect="tagTheme"
-              type="info"
-              class="ele-tag-radius"
-            >
-              标签三
-            </el-tag>
-            <el-tag
-              :size="tagSize"
-              :effect="tagTheme"
-              type="warning"
-              class="ele-tag-radius"
-            >
-              标签四
-            </el-tag>
-            <el-tag
-              :size="tagSize"
-              :effect="tagTheme"
-              type="danger"
-              class="ele-tag-radius"
-            >
-              标签五
-            </el-tag>
+            <el-tag :size="tagSize" :effect="tagTheme" class="ele-tag-radius"> 标签一 </el-tag>
+            <el-tag :size="tagSize" :effect="tagTheme" type="success" class="ele-tag-radius"> 标签二 </el-tag>
+            <el-tag :size="tagSize" :effect="tagTheme" type="info" class="ele-tag-radius"> 标签三 </el-tag>
+            <el-tag :size="tagSize" :effect="tagTheme" type="warning" class="ele-tag-radius"> 标签四 </el-tag>
+            <el-tag :size="tagSize" :effect="tagTheme" type="danger" class="ele-tag-radius"> 标签五 </el-tag>
           </div>
         </div>
         <div class="ele-cell">
           <div>圆形样式:</div>
           <div class="ele-cell-content">
-            <el-tag :size="tagSize" :effect="tagTheme" class="ele-tag-round">
-              1
-            </el-tag>
-            <el-tag
-              :size="tagSize"
-              :effect="tagTheme"
-              type="success"
-              class="ele-tag-round"
-            >
-              2
-            </el-tag>
-            <el-tag
-              :size="tagSize"
-              :effect="tagTheme"
-              type="info"
-              class="ele-tag-round"
-            >
-              3
-            </el-tag>
-            <el-tag
-              :size="tagSize"
-              :effect="tagTheme"
-              type="warning"
-              class="ele-tag-round"
-            >
-              4
-            </el-tag>
-            <el-tag
-              :size="tagSize"
-              :effect="tagTheme"
-              type="danger"
-              class="ele-tag-round"
-            >
-              5
-            </el-tag>
+            <el-tag :size="tagSize" :effect="tagTheme" class="ele-tag-round"> 1 </el-tag>
+            <el-tag :size="tagSize" :effect="tagTheme" type="success" class="ele-tag-round"> 2 </el-tag>
+            <el-tag :size="tagSize" :effect="tagTheme" type="info" class="ele-tag-round"> 3 </el-tag>
+            <el-tag :size="tagSize" :effect="tagTheme" type="warning" class="ele-tag-round"> 4 </el-tag>
+            <el-tag :size="tagSize" :effect="tagTheme" type="danger" class="ele-tag-round"> 5 </el-tag>
           </div>
         </div>
         <div class="ele-cell">
@@ -127,12 +59,7 @@
       <ele-tags-input v-model="tags" :size="tagSize" :effect="tagTheme" />
       <div style="margin: 8px 0">{{ JSON.stringify(tags) }}</div>
       <div style="margin: 8px 0">自定义异步验证:</div>
-      <ele-tags-input
-        :validator="validator"
-        v-model="tags2"
-        :size="tagSize"
-        :effect="tagTheme"
-      />
+      <ele-tags-input :validator="validator" v-model="tags2" :size="tagSize" :effect="tagTheme" />
     </el-card>
     <el-card shadow="never" header="状态文字" body-style="overflow: auto;">
       <div style="min-width: 360px">

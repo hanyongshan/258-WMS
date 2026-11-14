@@ -1,13 +1,6 @@
 <!-- 编辑弹窗 -->
 <template>
-  <el-dialog
-    width="720px"
-    :visible="visible"
-    :close-on-click-modal="false"
-    custom-class="ele-dialog-form"
-    :title="isUpdate ? '修改' : '添加'"
-    @update:visible="updateVisible"
-  >
+  <el-dialog width="720px" :visible="visible" :close-on-click-modal="false" custom-class="ele-dialog-form" :title="isUpdate ? '修改' : '添加'" @update:visible="updateVisible">
     <el-form ref="form" :model="form" :rules="rules" label-width="92px">
       <div style="margin: 6px 0 28px 0">
         <el-divider />
@@ -15,7 +8,7 @@
       <el-row :gutter="15">
         <el-col :sm="12">
           <el-form-item label="代码:" prop="dm">
-            <el-input clearable v-model="form.dm" placeholder="请输入代码" :disabled="isUpdate"/>
+            <el-input clearable v-model="form.dm" placeholder="请输入代码" :disabled="isUpdate" />
           </el-form-item>
           <el-form-item label="名称:" prop="mc">
             <el-input clearable v-model="form.mc" placeholder="请输入名称" />
@@ -31,110 +24,106 @@
 </template>
 
 <script>
-import { maintainOtherTable } from '@/api/base/othetable';
-const DEFAULT_FORM = {
-  dm: undefined,
-  mc: undefined,
-};
+  import { maintainOtherTable } from '@/api/base/othetable';
+  const DEFAULT_FORM = {
+    dm: undefined,
+    mc: undefined
+  };
 
-export default {
-  name: 'CkxxEdit',
-  components: {},
-  props: {
-    // 弹窗是否打开
-    visible: Boolean,
-    // 修改回显的数据
-    data: Object,
-    // 上级菜单id
-    parentId: String,
-    // 全部菜单数据
-    menuList: Array
-  },
-  data() {
-    return {
-      // 表单数据
-      form: { ...DEFAULT_FORM },
-      // 表单验证规则
-      rules: {
-        dm: [
-          {
-            required: true,
-            message: '请输入代码',
-            trigger: 'blur'
+  export default {
+    name: 'CkxxEdit',
+    components: {},
+    props: {
+      // 弹窗是否打开
+      visible: Boolean,
+      // 修改回显的数据
+      data: Object,
+      // 上级菜单id
+      parentId: String,
+      // 全部菜单数据
+      menuList: Array
+    },
+    data() {
+      return {
+        // 表单数据
+        form: { ...DEFAULT_FORM },
+        // 表单验证规则
+        rules: {
+          dm: [
+            {
+              required: true,
+              message: '请输入代码',
+              trigger: 'blur'
+            }
+          ],
+          mc: [
+            {
+              required: true,
+              message: '请输入名称',
+              trigger: 'blur'
+            }
+          ]
+        },
+        // 提交状态
+        loading: false,
+        // 是否是修改
+        isUpdate: false
+      };
+    },
+    computed: {},
+    methods: {
+      /* 保存编辑 */
+      save() {
+        this.$refs['form'].validate((valid) => {
+          if (!valid) {
+            return false;
           }
-        ],
-        mc: [
-          {
-            required: true,
-            message: '请输入名称',
-            trigger: 'blur'
-          }
-        ]
+          this.loading = true;
+          let opr = this.isUpdate ? '2' : '1';
+          const data = {
+            ...this.form,
+            table: 'ckxx_ERP',
+            key: 'dm',
+            opr: opr
+          };
+          // const saveOrUpdate = this.isUpdate ? updateMenu : addMenu;
+          // saveOrUpdate(data)
+          maintainOtherTable(data)
+            .then((msg) => {
+              this.loading = false;
+              this.$message.success(msg);
+              this.updateVisible(false);
+              this.$emit('done');
+            })
+            .catch((e) => {
+              this.loading = false;
+              this.$message.error(e.message);
+            });
+        });
       },
-      // 提交状态
-      loading: false,
-      // 是否是修改
-      isUpdate: false
-    };
-  },
-  computed: {
-  },
-  methods: {
-    /* 保存编辑 */
-    save() {
-      this.$refs['form'].validate((valid) => {
-        if (!valid) {
-          return false;
-        }
-        this.loading = true;
-        let opr = this.isUpdate
-          ? '2'
-          : '1';
-        const data = {
-          ...this.form,
-          'table': 'ckxx_ERP',
-          'key': 'dm',
-          'opr': opr,
-        };
-        // const saveOrUpdate = this.isUpdate ? updateMenu : addMenu;
-        // saveOrUpdate(data)
-        maintainOtherTable(data)
-          .then((msg) => {
-            this.loading = false;
-            this.$message.success(msg);
-            this.updateVisible(false);
-            this.$emit('done');
-          })
-          .catch((e) => {
-            this.loading = false;
-            this.$message.error(e.message);
-          });
-      });
+      /* 更新visible */
+      updateVisible(value) {
+        this.$emit('update:visible', value);
+      }
     },
-    /* 更新visible */
-    updateVisible(value) {
-      this.$emit('update:visible', value);
-    },
-
-  },
-  watch: {
-    visible(visible) {
-      if (visible) {
-        if (this.data) {
-          this.$util.assignObject(this.form, {
-            ...this.data
-          });
-          this.isUpdate = true;
+    watch: {
+      visible(visible) {
+        if (visible) {
+          if (this.data) {
+            this.$util.assignObject(this.form, {
+              ...this.data
+            });
+            this.isUpdate = true;
+          } else {
+            this.isUpdate = false;
+          }
         } else {
-          this.isUpdate = false;
+          this.$refs['form'].clearValidate();
+          this.form = { ...DEFAULT_FORM };
         }
-      } else {
-        this.$refs['form'].clearValidate();
-        this.form = { ...DEFAULT_FORM };
       }
     }
-  }
-};
+  };
 </script>
 
 <style scoped></style>

@@ -1,9 +1,5 @@
 <template>
-  <el-card
-    shadow="never"
-    body-style="padding: 11px;"
-    class="workplace-table-card"
-  >
+  <el-card shadow="never" body-style="padding: 11px;" class="workplace-table-card">
     <template slot="header">
       <span>{{ title }}</span>
       <more-icon @remove="onRemove" @edit="onEdit" />
@@ -17,40 +13,11 @@
           </el-link>
         </template>
       </el-table-column>
-      <el-table-column
-        label="开始时间"
-        prop="startDate"
-        width="95"
-        min-width="80"
-        align="center"
-        show-overflow-tooltip
-      />
-      <el-table-column
-        prop="endDate"
-        label="结束时间"
-        width="95"
-        min-width="80"
-        align="center"
-        show-overflow-tooltip
-      />
-      <el-table-column
-        label="状态"
-        width="70"
-        min-width="60"
-        align="center"
-        show-overflow-tooltip
-      >
+      <el-table-column label="开始时间" prop="startDate" width="95" min-width="80" align="center" show-overflow-tooltip />
+      <el-table-column prop="endDate" label="结束时间" width="95" min-width="80" align="center" show-overflow-tooltip />
+      <el-table-column label="状态" width="70" min-width="60" align="center" show-overflow-tooltip>
         <template slot-scope="{ row }">
-          <span
-            :class="
-              [
-                'ele-text-success',
-                'ele-text-danger',
-                'ele-text-warning',
-                'ele-text-info ele-text-delete'
-              ][row.status]
-            "
-          >
+          <span :class="['ele-text-success', 'ele-text-danger', 'ele-text-warning', 'ele-text-info ele-text-delete'][row.status]">
             {{ ['进行中', '已延期', '未开始', '已结束'][row.status] }}
           </span>
         </template>
@@ -145,12 +112,7 @@
 </script>
 
 <style scoped>
-  .workplace-table-card
-    ::v-deep
-    .el-table
-    tbody
-    > .el-table__row:last-child
-    td {
+  .workplace-table-card ::v-deep .el-table tbody > .el-table__row:last-child td {
     border-bottom: none;
   }
 

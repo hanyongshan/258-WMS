@@ -2,31 +2,14 @@
   <el-card shadow="never" header="懒加载">
     <div style="margin-bottom: 12px">单选：</div>
     <div style="max-width: 260px">
-      <ele-tree-select
-        v-model="value"
-        :clearable="true"
-        :lazy="true"
-        placeholder="请选择"
-        :load="loadNode"
-        :init-value="initValue"
-      />
+      <ele-tree-select v-model="value" :clearable="true" :lazy="true" placeholder="请选择" :load="loadNode" :init-value="initValue" />
     </div>
     <div style="margin: 12px 0">多选：</div>
     <div style="max-width: 260px">
-      <ele-tree-select
-        v-model="value2"
-        :multiple="true"
-        :clearable="true"
-        :lazy="true"
-        placeholder="请选择"
-        :load="loadNode"
-        :init-value="initValue2"
-      />
+      <ele-tree-select v-model="value2" :multiple="true" :clearable="true" :lazy="true" placeholder="请选择" :load="loadNode" :init-value="initValue2" />
     </div>
     <div style="margin-top: 12px">
-      <el-button size="small" type="primary" @click="setInitValue">
-        回显数据
-      </el-button>
+      <el-button size="small" type="primary" @click="setInitValue"> 回显数据 </el-button>
     </div>
   </el-card>
 </template>

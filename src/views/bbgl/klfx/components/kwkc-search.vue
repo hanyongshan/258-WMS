@@ -11,14 +11,7 @@
     v-dialog-set-top
     v-dialog-movable="moveOut"
   >
-    <el-form
-      :model="where"
-      label-width="100px"
-      class="ele-form-search"
-      @keyup.enter.native="reload"
-      @submit.native.prevent
-    >
-
+    <el-form :model="where" label-width="100px" class="ele-form-search" @keyup.enter.native="reload" @submit.native.prevent>
       <el-row :gutter="12">
         <el-col :md="12" :sm="12">
           <el-form-item label="状态:">
@@ -34,7 +27,6 @@
             <wzlb-tree-select v-model="where.wzlbtree" ref="wzlb"></wzlb-tree-select>
           </el-form-item>
         </el-col>
-        
       </el-row>
       <el-row :gutter="12">
         <el-col :md="12" :sm="12">
@@ -49,12 +41,7 @@
         </el-col> -->
         <el-col :md="12" :sm="12">
           <el-form-item label="重量(KG) > ">
-            <el-input
-              clearable
-              v-model="where.sl"
-              oninput="value=value.replace(/^(-|+)?[0-9.]/g,'')"
-              placeholder="请输入"
-            />
+            <el-input clearable v-model="where.sl" oninput="value=value.replace(/^(-|+)?[0-9.]/g,'')" placeholder="请输入" />
           </el-form-item>
         </el-col>
       </el-row>
@@ -105,7 +92,6 @@
             />
           </el-form-item>
         </el-col>
-        
       </el-row>
       <el-row :gutter="12">
         <el-col :md="12" :sm="12">
@@ -113,7 +99,6 @@
             <el-input clearable v-model="where.bz" placeholder="请输入" />
           </el-form-item>
         </el-col>
-    
       </el-row>
     </el-form>
     <div slot="footer" class>
@@ -124,57 +109,51 @@
   </el-dialog>
 </template>
 
-
 <script>
-
-import WzlbTreeSelect from '@/skcomponents/wzlb-tree-select'
-export default {
-  name: "CPCRMXSEARCH",
-  components: { WzlbTreeSelect },
-  props: {
-    // 弹窗是否打开
-    visible: Boolean,
-  },
-  data() {
-    return {
-      // visible: false,
-      moveOut: true,
-      where: {sl:'0'},
-      currpage : 1,
-    };
-  },
-  watch: {
-    where: {
-        handler: function() {
-           this.currpage = 1
-        },
-
+  import WzlbTreeSelect from '@/skcomponents/wzlb-tree-select';
+  export default {
+    name: 'CPCRMXSEARCH',
+    components: { WzlbTreeSelect },
+    props: {
+      // 弹窗是否打开
+      visible: Boolean
+    },
+    data() {
+      return {
+        // visible: false,
+        moveOut: true,
+        where: { sl: '0' },
+        currpage: 1
+      };
+    },
+    watch: {
+      where: {
+        handler: function () {
+          this.currpage = 1;
+        }
       }
-  },
-  created() {
-
-  },
-  methods: {
-    /* 保存编辑 */
-    /* 刷新表格 */
-    reload() {
-      this.$emit('search', this.where,this.currpage);
-      this.updateVisible(false)
     },
-    /* 重置搜索 */
-    reset() {
-      this.$refs.wzlb.reset()
-      this.where = {sl:'0'};
-    },
-    /* 更新visible */
-    updateVisible(value) {
-      this.$refs.wzlb.reset()
-      this.where = {sl:'0'}
-      this.$emit("update:visible", value)
-    },
-  },
-};
+    created() {},
+    methods: {
+      /* 保存编辑 */
+      /* 刷新表格 */
+      reload() {
+        this.$emit('search', this.where, this.currpage);
+        this.updateVisible(false);
+      },
+      /* 重置搜索 */
+      reset() {
+        this.$refs.wzlb.reset();
+        this.where = { sl: '0' };
+      },
+      /* 更新visible */
+      updateVisible(value) {
+        this.$refs.wzlb.reset();
+        this.where = { sl: '0' };
+        this.$emit('update:visible', value);
+      }
+    }
+  };
 </script>
 
-<style scoped>
-</style>
+<style scoped></style>

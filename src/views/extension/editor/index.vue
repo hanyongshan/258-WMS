@@ -3,16 +3,8 @@
     <el-card shadow="never">
       <!-- 操作按钮 -->
       <div class="ele-table-tool">
-        <el-button size="small" @click="showViewContent = true">
-          获取html
-        </el-button>
-        <el-button
-          size="small"
-          class="hidden-xs-only"
-          @click="showViewText = true"
-        >
-          获取文本
-        </el-button>
+        <el-button size="small" @click="showViewContent = true"> 获取html </el-button>
+        <el-button size="small" class="hidden-xs-only" @click="showViewText = true"> 获取文本 </el-button>
         <el-button size="small" @click="editContent">修改内容</el-button>
       </div>
       <!-- 编辑器 -->

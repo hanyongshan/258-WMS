@@ -2,52 +2,30 @@
   <div class="ele-body">
     <el-card shadow="never" body-style="padding: 0;">
       <div class="ele-cell ele-cell-align-top ele-user-message">
-        <el-menu
-          :mode="mode"
-          :default-active="active"
-          class="ele-scrollbar-hide"
-        >
+        <el-menu :mode="mode" :default-active="active" class="ele-scrollbar-hide">
           <el-menu-item index="notice">
             <router-link to="/user/message?type=notice">
-              <el-badge
-                v-if="unReadNotice"
-                :value="unReadNotice"
-                class="ele-badge-static"
-              />
+              <el-badge v-if="unReadNotice" :value="unReadNotice" class="ele-badge-static" />
               <span>系统通知</span>
             </router-link>
           </el-menu-item>
           <el-menu-item index="letter">
             <router-link to="/user/message?type=letter">
-              <el-badge
-                v-if="unReadLetter"
-                :value="unReadLetter"
-                class="ele-badge-static"
-              />
+              <el-badge v-if="unReadLetter" :value="unReadLetter" class="ele-badge-static" />
               <span>用户私信</span>
             </router-link>
           </el-menu-item>
           <el-menu-item index="todo">
             <router-link to="/user/message?type=todo">
-              <el-badge
-                v-if="unReadTodo"
-                :value="unReadTodo"
-                class="ele-badge-static"
-              />
+              <el-badge v-if="unReadTodo" :value="unReadTodo" class="ele-badge-static" />
               <span>代办事项</span>
             </router-link>
           </el-menu-item>
         </el-menu>
         <div class="ele-cell-content" style="overflow-x: hidden">
           <transition name="slide-right" mode="out-in">
-            <message-notice
-              v-if="active === 'notice'"
-              @update-data="queryUnReadNum"
-            />
-            <message-letter
-              v-else-if="active === 'letter'"
-              @update-data="queryUnReadNum"
-            />
+            <message-notice v-if="active === 'notice'" @update-data="queryUnReadNum" />
+            <message-letter v-else-if="active === 'letter'" @update-data="queryUnReadNum" />
             <message-todo v-else @update-data="queryUnReadNum" />
           </transition>
         </div>
@@ -80,9 +58,7 @@
     computed: {
       // 小屏幕水平导航
       mode() {
-        return this.$store.state.theme.screenWidth < 768
-          ? 'horizontal'
-          : 'vertical';
+        return this.$store.state.theme.screenWidth < 768 ? 'horizontal' : 'vertical';
       }
     },
     watch: {

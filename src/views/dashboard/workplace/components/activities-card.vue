@@ -4,18 +4,9 @@
       <span>{{ title }}</span>
       <more-icon @remove="onRemove" @edit="onEdit" />
     </template>
-    <el-scrollbar
-      style="height: 338px"
-      wrapStyle="overflow-x: hidden;"
-      viewStyle="padding: 20px 10px;"
-    >
+    <el-scrollbar style="height: 338px" wrapStyle="overflow-x: hidden;" viewStyle="padding: 20px 10px;">
       <el-timeline :reverse="false" class="ele-timeline ele-timeline-act">
-        <el-timeline-item
-          v-for="(item, index) in activities"
-          :key="index"
-          :timestamp="item.timestamp"
-          :type="item.type"
-        >
+        <el-timeline-item v-for="(item, index) in activities" :key="index" :timestamp="item.timestamp" :type="item.type">
           {{ item.title }}
         </el-timeline-item>
       </el-timeline>

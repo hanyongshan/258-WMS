@@ -1,34 +1,12 @@
 <template>
   <div class="ele-body">
     <el-card shadow="never">
-      <ele-pro-table
-        ref="table"
-        title="案卷列表"
-        :columns="columns"
-        :datasource="datasource"
-        :selection.sync="selection"
-      >
+      <ele-pro-table ref="table" title="案卷列表" :columns="columns" :datasource="datasource" :selection.sync="selection">
         <template slot="toolbar">
-          <el-button
-            size="small"
-            type="primary"
-            icon="el-icon-sort"
-            class="ele-btn-icon hidden-md-and-up"
-            @click="openFileSortDialog"
-          >
-            卷内文件调整
-          </el-button>
+          <el-button size="small" type="primary" icon="el-icon-sort" class="ele-btn-icon hidden-md-and-up" @click="openFileSortDialog"> 卷内文件调整 </el-button>
         </template>
         <template slot="toolkit">
-          <el-button
-            size="small"
-            type="primary"
-            icon="el-icon-sort"
-            class="ele-btn-icon hidden-sm-and-down"
-            @click="openFileSortDialog"
-          >
-            卷内文件调整
-          </el-button>
+          <el-button size="small" type="primary" icon="el-icon-sort" class="ele-btn-icon hidden-sm-and-down" @click="openFileSortDialog"> 卷内文件调整 </el-button>
         </template>
       </ele-pro-table>
     </el-card>

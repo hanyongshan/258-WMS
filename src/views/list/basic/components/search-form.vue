@@ -1,12 +1,7 @@
 <template>
   <el-card shadow="never" body-style="padding: 22px 22px 7px 22px;">
     <!-- 搜索表单 -->
-    <el-form
-      label-width="80px"
-      class="ele-form-search"
-      @keyup.enter.native="search"
-      @submit.native.prevent
-    >
+    <el-form label-width="80px" class="ele-form-search" @keyup.enter.native="search" @submit.native.prevent>
       <el-row :gutter="15">
         <el-col :lg="8" :md="12">
           <el-form-item label="用户账号:">
@@ -15,12 +10,7 @@
         </el-col>
         <el-col :lg="8" :md="12">
           <el-form-item label="性别:">
-            <el-select
-              v-model="where.sex"
-              placeholder="请选择"
-              clearable
-              class="ele-fluid"
-            >
+            <el-select v-model="where.sex" placeholder="请选择" clearable class="ele-fluid">
               <el-option label="男" value="1" />
               <el-option label="女" value="2" />
             </el-select>
@@ -38,12 +28,7 @@
         </el-col>
         <el-col :lg="8" :md="12" v-if="searchExpand">
           <el-form-item label="状态:">
-            <el-select
-              v-model="where.status"
-              placeholder="请选择"
-              clearable
-              class="ele-fluid"
-            >
+            <el-select v-model="where.status" placeholder="请选择" clearable class="ele-fluid">
               <el-option label="正常" :value="0" />
               <el-option label="冻结" :value="1" />
             </el-select>
@@ -51,22 +36,11 @@
         </el-col>
         <el-col :lg="8" :md="12">
           <div class="ele-form-actions ele-text-right">
-            <el-button
-              type="primary"
-              icon="el-icon-search"
-              class="ele-btn-icon"
-              @click="search"
-            >
-              查询
-            </el-button>
+            <el-button type="primary" icon="el-icon-search" class="ele-btn-icon" @click="search"> 查询 </el-button>
             <el-button @click="reset">重置</el-button>
             <el-link type="primary" :underline="false" @click="toggleExpand">
-              <template v-if="searchExpand">
-                收起<i class="el-icon-arrow-up"></i>
-              </template>
-              <template v-else>
-                展开<i class="el-icon-arrow-down"></i>
-              </template>
+              <template v-if="searchExpand"> 收起<i class="el-icon-arrow-up"></i> </template>
+              <template v-else> 展开<i class="el-icon-arrow-down"></i> </template>
             </el-link>
           </div>
         </el-col>

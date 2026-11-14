@@ -1,52 +1,26 @@
 <!-- 字典编辑弹窗 -->
 <template>
-  <ele-modal
-    width="460px"
-    :visible="visible"
-    :close-on-click-modal="false"
-    :title="isUpdate ? '修改配套项' : '添加配套项'"
-    @update:visible="updateVisible"
-  >
+  <ele-modal width="460px" :visible="visible" :close-on-click-modal="false" :title="isUpdate ? '修改配套项' : '添加配套项'" @update:visible="updateVisible">
     <el-form ref="form" :model="form" :rules="rules" label-width="82px">
       <el-form-item label="名称:" prop="mc">
-        <el-input
-          clearable
-          :maxlength="20"
-          v-model="form.mc"
-          placeholder="请输入名称"
-        />
+        <el-input clearable :maxlength="20" v-model="form.mc" placeholder="请输入名称" />
       </el-form-item>
       <el-form-item label="代码:" prop="dm">
-        <el-input
-          clearable
-          :maxlength="20"
-          v-model="form.dm"
-          placeholder="请输入代码"
-          :disabled ="isUpdate"
-        />
+        <el-input clearable :maxlength="20" v-model="form.dm" placeholder="请输入代码" :disabled="isUpdate" />
       </el-form-item>
       <el-form-item label="排序号:" prop="sx">
-        <el-input-number
-          :min="1"
-          :max="9999"
-          v-model="form.sx"
-          controls-position="right"
-          placeholder="请输入排序号"
-          class="ele-fluid ele-text-left"
-        />
+        <el-input-number :min="1" :max="9999" v-model="form.sx" controls-position="right" placeholder="请输入排序号" class="ele-fluid ele-text-left" />
       </el-form-item>
     </el-form>
     <template v-slot:footer>
       <el-button @click="updateVisible(false)">取消</el-button>
-      <el-button type="primary" :loading="loading" @click="save">
-        保存
-      </el-button>
+      <el-button type="primary" :loading="loading" @click="save"> 保存 </el-button>
     </template>
   </ele-modal>
 </template>
 
 <script>
-  import {maintainOtherTable} from '@/api/base/othetable/index';
+  import { maintainOtherTable } from '@/api/base/othetable/index';
 
   export default {
     props: {
@@ -59,7 +33,7 @@
       const defaultForm = {
         dm: null,
         mc: '',
-        sx: null,
+        sx: null
       };
       return {
         defaultForm,
@@ -104,8 +78,8 @@
           }
           this.loading = true;
           this.form.opr = this.isUpdate ? '2' : '1';
-          this.form.table = 'ptxx_mast'
-          this.form.key ='dm'
+          this.form.table = 'ptxx_mast';
+          this.form.key = 'dm';
           maintainOtherTable(this.form)
             .then((msg) => {
               this.loading = false;

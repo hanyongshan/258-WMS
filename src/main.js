@@ -9,19 +9,19 @@ import './styles/index.scss';
 import VueClipboard from 'vue-clipboard2';
 import i18n from './i18n';
 import request from '@/utils/request';
-import { Splitpanes, Pane } from 'splitpanes'
-import 'splitpanes/dist/splitpanes.css'
+import { Splitpanes, Pane } from 'splitpanes';
+import 'splitpanes/dist/splitpanes.css';
 import * as echarts from 'echarts';
 import dataV from '@jiaminghi/data-view';
 import Icon from 'vue-awesome/components/Icon';
 import clientUtil from './skutils/client-util';
 import DialogDirective from 'ele-admin/packages/utils/dialog-directive';
-import './assets/scss/font_4690860_3dr606fiquw/iconfont.css'
-import './assets/scss/font_4690860_wv71qeg36q/iconfont.css'
-import './assets/scss/font_4690860_gcqdr0vxmy/iconfont.css'
-import './assets/scss/font_4690860_2fj88ptzayy/iconfont.css'
-import './assets/scss/font_4690860_uqfgazil8vr/iconfont.css'
-import Print from 'vue-print-nb'
+import './assets/scss/font_4690860_3dr606fiquw/iconfont.css';
+import './assets/scss/font_4690860_wv71qeg36q/iconfont.css';
+import './assets/scss/font_4690860_gcqdr0vxmy/iconfont.css';
+import './assets/scss/font_4690860_2fj88ptzayy/iconfont.css';
+import './assets/scss/font_4690860_uqfgazil8vr/iconfont.css';
+import Print from 'vue-print-nb';
 Vue.use(Print);
 
 Vue.use(DialogDirective);
@@ -49,7 +49,6 @@ Vue.use(EleAdmin, {
 Vue.use(permission);
 
 Vue.use(VueClipboard);
-
 
 Vue.component('icon', Icon);
 Vue.use(dataV);

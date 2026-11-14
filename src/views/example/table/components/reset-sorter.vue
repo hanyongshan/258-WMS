@@ -1,21 +1,10 @@
 <template>
   <el-card shadow="never">
     <!-- 数据表格 -->
-    <ele-pro-table
-      ref="table"
-      row-key="userId"
-      title="可控的排序和筛选"
-      :columns="columns"
-      :datasource="datasource"
-      size="mini"
-    >
+    <ele-pro-table ref="table" row-key="userId" title="可控的排序和筛选" :columns="columns" :datasource="datasource" size="mini">
       <template #toolkit>
-        <el-button size="small" type="primary" @click="setSorter">
-          设置用户名排序
-        </el-button>
-        <el-button size="small" type="primary" @click="resetAll">
-          重置排序和筛选
-        </el-button>
+        <el-button size="small" type="primary" @click="setSorter"> 设置用户名排序 </el-button>
+        <el-button size="small" type="primary" @click="resetAll"> 重置排序和筛选 </el-button>
         <div style="padding: 0 10px">
           <el-divider direction="vertical" />
         </div>

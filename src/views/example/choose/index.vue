@@ -4,19 +4,9 @@
       <el-row :gutter="15">
         <el-col :md="12">
           <!-- 未选择的班级数据表格 -->
-          <ele-pro-table
-            :datasource="unChooseClass"
-            :columns="columns"
-            sub-title="未选班级:"
-            height="535px"
-            emptyText="已全部选择"
-            :toolkit="[]"
-            layout="total, prev, pager, next, jumper"
-          >
+          <ele-pro-table :datasource="unChooseClass" :columns="columns" sub-title="未选班级:" height="535px" emptyText="已全部选择" :toolkit="[]" layout="total, prev, pager, next, jumper">
             <template slot="toolkit">
-              <el-button size="mini" class="ele-btn-icon" @click="addAll">
-                全部添加
-              </el-button>
+              <el-button size="mini" class="ele-btn-icon" @click="addAll"> 全部添加 </el-button>
             </template>
             <template slot="action" slot-scope="{ row }">
               <el-button size="mini" @click="add(row)">添加</el-button>
@@ -25,30 +15,12 @@
         </el-col>
         <el-col :md="12">
           <!-- 已选择的班级数据表格 -->
-          <ele-pro-table
-            :datasource="chooseClasses"
-            :columns="columns"
-            sub-title="已选班级:"
-            height="535px"
-            emptyText="未选择班级"
-            :toolkit="[]"
-            layout="total, prev, pager, next, jumper"
-          >
+          <ele-pro-table :datasource="chooseClasses" :columns="columns" sub-title="已选班级:" height="535px" emptyText="未选择班级" :toolkit="[]" layout="total, prev, pager, next, jumper">
             <template slot="toolkit">
-              <el-button
-                size="mini"
-                type="danger"
-                plain
-                class="ele-btn-icon"
-                @click="removeAll"
-              >
-                全部移除
-              </el-button>
+              <el-button size="mini" type="danger" plain class="ele-btn-icon" @click="removeAll"> 全部移除 </el-button>
             </template>
             <template slot="action" slot-scope="{ row }">
-              <el-button type="danger" plain size="mini" @click="remove(row)">
-                移除
-              </el-button>
+              <el-button type="danger" plain size="mini" @click="remove(row)"> 移除 </el-button>
             </template>
           </ele-pro-table>
         </el-col>

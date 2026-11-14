@@ -1,19 +1,8 @@
 <template>
   <el-card shadow="never" header="手动上传">
-    <ele-image-upload
-      v-model="images"
-      :auto-upload="false"
-      :before-remove="onBeforeRemove"
-    />
+    <ele-image-upload v-model="images" :auto-upload="false" :before-remove="onBeforeRemove" />
     <div>
-      <el-button
-        type="primary"
-        size="small"
-        :loading="loading"
-        @click="onSubmit"
-      >
-        提交
-      </el-button>
+      <el-button type="primary" size="small" :loading="loading" @click="onSubmit"> 提交 </el-button>
     </div>
   </el-card>
 </template>

@@ -5,9 +5,7 @@
       <div class="ele-cell-content ele-cell">
         <el-avatar :size="68" :src="loginUser.avatar" />
         <div class="ele-cell-content">
-          <h4 class="ele-elip">
-            早安, {{ loginUser.nickname }} , 开始您一天的工作吧!
-          </h4>
+          <h4 class="ele-elip"> 早安, {{ loginUser.nickname }} , 开始您一天的工作吧! </h4>
           <div class="ele-text-secondary ele-elip" style="margin-top: 8px">
             <i class="el-icon-heavy-rain"></i>
             <em>今日阴转小雨, 22℃ - 32℃ , 出门记得带伞哦。</em>

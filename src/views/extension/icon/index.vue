@@ -1,51 +1,18 @@
 <template>
   <div class="ele-body">
-    <el-alert
-      show-icon
-      type="info"
-      :title="tips"
-      :closable="true"
-      class="ele-alert-border"
-      style="margin-bottom: 10px"
-    />
+    <el-alert show-icon type="info" :title="tips" :closable="true" class="ele-alert-border" style="margin-bottom: 10px" />
     <el-card shadow="never" body-style="padding: 0;" style="overflow: visible">
       <div class="demo-icon-header ele-bg-white">
-        <el-tabs
-          :value="active"
-          class="demo-icon-tabs"
-          @tab-click="onTabChange"
-        >
-          <el-tab-pane
-            v-for="(item, index) in data"
-            :key="index"
-            :label="item.title"
-            :name="String(index)"
-          />
+        <el-tabs :value="active" class="demo-icon-tabs" @tab-click="onTabChange">
+          <el-tab-pane v-for="(item, index) in data" :key="index" :label="item.title" :name="String(index)" />
         </el-tabs>
         <div class="demo-icon-search">
-          <el-input
-            clearable
-            size="small"
-            v-model="keywords"
-            suffix-icon="el-icon-search"
-            placeholder="输入关键词搜索"
-            @input="onSearchChange"
-          />
+          <el-input clearable size="small" v-model="keywords" suffix-icon="el-icon-search" placeholder="输入关键词搜索" @input="onSearchChange" />
         </div>
       </div>
       <div style="padding: 15px">
         <el-row v-if="result.length" class="demo-icon">
-          <el-col
-            v-for="(d, i) in result"
-            :key="i"
-            :xs="8"
-            :sm="6"
-            :md="4"
-            class="demo-icon-item"
-            v-clipboard:copy="d"
-            v-clipboard:error="onError"
-            v-clipboard:success="onCopy"
-          >
+          <el-col v-for="(d, i) in result" :key="i" :xs="8" :sm="6" :md="4" class="demo-icon-item" v-clipboard:copy="d" v-clipboard:error="onError" v-clipboard:success="onCopy">
             <div class="demo-icon-content">
               <i :class="d"></i>
             </div>
@@ -147,9 +114,7 @@
     padding: 0 30px 0 0 !important;
   }
 
-  .demo-icon-tabs
-    ::v-deep
-    .el-tabs__item:focus.is-active.is-focus:not(:active) {
+  .demo-icon-tabs ::v-deep .el-tabs__item:focus.is-active.is-focus:not(:active) {
     box-shadow: none;
   }
 

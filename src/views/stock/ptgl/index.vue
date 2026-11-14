@@ -1,11 +1,7 @@
 <template>
   <div class="ele-body">
     <el-card shadow="never">
-      <ele-split-layout
-        width="266px"
-        allow-collapse
-        :right-style="{ overflow: 'hidden' }"
-      >
+      <ele-split-layout width="266px" allow-collapse :right-style="{ overflow: 'hidden' }">
         <!-- 表格 -->
         <ele-pro-table
           ref="table"
@@ -23,35 +19,9 @@
           <!-- 表头工具栏 -->
           <template v-slot:toolbar>
             <div style="margin: 5px 0">
-              <el-button
-                size="small"
-                type="primary"
-                icon="el-icon-plus"
-                class="ele-btn-icon"
-                @click="openEdit()"
-              >
-                添加
-              </el-button>
-              <el-button
-                size="small"
-                type="warning"
-                icon="el-icon-edit"
-                class="ele-btn-icon"
-                :disabled="!current"
-                @click="openEdit(current)"
-              >
-                修改
-              </el-button>
-              <el-button
-                size="small"
-                type="danger"
-                icon="el-icon-delete"
-                class="ele-btn-icon"
-                :disabled="!current"
-                @click="remove"
-              >
-                删除
-              </el-button>
+              <el-button size="small" type="primary" icon="el-icon-plus" class="ele-btn-icon" @click="openEdit()"> 添加 </el-button>
+              <el-button size="small" type="warning" icon="el-icon-edit" class="ele-btn-icon" :disabled="!current" @click="openEdit(current)"> 修改 </el-button>
+              <el-button size="small" type="danger" icon="el-icon-delete" class="ele-btn-icon" :disabled="!current" @click="remove"> 删除 </el-button>
             </div>
           </template>
         </ele-pro-table>
@@ -61,7 +31,7 @@
             <dict-data :dm="current.dm" />
           </div>
           <div v-else>
-             <dict-data />
+            <dict-data />
           </div>
         </template>
       </ele-split-layout>
@@ -74,8 +44,8 @@
 <script>
   import DictData from './components/dict-data.vue';
   import DictEdit from './components/dict-edit.vue';
-  import {listSqlData} from '@/api/common/simpleData'
-  import {maintainOtherTable} from '@/api/base/othetable/index'
+  import { listSqlData } from '@/api/common/simpleData';
+  import { maintainOtherTable } from '@/api/base/othetable/index';
 
   export default {
     name: 'mian-detl',
@@ -104,8 +74,8 @@
         // 编辑回显数据
         editData: null,
         //
-        mainTable : 'ptxx_mast',
-        fields :'dm,mc,sx',
+        mainTable: 'ptxx_mast',
+        fields: 'dm,mc,sx'
       };
     },
     methods: {
@@ -135,7 +105,7 @@
         })
           .then(() => {
             const loading = this.$loading({ lock: true });
-            maintainOtherTable({dm:this.current.dm,key:'dm',table:this.mainTable,opr:'3'})
+            maintainOtherTable({ dm: this.current.dm, key: 'dm', table: this.mainTable, opr: '3' })
               .then((msg) => {
                 loading.close();
                 this.$message.success(msg);

@@ -20,20 +20,14 @@
         </div>
         <div class="demo-steps-item">
           <el-button @click="stepsPrev" size="small">上一步</el-button>
-          <el-button type="primary" @click="stepsNext" size="small">
-            下一步
-          </el-button>
+          <el-button type="primary" @click="stepsNext" size="small"> 下一步 </el-button>
         </div>
       </div>
     </el-card>
     <el-card shadow="never" header="垂直步骤条">
       <div style="white-space: nowrap">
         <div class="demo-steps-item-vertical">
-          <el-steps
-            direction="vertical"
-            :active="stepsActive"
-            style="height: 360px"
-          >
+          <el-steps direction="vertical" :active="stepsActive" style="height: 360px">
             <el-step title="第一步" />
             <el-step title="第二步" />
             <el-step title="第三步" />
@@ -41,11 +35,7 @@
           </el-steps>
         </div>
         <div class="demo-steps-item-vertical">
-          <el-steps
-            direction="vertical"
-            :active="stepsActive"
-            style="height: 360px"
-          >
+          <el-steps direction="vertical" :active="stepsActive" style="height: 360px">
             <el-step title="第一步" description="这里是该步骤的描述信息" />
             <el-step title="第二步" description="这里是该步骤的描述信息" />
             <el-step title="第三步" description="这里是该步骤的描述信息" />

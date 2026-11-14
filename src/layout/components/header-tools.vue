@@ -2,10 +2,7 @@
 <template>
   <div class="ele-admin-header-tool">
     <!-- 全屏切换 -->
-    <div
-      class="ele-admin-header-tool-item hidden-xs-only"
-      @click="toggleFullscreen"
-    >
+    <div class="ele-admin-header-tool-item hidden-xs-only" @click="toggleFullscreen">
       <i v-if="fullscreen" class="el-icon-_screen-restore"></i>
       <i v-else class="el-icon-_screen-full"></i>
     </div>
@@ -22,7 +19,7 @@
       <el-dropdown @command="onUserDropClick">
         <div class="ele-admin-header-avatar">
           <!-- <el-avatar :src="loginUser.avatar" /> -->
-            <el-avatar :src="naUrl" />
+          <el-avatar :src="naUrl" />
           <span class="hidden-xs-only">{{ loginUser.nickname }}</span>
           <i class="el-icon-arrow-down"></i>
         </div>
@@ -33,11 +30,7 @@
           <el-dropdown-item command="password" icon="el-icon-key">
             {{ $t('layout.header.password') }}
           </el-dropdown-item>
-          <el-dropdown-item
-            command="logout"
-            icon="el-icon-switch-button"
-            divided
-          >
+          <el-dropdown-item command="logout" icon="el-icon-switch-button" divided>
             {{ $t('layout.header.logout') }}
           </el-dropdown-item>
         </el-dropdown-menu>
@@ -60,10 +53,10 @@
   import SettingDrawer from './setting-drawer.vue';
   import I18nIcon from './i18n-icon.vue';
   import { logout } from '@/utils/page-tab-util';
-  import imgUrl from '@/assets/004.jpg'
+  import imgUrl from '@/assets/004.jpg';
   export default {
     name: 'HeaderTools',
-    components: {  PasswordModal, SettingDrawer, I18nIcon },
+    components: { PasswordModal, SettingDrawer, I18nIcon },
     props: {
       // 是否是全屏
       fullscreen: Boolean
@@ -74,7 +67,7 @@
         passwordVisible: false,
         // 是否显示主题设置抽屉
         settingVisible: false,
-        naUrl: imgUrl,
+        naUrl: imgUrl
       };
     },
     computed: {
@@ -94,11 +87,7 @@
           }
         } else if (command === 'logout') {
           // 退出登录
-          this.$confirm(
-            this.$t('layout.logout.message'),
-            this.$t('layout.logout.title'),
-            { type: 'warning' }
-          )
+          this.$confirm(this.$t('layout.logout.message'), this.$t('layout.logout.title'), { type: 'warning' })
             .then(() => {
               logout();
             })

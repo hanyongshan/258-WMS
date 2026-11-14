@@ -6,15 +6,12 @@ import axios from '@/utils/request';
  */
 
 export async function listCkDmMc(data) {
-  const res = await axios.post('/wms/servlet/server/dmmc/getlist',
-    data,
-    {
-      headers: {
-        'class': '2022',
-        'method': '101'
-      }
+  const res = await axios.post('/wms/servlet/server/dmmc/getlist', data, {
+    headers: {
+      class: '2022',
+      method: '101'
     }
-  );
+  });
   if (res.data.code === 0) {
     return res.data;
   }
@@ -27,15 +24,12 @@ export async function listCkDmMc(data) {
  */
 
 export async function listKwxxZt(data) {
-  const res = await axios.post('/wms/servlet/server/kwxxzt/getlist',
-    data,
-    {
-      headers: {
-        'class': '2022',
-        'method': '10'
-      }
+  const res = await axios.post('/wms/servlet/server/kwxxzt/getlist', data, {
+    headers: {
+      class: '2022',
+      method: '10'
     }
-  );
+  });
   if (res.data.code === 0) {
     return res.data.data;
   }
@@ -44,16 +38,15 @@ export async function listKwxxZt(data) {
 
 /**
  * 库位上锁按钮功能
- * @param id 
+ * @param id
  */
 export async function lockKwZt(data) {
-  const res = await axios.post('/wms/servlet/server/kwzt/up', data,
-    {
-      headers: {
-        'class': '2022',
-        'method': '11'
-      }
-    });
+  const res = await axios.post('/wms/servlet/server/kwzt/up', data, {
+    headers: {
+      class: '2022',
+      method: '11'
+    }
+  });
   if (res.data.code === 0) {
     return res.data.message;
   }
@@ -62,16 +55,15 @@ export async function lockKwZt(data) {
 
 /**
  * 查看单个库位的详细信息
- * @param 库位编号 
+ * @param 库位编号
  */
 export async function listKwxxKc(data) {
-  const res = await axios.post('/wms/servlet/server/kwzt/kwxx', data
-    , {
-      headers: {
-        'class': '2022',
-        'method': '102'
-      }
-    });
+  const res = await axios.post('/wms/servlet/server/kwzt/kwxx', data, {
+    headers: {
+      class: '2022',
+      method: '102'
+    }
+  });
   if (res.data.code === 0) {
     return res.data.data;
   }

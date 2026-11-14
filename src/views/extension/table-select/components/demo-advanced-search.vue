@@ -1,13 +1,6 @@
 <template>
   <div style="max-width: 200px">
-    <el-input
-      clearable
-      size="small"
-      v-model="where.keywords"
-      placeholder="输入关键字搜索"
-      prefix-icon="el-icon-search"
-      @change="search"
-    />
+    <el-input clearable size="small" v-model="where.keywords" placeholder="输入关键字搜索" prefix-icon="el-icon-search" @change="search" />
   </div>
 </template>
 

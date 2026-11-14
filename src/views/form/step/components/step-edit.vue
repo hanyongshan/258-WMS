@@ -1,28 +1,12 @@
 <template>
-  <el-form
-    ref="form"
-    :model="form"
-    :rules="rules"
-    label-width="100px"
-    style="padding-right: 15px"
-  >
+  <el-form ref="form" :model="form" :rules="rules" label-width="100px" style="padding-right: 15px">
     <el-form-item label="付款账户:" prop="account">
-      <el-select
-        v-model="form.account"
-        placeholder="请选择付款账户"
-        class="ele-fluid"
-        clearable
-      >
+      <el-select v-model="form.account" placeholder="请选择付款账户" class="ele-fluid" clearable>
         <el-option label="eleadmin@eclouds.com" value="eleadmin@eclouds.com" />
       </el-select>
     </el-form-item>
     <el-form-item label="收款账户:" prop="receiver">
-      <el-input
-        v-model="form.receiver"
-        placeholder="请输入收款账户"
-        clearable
-        class="input-with-select"
-      >
+      <el-input v-model="form.receiver" placeholder="请输入收款账户" clearable class="input-with-select">
         <el-select v-model="form.pay" slot="prepend">
           <el-option label="支付宝" value="alipay" />
           <el-option label="微信" value="wxpay" />
@@ -33,17 +17,10 @@
       <el-input v-model="form.name" placeholder="请输入收款人姓名" clearable />
     </el-form-item>
     <el-form-item label="转账金额:" prop="amount">
-      <el-input
-        v-model="form.amount"
-        placeholder="请输入转账金额"
-        prefix-icon="el-icon-_rmb"
-        clearable
-      />
+      <el-input v-model="form.amount" placeholder="请输入转账金额" prefix-icon="el-icon-_rmb" clearable />
     </el-form-item>
     <el-form-item>
-      <el-button type="primary" :loading="loading" @click="submit">
-        下一步
-      </el-button>
+      <el-button type="primary" :loading="loading" @click="submit"> 下一步 </el-button>
     </el-form-item>
   </el-form>
 </template>

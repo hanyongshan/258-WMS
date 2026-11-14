@@ -1,12 +1,7 @@
 <template>
   <div class="ele-body">
     <el-card shadow="never" header="基本信息">
-      <el-form
-        size="mini"
-        v-loading="loading"
-        label-width="100px"
-        class="ele-form-detail"
-      >
+      <el-form size="mini" v-loading="loading" label-width="100px" class="ele-form-detail">
         <el-form-item label="账号:">
           <div class="ele-text-secondary">{{ user.username }}</div>
         </el-form-item>
@@ -20,13 +15,7 @@
           <div class="ele-text-secondary">{{ user.phone }}</div>
         </el-form-item>
         <el-form-item label="角色:">
-          <el-tag
-            v-for="item in user.roles"
-            :key="item.roleId"
-            size="mini"
-            type="primary"
-            :disable-transitions="true"
-          >
+          <el-tag v-for="item in user.roles" :key="item.roleId" size="mini" type="primary" :disable-transitions="true">
             {{ item.roleName }}
           </el-tag>
         </el-form-item>

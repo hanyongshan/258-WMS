@@ -47,10 +47,7 @@ export default {
       // 用户信息
       commit('setUserInfo', result);
       // 用户权限
-      const authorities =
-        result.authorities
-          ?.filter((d) => !!d.authority)
-          ?.map((d) => d.authority) ?? [];
+      const authorities = result.authorities?.filter((d) => !!d.authority)?.map((d) => d.authority) ?? [];
       commit('setAuthorities', authorities);
       // 用户角色
       const roles = result.roles?.map((d) => d.roleCode) ?? [];

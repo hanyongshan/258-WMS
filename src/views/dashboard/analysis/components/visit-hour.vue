@@ -1,14 +1,6 @@
 <template>
-  <el-card
-    shadow="never"
-    header="最近1小时访问情况"
-    body-style="padding: 14px 5px 0 0;"
-  >
-    <v-chart
-      ref="visitHourChart"
-      style="height: 323px"
-      :option="visitHourChartOption"
-    />
+  <el-card shadow="never" header="最近1小时访问情况" body-style="padding: 14px 5px 0 0;">
+    <v-chart ref="visitHourChart" style="height: 323px" :option="visitHourChartOption" />
   </el-card>
 </template>
 
@@ -16,22 +8,12 @@
   import { use } from 'echarts/core';
   import { CanvasRenderer } from 'echarts/renderers';
   import { LineChart } from 'echarts/charts';
-  import {
-    GridComponent,
-    TooltipComponent,
-    LegendComponent
-  } from 'echarts/components';
+  import { GridComponent, TooltipComponent, LegendComponent } from 'echarts/components';
   import VChart from 'vue-echarts';
   import { getVisitHourList } from '@/api/dashboard/analysis';
   import { echartsMixin } from '@/utils/echarts-mixin';
 
-  use([
-    CanvasRenderer,
-    LineChart,
-    GridComponent,
-    TooltipComponent,
-    LegendComponent
-  ]);
+  use([CanvasRenderer, LineChart, GridComponent, TooltipComponent, LegendComponent]);
 
   export default {
     name: 'VisitHour',

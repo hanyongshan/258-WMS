@@ -32,56 +32,55 @@
 </template>
 
 <script>
-import KctjList from './kctj-list';
-export default {
-  name: 'KCTJ',
-  components: { KctjList },
-  data() {
-    return {
-      selection: [],
+  import KctjList from './kctj-list';
+  export default {
+    name: 'KCTJ',
+    components: { KctjList },
+    data() {
+      return {
+        selection: [],
 
-      columns: [
-        {
-          columnKey: 'index',
-          type: 'index',
-          width: 30,
-          align: 'center',
-          showOverflowTooltip: true
-        },
-        {
-          columnKey: 'selection',
-          type: 'selection',
-          width: 30,
-          align: 'center'
-        },
-        {
-          prop: 'mc',
-          label: '汇总栏位',
-          showOverflowTooltip: true,
-          minWidth: 80
-        },
-      ],
-      datasource: [
-        { 'dm': 'cpbh', 'mc': '料号' },
-        { 'dm': 'cpmc', 'mc': '品名' },
-        //{ 'dm': 'cpgg1', 'mc': this.$t('table.cpgg1') },
-        { 'dm': 'lpxx', 'mc': '批号' },
-        { 'dm': 'zlzt', 'mc': '状态' },
-        { 'dm': 'tpbh', 'mc': '托盘号' },
-        { 'dm': 'hdh', 'mc': '巷道号' },
-        { 'dm': 'pai', 'mc': '排号' },
-        { 'dm': 'lie', 'mc': '列号' },
-        { 'dm': 'ceng', 'mc': '层号' },
-        { 'dm': 'kwbh', 'mc': '库位号' }
-      ]
-    };
-  },
+        columns: [
+          {
+            columnKey: 'index',
+            type: 'index',
+            width: 30,
+            align: 'center',
+            showOverflowTooltip: true
+          },
+          {
+            columnKey: 'selection',
+            type: 'selection',
+            width: 30,
+            align: 'center'
+          },
+          {
+            prop: 'mc',
+            label: '汇总栏位',
+            showOverflowTooltip: true,
+            minWidth: 80
+          }
+        ],
+        datasource: [
+          { dm: 'cpbh', mc: '料号' },
+          { dm: 'cpmc', mc: '品名' },
+          //{ 'dm': 'cpgg1', 'mc': this.$t('table.cpgg1') },
+          { dm: 'lpxx', mc: '批号' },
+          { dm: 'zlzt', mc: '状态' },
+          { dm: 'tpbh', mc: '托盘号' },
+          { dm: 'hdh', mc: '巷道号' },
+          { dm: 'pai', mc: '排号' },
+          { dm: 'lie', mc: '列号' },
+          { dm: 'ceng', mc: '层号' },
+          { dm: 'kwbh', mc: '库位号' }
+        ]
+      };
+    },
 
-  methods: {
-    selectionChange() { },
-  }
-};
+    methods: {
+      selectionChange() {}
+    }
+  };
 </script>
 
-<style scoped>
-</style>
+<style scoped></style>

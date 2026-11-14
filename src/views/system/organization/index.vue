@@ -1,44 +1,14 @@
 <template>
   <div class="ele-body">
     <el-card shadow="never" v-loading="loading">
-      <ele-split-layout
-        width="266px"
-        allow-collapse
-        :right-style="{ overflow: 'hidden' }"
-      >
+      <ele-split-layout width="266px" allow-collapse :right-style="{ overflow: 'hidden' }">
         <div>
           <!-- 操作按钮 -->
           <ele-toolbar class="ele-toolbar-actions">
             <div style="margin: 5px 0">
-              <el-button
-                size="small"
-                type="primary"
-                icon="el-icon-plus"
-                class="ele-btn-icon"
-                @click="openEdit()"
-              >
-                添加
-              </el-button>
-              <el-button
-                size="small"
-                type="warning"
-                icon="el-icon-edit"
-                class="ele-btn-icon"
-                :disabled="!current"
-                @click="openEdit(current)"
-              >
-                修改
-              </el-button>
-              <el-button
-                size="small"
-                type="danger"
-                icon="el-icon-delete"
-                class="ele-btn-icon"
-                :disabled="!current"
-                @click="remove"
-              >
-                删除
-              </el-button>
+              <el-button size="small" type="primary" icon="el-icon-plus" class="ele-btn-icon" @click="openEdit()"> 添加 </el-button>
+              <el-button size="small" type="warning" icon="el-icon-edit" class="ele-btn-icon" :disabled="!current" @click="openEdit(current)"> 修改 </el-button>
+              <el-button size="small" type="danger" icon="el-icon-delete" class="ele-btn-icon" :disabled="!current" @click="remove"> 删除 </el-button>
             </div>
           </ele-toolbar>
           <div class="ele-border-lighter sys-organization-list">
@@ -55,32 +25,19 @@
           </div>
         </div>
         <template slot="content">
-          <org-user-list
-            v-if="current"
-            :organization-list="data"
-            :organization-id="current.organizationId"
-          />
+          <org-user-list v-if="current" :organization-list="data" :organization-id="current.organizationId" />
         </template>
       </ele-split-layout>
     </el-card>
     <!-- 编辑弹窗 -->
-    <org-edit
-      :visible.sync="showEdit"
-      :data="editData"
-      :parent-id="parentId"
-      :organization-list="data"
-      @done="query"
-    />
+    <org-edit :visible.sync="showEdit" :data="editData" :parent-id="parentId" :organization-list="data" @done="query" />
   </div>
 </template>
 
 <script>
   import OrgUserList from './components/org-user-list';
   import OrgEdit from './components/org-edit';
-  import {
-    listOrganizations,
-    removeOrganization
-  } from '@/api/system/organization';
+  import { listOrganizations, removeOrganization } from '@/api/system/organization';
 
   export default {
     name: 'SystemOrganization',

@@ -15,30 +15,14 @@
               <th style="text-align: center">状态</th>
             </tr>
           </thead>
-          <draggable
-            tag="tbody"
-            :value="item"
-            :animation="300"
-            group="demoDragTable"
-            handle=".demo-table-drag-handle"
-            @input="(value) => updateModelValue(value, index)"
-          >
+          <draggable tag="tbody" :value="item" :animation="300" group="demoDragTable" handle=".demo-table-drag-handle" @input="(value) => updateModelValue(value, index)">
             <tr v-for="d in item" :key="d.id">
               <td style="text-align: center">
-                <i
-                  class="demo-table-drag-handle el-icon-rank ele-text-secondary"
-                  style="cursor: move"
-                ></i>
+                <i class="demo-table-drag-handle el-icon-rank ele-text-secondary" style="cursor: move"></i>
               </td>
               <td>{{ d.taskName }}</td>
               <td style="text-align: center">
-                <span
-                  :class="
-                    ['ele-text-warning', 'ele-text-success', 'ele-text-info'][
-                      d.status
-                    ]
-                  "
-                >
+                <span :class="['ele-text-warning', 'ele-text-success', 'ele-text-info'][d.status]">
                   {{ ['未开始', '进行中', '已完成'][d.status] }}
                 </span>
               </td>

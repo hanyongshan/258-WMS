@@ -1,68 +1,26 @@
 <!-- 字典项编辑弹窗 -->
 <template>
-  <el-dialog
-    :title="isUpdate ? '记录盘点结果' : '添加字典项'"
-    :visible="visible"
-    width="440px"
-    :destroy-on-close="true"
-    :lock-scroll="false"
-    @update:visible="updateVisible"
-  >
+  <el-dialog :title="isUpdate ? '记录盘点结果' : '添加字典项'" :visible="visible" width="440px" :destroy-on-close="true" :lock-scroll="false" @update:visible="updateVisible">
     <el-form :model="form" ref="form" :rules="rules" label-width="96px">
       <el-form-item label="原库存数:">
-        <el-input-number
-          :maxlength="20"
-          :disabled="true"
-          v-model="form.ykcs"
-          clearable
-          class="ele-fluid ele-text-left"
-        />
+        <el-input-number :maxlength="20" :disabled="true" v-model="form.ykcs" clearable class="ele-fluid ele-text-left" />
       </el-form-item>
 
       <el-form-item label="实际数:" prop="sjsl">
-        <el-popover
-          placement="top-start"
-          title="温馨提示"
-          width="200"
-          trigger="hover"
-          content="如果账面和实际没有差异，可以不做记录"
-        >
-          <el-input-number
-            :maxlength="20"
-            @input="onSearch"
-            :min="0"
-            :max="999999999"
-            slot="reference"
-            v-model="form.sjsl"
-            clearable
-            class="ele-fluid ele-text-left"
-          />
+        <el-popover placement="top-start" title="温馨提示" width="200" trigger="hover" content="如果账面和实际没有差异，可以不做记录">
+          <el-input-number :maxlength="20" @input="onSearch" :min="0" :max="999999999" slot="reference" v-model="form.sjsl" clearable class="ele-fluid ele-text-left" />
         </el-popover>
       </el-form-item>
       <el-form-item label="盈亏数:">
-        <el-input-number
-          :maxlength="20"
-          :disabled="true"
-          v-model="form.yk"
-          clearable
-          class="ele-fluid ele-text-left"
-        />
+        <el-input-number :maxlength="20" :disabled="true" v-model="form.yk" clearable class="ele-fluid ele-text-left" />
       </el-form-item>
       <el-form-item label="备注:">
-        <el-input
-          v-model="form.bz"
-          placeholder="请输入备注"
-          :rows="4"
-          :maxlength="200"
-          type="textarea"
-        />
+        <el-input v-model="form.bz" placeholder="请输入备注" :rows="4" :maxlength="200" type="textarea" />
       </el-form-item>
     </el-form>
     <div slot="footer">
       <el-button @click="updateVisible(false)">取消 </el-button>
-      <el-button type="primary" @click="save" :loading="loading"
-        >保存
-      </el-button>
+      <el-button type="primary" @click="save" :loading="loading">保存 </el-button>
     </div>
   </el-dialog>
 </template>

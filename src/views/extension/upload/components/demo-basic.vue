@@ -1,18 +1,8 @@
 <template>
   <el-card shadow="never" header="基础示例">
-    <ele-image-upload
-      v-model="images"
-      :limit="8"
-      :disabled="disabled"
-      :before-upload="onBeforeUpload"
-      :drag="true"
-      @upload="onUpload"
-      @item-click="onItemClick"
-    />
+    <ele-image-upload v-model="images" :limit="8" :disabled="disabled" :before-upload="onBeforeUpload" :drag="true" @upload="onUpload" @item-click="onItemClick" />
     <div class="ele-cell">
-      <el-button type="primary" size="small" @click="getData">
-        获取数据
-      </el-button>
+      <el-button type="primary" size="small" @click="getData"> 获取数据 </el-button>
       <div style="line-height: 22px"><em></em>禁用:</div>
       <div class="ele-cell-content">
         <el-radio-group v-model="disabled">

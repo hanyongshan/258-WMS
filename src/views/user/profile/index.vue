@@ -47,71 +47,35 @@
         <el-card shadow="never" body-style="padding: 0;">
           <el-tabs v-model="active" class="user-info-tabs">
             <el-tab-pane label="基本信息" name="info">
-              <el-form
-                ref="form"
-                :model="form"
-                :rules="rules"
-                label-width="90px"
-                style="max-width: 450px; padding: 34px 20px 0 20px"
-                @keyup.enter.native="save"
-                @submit.native.prevent
-              >
+              <el-form ref="form" :model="form" :rules="rules" label-width="90px" style="max-width: 450px; padding: 34px 20px 0 20px" @keyup.enter.native="save" @submit.native.prevent>
                 <el-form-item label="昵称:" prop="nickname">
-                  <el-input
-                    v-model="form.nickname"
-                    placeholder="请输入昵称"
-                    clearable
-                  />
+                  <el-input v-model="form.nickname" placeholder="请输入昵称" clearable />
                 </el-form-item>
                 <el-form-item label="性别:" prop="sex">
-                  <el-select
-                    v-model="form.sex"
-                    placeholder="请选择性别"
-                    class="ele-fluid"
-                    clearable
-                  >
+                  <el-select v-model="form.sex" placeholder="请选择性别" class="ele-fluid" clearable>
                     <el-option label="男" value="1" />
                     <el-option label="女" value="2" />
                   </el-select>
                 </el-form-item>
                 <el-form-item label="邮箱:" prop="email">
-                  <el-input
-                    v-model="form.email"
-                    placeholder="请输入邮箱"
-                    clearable
-                  />
+                  <el-input v-model="form.email" placeholder="请输入邮箱" clearable />
                 </el-form-item>
                 <el-form-item label="个人简介:">
-                  <el-input
-                    v-model="form.introduction"
-                    placeholder="请输入个人简介"
-                    :rows="4"
-                    type="textarea"
-                  />
+                  <el-input v-model="form.introduction" placeholder="请输入个人简介" :rows="4" type="textarea" />
                 </el-form-item>
                 <el-form-item label="街道地址:">
-                  <el-input
-                    v-model="form.address"
-                    placeholder="请输入街道地址"
-                    clearable
-                  />
+                  <el-input v-model="form.address" placeholder="请输入街道地址" clearable />
                 </el-form-item>
                 <el-form-item label="联系电话:">
                   <div class="ele-cell">
                     <el-input v-model="form.tellPre" style="width: 65px" />
                     <div class="ele-cell-content">
-                      <el-input
-                        v-model="form.tell"
-                        placeholder="请输入联系电话"
-                        clearable
-                      />
+                      <el-input v-model="form.tell" placeholder="请输入联系电话" clearable />
                     </div>
                   </div>
                 </el-form-item>
                 <el-form-item>
-                  <el-button type="primary" :loading="loading" @click="save">
-                    保存更改
-                  </el-button>
+                  <el-button type="primary" :loading="loading" @click="save"> 保存更改 </el-button>
                 </el-form-item>
               </el-form>
             </el-tab-pane>
@@ -120,9 +84,7 @@
                 <div class="user-account-item ele-cell">
                   <div class="ele-cell-content">
                     <div>密保手机</div>
-                    <div class="ele-text-secondary">
-                      已绑定手机: 138****8293
-                    </div>
+                    <div class="ele-text-secondary"> 已绑定手机: 138****8293 </div>
                   </div>
                   <el-link type="primary" :underline="false">去修改</el-link>
                 </div>
@@ -130,9 +92,7 @@
                 <div class="user-account-item ele-cell">
                   <div class="ele-cell-content">
                     <div>密保邮箱</div>
-                    <div class="ele-text-secondary">
-                      已绑定邮箱: eleadmin@eclouds.com
-                    </div>
+                    <div class="ele-text-secondary"> 已绑定邮箱: eleadmin@eclouds.com </div>
                   </div>
                   <el-link type="primary" :underline="false">去修改</el-link>
                 </div>
@@ -167,9 +127,7 @@
                   <i class="user-account-icon el-icon-_alipay"></i>
                   <div class="ele-cell-content">
                     <div>绑定支付宝</div>
-                    <div class="ele-text-secondary">
-                      当前未绑定绑定支付宝账号
-                    </div>
+                    <div class="ele-text-secondary"> 当前未绑定绑定支付宝账号 </div>
                   </div>
                   <el-link type="primary" :underline="false">去绑定</el-link>
                 </div>
@@ -180,14 +138,7 @@
       </el-col>
     </el-row>
     <!-- 头像裁剪弹窗 -->
-    <ele-cropper-dialog
-      :src="form.avatar"
-      :show.sync="visible"
-      :lock-scroll="false"
-      :close-on-click-modal="false"
-      :options="{ autoCropArea: 1, viewMode: 1, dragMode: 'move' }"
-      @crop="onCrop"
-    />
+    <ele-cropper-dialog :src="form.avatar" :show.sync="visible" :lock-scroll="false" :close-on-click-modal="false" :options="{ autoCropArea: 1, viewMode: 1, dragMode: 'move' }" @crop="onCrop" />
   </div>
 </template>
 
@@ -269,10 +220,7 @@
       },
       /* 修改登录用户 */
       updateLoginUser(data) {
-        this.$store.dispatch(
-          'user/setInfo',
-          Object.assign({}, this.loginUser, data)
-        );
+        this.$store.dispatch('user/setInfo', Object.assign({}, this.loginUser, data));
       },
       /* 头像裁剪完成回调 */
       onCrop(result) {

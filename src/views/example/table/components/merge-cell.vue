@@ -1,15 +1,7 @@
 <template>
   <el-card shadow="never">
     <!-- 数据表格 -->
-    <ele-pro-table
-      ref="table"
-      row-key="id"
-      title="合并单元格"
-      :columns="columns"
-      :datasource="datasource"
-      :span-method="spanMethod"
-      size="mini"
-    />
+    <ele-pro-table ref="table" row-key="id" title="合并单元格" :columns="columns" :datasource="datasource" :span-method="spanMethod" size="mini" />
   </el-card>
 </template>
 

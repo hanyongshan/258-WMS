@@ -16,11 +16,7 @@
     methods: {
       /* 路由切换更新浏览器标题 */
       setDocumentTitle() {
-        updateDocumentTitle(
-          this.$route,
-          (key) => this.$t(key),
-          this.$store.state.theme.tabs
-        );
+        updateDocumentTitle(this.$route, (key) => this.$t(key), this.$store.state.theme.tabs);
       }
     },
     watch: {

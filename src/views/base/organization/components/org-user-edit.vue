@@ -1,47 +1,20 @@
 <!-- 用户编辑弹窗 -->
 <template>
-  <el-dialog
-    width="680px"
-    :visible="visible"
-    :close-on-click-modal="false"
-    custom-class="ele-dialog-form"
-    :title="isUpdate ? '修改人员' : '添加人员'"
-    @update:visible="updateVisible"
-  >
+  <el-dialog width="680px" :visible="visible" :close-on-click-modal="false" custom-class="ele-dialog-form" :title="isUpdate ? '修改人员' : '添加人员'" @update:visible="updateVisible">
     <el-form ref="form" :model="form" :rules="rules" label-width="82px">
       <el-row :gutter="15">
         <el-col :sm="12">
           <el-form-item label="所属部门:">
-            <org-select
-              :data="organizationList"
-              placeholder="请选择所属部门"
-              v-model="form.organizationId"
-            />
+            <org-select :data="organizationList" placeholder="请选择所属部门" v-model="form.organizationId" />
           </el-form-item>
           <el-form-item label="工号:" prop="rygh">
-            <el-input
-              clearable
-              :maxlength="20"
-              :disabled="isUpdate"
-              v-model="form.rygh"
-              placeholder="请输入账号"
-            />
+            <el-input clearable :maxlength="20" :disabled="isUpdate" v-model="form.rygh" placeholder="请输入账号" />
           </el-form-item>
           <el-form-item label="用户名:" prop="ryxm">
-            <el-input
-              clearable
-              :maxlength="20"
-              v-model="form.ryxm"
-              placeholder="请输入用户名"
-            />
+            <el-input clearable :maxlength="20" v-model="form.ryxm" placeholder="请输入用户名" />
           </el-form-item>
           <el-form-item label="性别:" prop="gender">
-            <el-select
-              clearable
-              class="ele-block"
-              v-model="form.gender"
-              placeholder="请选择性别"
-            >
+            <el-select clearable class="ele-block" v-model="form.gender" placeholder="请选择性别">
               <el-option label="男" value="1" />
               <el-option label="女" value="2" />
             </el-select>
@@ -49,38 +22,20 @@
         </el-col>
         <el-col :sm="12">
           <el-form-item label="手机号:" prop="phone">
-            <el-input
-              clearable
-              :maxlength="11"
-              v-model="form.phone"
-              placeholder="请输入手机号"
-            />
+            <el-input clearable :maxlength="11" v-model="form.phone" placeholder="请输入手机号" />
           </el-form-item>
           <el-form-item label="邮箱:" prop="email">
-            <el-input
-              clearable
-              :maxlength="100"
-              v-model="form.email"
-              placeholder="请输入邮箱"
-            />
+            <el-input clearable :maxlength="100" v-model="form.email" placeholder="请输入邮箱" />
           </el-form-item>
           <el-form-item label="个人简介:">
-            <el-input
-              :rows="4"
-              type="textarea"
-              :maxlength="200"
-              v-model="form.bz"
-              placeholder="请输入个人简介"
-            />
+            <el-input :rows="4" type="textarea" :maxlength="200" v-model="form.bz" placeholder="请输入个人简介" />
           </el-form-item>
         </el-col>
       </el-row>
     </el-form>
     <div slot="footer">
       <el-button @click="updateVisible(false)">取消</el-button>
-      <el-button type="primary" :loading="loading" @click="save">
-        保存
-      </el-button>
+      <el-button type="primary" :loading="loading" @click="save"> 保存 </el-button>
     </div>
   </el-dialog>
 </template>
@@ -123,7 +78,7 @@
             {
               required: true,
               trigger: 'blur',
-               message: '请输入用户账号',
+              message: '请输入用户账号'
             }
           ],
           ryxm: [
@@ -169,14 +124,12 @@
             return false;
           }
           this.loading = true;
-            let opr = this.isUpdate
-            ? '2'
-            : '1';
+          let opr = this.isUpdate ? '2' : '1';
           const data = {
             ...this.form,
-            'table': 'ryxx',
-            'key': 'rygh',
-            'opr':opr,
+            table: 'ryxx',
+            key: 'rygh',
+            opr: opr
           };
           maintainOtherTable(data)
             .then((msg) => {
@@ -201,7 +154,7 @@
         if (visible) {
           if (this.data) {
             this.$util.assignObject(this.form, {
-              ...this.data,
+              ...this.data
             });
             this.form.organizationId = this.organizationId;
             this.isUpdate = true;
@@ -209,8 +162,8 @@
             this.form.organizationId = this.organizationId;
             this.isUpdate = false;
           }
-          console.log('this.form',this.form)
-          console.log('this.data',this.data)
+          console.log('this.form', this.form);
+          console.log('this.data', this.data);
         } else {
           this.$refs['form'].clearValidate();
           this.form = { ...DEFAULT_FORM };

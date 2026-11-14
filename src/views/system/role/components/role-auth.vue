@@ -1,25 +1,8 @@
 <!-- 角色权限分配弹窗 -->
 <template>
-  <ele-modal
-    width="460px"
-    title="分配权限"
-    :visible="visible"
-    @update:visible="updateVisible"
-  >
-    <el-scrollbar
-      v-loading="authLoading"
-      style="height: 60vh"
-      wrap-style="overflow-x: hidden;"
-    >
-      <el-tree
-        ref="tree"
-        show-checkbox
-        :data="authData"
-        node-key="menuId"
-        :default-expand-all="true"
-        :props="{ label: 'title' }"
-        :default-checked-keys="checkedKeys"
-      >
+  <ele-modal width="460px" title="分配权限" :visible="visible" @update:visible="updateVisible">
+    <el-scrollbar v-loading="authLoading" style="height: 60vh" wrap-style="overflow-x: hidden;">
+      <el-tree ref="tree" show-checkbox :data="authData" node-key="menuId" :default-expand-all="true" :props="{ label: 'title' }" :default-checked-keys="checkedKeys">
         <span slot-scope="{ data }">
           <i :class="data.icon"></i>
           <span> {{ data.title }}</span>
@@ -28,9 +11,7 @@
     </el-scrollbar>
     <div slot="footer">
       <el-button @click="updateVisible(false)">取消</el-button>
-      <el-button type="primary" :loading="loading" @click="save">
-        保存
-      </el-button>
+      <el-button type="primary" :loading="loading" @click="save"> 保存 </el-button>
     </div>
   </ele-modal>
 </template>
@@ -93,9 +74,7 @@
       /* 保存权限分配 */
       save() {
         this.loading = true;
-        const ids = this.$refs.tree
-          .getCheckedKeys()
-          .concat(this.$refs.tree.getHalfCheckedKeys());
+        const ids = this.$refs.tree.getCheckedKeys().concat(this.$refs.tree.getHalfCheckedKeys());
         updateRoleMenus(this.data.roleId, ids)
           .then((msg) => {
             this.loading = false;

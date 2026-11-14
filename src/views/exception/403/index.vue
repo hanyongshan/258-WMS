@@ -1,15 +1,7 @@
 <template>
-  <ele-exception
-    title="403"
-    description="抱歉, 你无权访问该页面"
-    style="margin: 145px 0"
-  >
+  <ele-exception title="403" description="抱歉, 你无权访问该页面" style="margin: 145px 0">
     <template slot="icon">
-      <img
-        alt=""
-        src="@/assets/ic-403.svg"
-        style="width: 216px; height: 250px"
-      />
+      <img alt="" src="@/assets/ic-403.svg" style="width: 216px; height: 250px" />
     </template>
     <template slot="extra">
       <router-link to="/">

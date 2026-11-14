@@ -5,7 +5,6 @@ import axios from '@/utils/request';
  * @param params 查询条件
  */
 export async function listRkd(data) {
-  
   const res = await axios.post('/wms/servlet/server/indict/getlist', data);
   if (res.data.code === '203') {
     //return res.data.data;
@@ -19,13 +18,12 @@ export async function listRkd(data) {
 
 /**
  * 添加入库单
- * @param data 
+ * @param data
  */
 export async function addRkd(data) {
   const res = await axios.post('/wms/servlet/server/in/add', data);
-  //if (res.data.code === '201') 
-  if (res.data.code === 0) 
-  {
+  //if (res.data.code === '201')
+  if (res.data.code === 0) {
     return res.data.msg;
   }
   return Promise.reject(new Error(res.data.message));
@@ -33,13 +31,12 @@ export async function addRkd(data) {
 
 /**
  * 修改入库单
- * @param data 
+ * @param data
  */
 export async function updateRkd(data) {
   const res = await axios.post('/wms/servlet/server/in/edit', data);
-  //if (res.data.code === '204') 
-  if (res.data.code === 0) 
-  {
+  //if (res.data.code === '204')
+  if (res.data.code === 0) {
     return res.data.msg;
   }
   return Promise.reject(new Error(res.data.message));
@@ -50,23 +47,19 @@ export async function updateRkd(data) {
  * @param id 入库单id
  */
 export async function removeRkd(rkdId) {
-  const res = await axios.post('/wms/servlet/server/in/del', {rkdId});
-  //if (res.data.code === '202') 
-  if (res.data.code === 0) 
-  {
+  const res = await axios.post('/wms/servlet/server/in/del', { rkdId });
+  //if (res.data.code === '202')
+  if (res.data.code === 0) {
     return res.data.msg;
   }
   return Promise.reject(new Error(res.data.message));
 }
 
-
-
-
 /**
  * 审核入库单
  * @param id 入库单id
  */
- export async function finishRkd(data) {
+export async function finishRkd(data) {
   const res = await axios.post('/wms/servlet/server/in/finish', data);
   if (res.data.code === '212') {
     return res.data.msg;
@@ -78,7 +71,7 @@ export async function removeRkd(rkdId) {
  * 取消审核入库单
  * @param id 入库单id
  */
- export async function canclefinishRkd(data) {
+export async function canclefinishRkd(data) {
   const res = await axios.post('/wms/servlet/server/in/canclefinish', data);
   if (res.data.code === '214') {
     return res.data.msg;
@@ -90,7 +83,7 @@ export async function removeRkd(rkdId) {
  * 查询入库单明细
  * @param params 查询条件
  */
- export async function listRkdMx(data) {
+export async function listRkdMx(data) {
   const res = await axios.post('/wms/servlet/server/indictdata/getlist', data);
   if (res.data.code === '203') {
     //return res.data.data;
@@ -104,7 +97,7 @@ export async function removeRkd(rkdId) {
 
 /**
  * 添加入库单明细
- * @param data 
+ * @param data
  */
 export async function addRkdMx(data) {
   const res = await axios.post('/wms/servlet/server/rkmx/add', data);
@@ -116,7 +109,7 @@ export async function addRkdMx(data) {
 
 /**
  * 修改入库单明细
- * @param data 
+ * @param data
  */
 export async function updateRkdMx(data) {
   const res = await axios.post('/wms/servlet/server/rkmx/edit', data);
@@ -131,7 +124,7 @@ export async function updateRkdMx(data) {
  * @param id 入库单明细id
  */
 export async function removeRkdMx(rkmxId) {
-  const res = await axios.post('/wms/servlet/server/rkmx/del', {rkmxId});
+  const res = await axios.post('/wms/servlet/server/rkmx/del', { rkmxId });
   if (res.data.code === '202') {
     return res.data.msg;
   }
@@ -142,7 +135,7 @@ export async function removeRkdMx(rkmxId) {
  * 查询入库指令
  * @param params 查询条件
  */
- export async function listRkZl(data) {
+export async function listRkZl(data) {
   const res = await axios.post('/wms/servlet/server/rkzl/getlist', data);
   if (res.data.code === 0) {
     return res.data;
@@ -152,28 +145,25 @@ export async function removeRkdMx(rkmxId) {
 
 /**
  * 添加入库指令
- * @param data 
+ * @param data
  */
 export async function addRkZl(data) {
   const res = await axios.post('/wms/servlet/server/rkzl/add', data);
   //if (res.data.code === '201')
-  if (res.data.code === 0) 
-  {
+  if (res.data.code === 0) {
     return res.data.msg;
   }
   return Promise.reject(new Error(res.data.message));
 }
 
-
 /**
  * 添加入库指令
- * @param data 
+ * @param data
  */
- export async function addRkZls(data) {
+export async function addRkZls(data) {
   const res = await axios.post('/wms/servlet/server/rkzls/add', data);
   //if (res.data.code === '201')
-  if (res.data.code === 0) 
-  {
+  if (res.data.code === 0) {
     return res.data.message;
   }
   return Promise.reject(new Error(res.data.message));
@@ -181,7 +171,7 @@ export async function addRkZl(data) {
 
 /**
  * 修改入库指令
- * @param data 
+ * @param data
  */
 export async function updateRkdZl(data) {
   const res = await axios.post('/wms/servlet/server/rkzl/edit', data);
@@ -207,7 +197,7 @@ export async function removeRkdZl(data) {
  * 删除入库指令
  * @param id 入库指令id
  */
- export async function removeRkdZls(data) {
+export async function removeRkdZls(data) {
   const res = await axios.post('/wms/servlet/server/rkzls/del', data);
   if (res.data.code === 0) {
     return res.data.message;
@@ -219,21 +209,19 @@ export async function removeRkdZl(data) {
  * 手动完成入库指令
  * @param id 入库指令id
  */
- export async function finishRkdZl(rkzlId) {
-  const res = await axios.post('/wms/servlet/server/rkzl/finish', {rkzlId});
+export async function finishRkdZl(rkzlId) {
+  const res = await axios.post('/wms/servlet/server/rkzl/finish', { rkzlId });
   if (res.data.code === 0) {
     return res.data.msg;
   }
   return Promise.reject(new Error(res.data.message));
 }
 
-
-
 /**
  * 删除入库指令
  * @param id 入库指令id
  */
- export async function finishRkdZls(data) {
+export async function finishRkdZls(data) {
   const res = await axios.post('/wms/servlet/server/rkzls/finish', data);
   if (res.data.code === 0) {
     return res.data.message;
@@ -241,23 +229,21 @@ export async function removeRkdZl(data) {
   return Promise.reject(new Error(res.data.message));
 }
 
-
 /**
  * 取消完成入库指令
  * @param id 入库指令id
  */
- export async function canclefinishRkdZl(rkzlId) {
-  const res = await axios.post('/wms/servlet/server/rkzl/canclefinish', {rkzlId});
+export async function canclefinishRkdZl(rkzlId) {
+  const res = await axios.post('/wms/servlet/server/rkzl/canclefinish', { rkzlId });
   if (res.data.code === '213') {
     return res.data.msg;
   }
   return Promise.reject(new Error(res.data.message));
 }
 
-
 /**
  * 获取供应商列表
- * @param page 
+ * @param page
  */
 export async function listGys(page) {
   const res = await axios.post('/wms/servlet/server/supplier/getlist', {
@@ -271,7 +257,7 @@ export async function listGys(page) {
 
 /**
  * 获取部门列表
- * @param page 
+ * @param page
  */
 export async function listBm(page) {
   const res = await axios.post('/wms/servlet/server/department/getlist', {
@@ -285,9 +271,9 @@ export async function listBm(page) {
 
 /**
  * 获取物料列表
- * @param page 
+ * @param page
  */
- export async function listCpbh(page) {
+export async function listCpbh(page) {
   const res = await axios.post('/wms/servlet/server/goodsbase/getlist', {
     page
   });
@@ -301,14 +287,10 @@ export async function listBm(page) {
  * 查询入库库位
  * @param params 查询条件
  */
- export async function listRkkw(data) {
-  
+export async function listRkkw(data) {
   const res = await axios.post('/wms/servlet/server/ware/select', data);
   if (res.data.code === '203') {
     return res.data.data;
   }
   return Promise.reject(new Error(res.data.message));
 }
-
-
-

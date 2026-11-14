@@ -4,12 +4,7 @@
     <search-form @search="onSearch" @expand-change="onExpandChange" />
     <el-card shadow="never">
       <!-- 提示信息 -->
-      <el-alert
-        type="info"
-        :closable="false"
-        class="ele-alert-border"
-        style="margin-bottom: 15px"
-      >
+      <el-alert type="info" :closable="false" class="ele-alert-border" style="margin-bottom: 15px">
         <i class="el-icon-info ele-text-info"></i>
         <span class="ele-text">
           <span>
@@ -23,9 +18,7 @@
             <em></em><em></em>
           </span>
         </span>
-        <el-link type="primary" :underline="false" @click="clearChoose">
-          清空
-        </el-link>
+        <el-link type="primary" :underline="false" @click="clearChoose"> 清空 </el-link>
       </el-alert>
       <!-- 高级表格 -->
       <ele-pro-table
@@ -75,21 +68,9 @@
             <div class="list-tool-divider">
               <el-divider direction="vertical" />
             </div>
-            <el-button
-              size="small"
-              type="primary"
-              icon="el-icon-plus"
-              class="ele-btn-icon"
-              @click="openEdit()"
-            >
-              新建
-            </el-button>
+            <el-button size="small" type="primary" icon="el-icon-plus" class="ele-btn-icon" @click="openEdit()"> 新建 </el-button>
             <el-dropdown @command="onDropClick">
-              <el-button
-                size="small"
-                class="ele-btn-icon"
-                :disabled="!selection.length"
-              >
+              <el-button size="small" class="ele-btn-icon" :disabled="!selection.length">
                 <span>批量操作</span>
                 <i class="el-icon-arrow-down"></i>
               </el-button>
@@ -111,31 +92,12 @@
         </template>
         <!-- 状态列 -->
         <template slot="status" slot-scope="{ row }">
-          <ele-dot
-            :ripple="row.status === 0"
-            :type="[null, 'danger'][row.status]"
-            :text="['正常', '冻结'][row.status]"
-          />
+          <ele-dot :ripple="row.status === 0" :type="[null, 'danger'][row.status]" :text="['正常', '冻结'][row.status]" />
         </template>
         <!-- 操作列 -->
         <template slot="action" slot-scope="{ row }">
-          <el-link
-            type="primary"
-            :underline="false"
-            icon="el-icon-edit"
-            @click.stop="openEdit(row)"
-          >
-            修改
-          </el-link>
-          <el-link
-            type="danger"
-            slot="reference"
-            :underline="false"
-            icon="el-icon-delete"
-            @click.stop="remove(row)"
-          >
-            删除
-          </el-link>
+          <el-link type="primary" :underline="false" icon="el-icon-edit" @click.stop="openEdit(row)"> 修改 </el-link>
+          <el-link type="danger" slot="reference" :underline="false" icon="el-icon-delete" @click.stop="remove(row)"> 删除 </el-link>
         </template>
         <!-- 用户名表头 -->
         <template slot="nicknameHeader" slot-scope="{ column }">
@@ -180,11 +142,7 @@
     computed: {
       // 表格高度
       tableHeight() {
-        return this.fixedHeight
-          ? this.searchExpand
-            ? 'calc(100vh - 544px)'
-            : 'calc(100vh - 492px)'
-          : null;
+        return this.fixedHeight ? (this.searchExpand ? 'calc(100vh - 544px)' : 'calc(100vh - 492px)') : null;
       },
       // 表格全屏时高度
       tableFullHeight() {

@@ -1,28 +1,12 @@
 <!-- 角色编辑弹窗 -->
 <template>
-  <ele-modal
-    width="460px"
-    :visible="visible"
-    :close-on-click-modal="true"
-    :title="isUpdate ? '修改角色' : '添加角色'"
-    @update:visible="updateVisible"
-  >
+  <ele-modal width="460px" :visible="visible" :close-on-click-modal="true" :title="isUpdate ? '修改角色' : '添加角色'" @update:visible="updateVisible">
     <el-form ref="form" :model="form" :rules="rules" label-width="82px">
       <el-form-item label="角色名称:" prop="roleName">
-        <el-input
-          clearable
-          :maxlength="20"
-          v-model="form.roleName"
-          placeholder="请输入角色名称"
-        />
+        <el-input clearable :maxlength="20" v-model="form.roleName" placeholder="请输入角色名称" />
       </el-form-item>
       <el-form-item label="角色标识:" prop="roleCode">
-        <el-input
-          clearable
-          :maxlength="20"
-          v-model="form.roleCode"
-          placeholder="请输入角色标识"
-        />
+        <el-input clearable :maxlength="20" v-model="form.roleCode" placeholder="请输入角色标识" />
       </el-form-item>
       <!-- <el-form-item label="备注:">
         <el-input
@@ -36,9 +20,7 @@
     </el-form>
     <div slot="footer">
       <el-button @click="updateVisible(false)">取消</el-button>
-      <el-button type="primary" @click="save" :loading="loading">
-        保存
-      </el-button>
+      <el-button type="primary" @click="save" :loading="loading"> 保存 </el-button>
     </div>
   </ele-modal>
 </template>

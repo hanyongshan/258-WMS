@@ -1,10 +1,6 @@
 <template>
   <div class="ele-body">
-    <el-card
-      shadow="never"
-      style="margin-bottom: 15px"
-      body-style="padding: 40px 15px;"
-    >
+    <el-card shadow="never" style="margin-bottom: 15px" body-style="padding: 40px 15px;">
       <div class="top-search-group">
         <el-input placeholder="请输入内容" v-model="keyword" />
         <el-button type="primary">搜索</el-button>
@@ -20,12 +16,8 @@
                 <b>{{ item.title }}</b>
               </h6>
             </div>
-            <div class="application-body-item ele-elip">
-              网址: {{ item.url }}
-            </div>
-            <div class="application-body-item ele-elip">
-              最后更新时间: {{ item.time }}
-            </div>
+            <div class="application-body-item ele-elip"> 网址: {{ item.url }} </div>
+            <div class="application-body-item ele-elip"> 最后更新时间: {{ item.time }} </div>
           </div>
           <el-divider />
           <div class="application-list-footer">
@@ -75,57 +67,49 @@
             title: 'ElementUI',
             url: 'https://element.eleme.cn',
             time: '2 小时前',
-            cover:
-              'https://cdn.eleadmin.com/20200609/c184eef391ae48dba87e3057e70238fb.jpg'
+            cover: 'https://cdn.eleadmin.com/20200609/c184eef391ae48dba87e3057e70238fb.jpg'
           },
           {
             title: 'Vue.js',
             url: 'https://cn.vuejs.org',
             time: '4 小时前',
-            cover:
-              'https://cdn.eleadmin.com/20200609/b6a811873e704db49db994053a5019b2.jpg'
+            cover: 'https://cdn.eleadmin.com/20200609/b6a811873e704db49db994053a5019b2.jpg'
           },
           {
             title: 'Vuex',
             url: 'https://vuex.vuejs.org',
             time: '12 小时前',
-            cover:
-              'https://cdn.eleadmin.com/20200609/948344a2a77c47a7a7b332fe12ff749a.jpg'
+            cover: 'https://cdn.eleadmin.com/20200609/948344a2a77c47a7a7b332fe12ff749a.jpg'
           },
           {
             title: 'Vue Router',
             url: 'https://vuex.vuejs.org',
             time: '14 小时前',
-            cover:
-              'https://cdn.eleadmin.com/20200609/f6bc05af944a4f738b54128717952107.jpg'
+            cover: 'https://cdn.eleadmin.com/20200609/f6bc05af944a4f738b54128717952107.jpg'
           },
           {
             title: 'Sass',
             url: 'https://www.sass.hk',
             time: '10 小时前',
-            cover:
-              'https://cdn.eleadmin.com/20200609/2d98970a51b34b6b859339c96b240dcd.jpg'
+            cover: 'https://cdn.eleadmin.com/20200609/2d98970a51b34b6b859339c96b240dcd.jpg'
           },
           {
             title: 'Axios',
             url: 'http://www.axios-js.com',
             time: '16 小时前',
-            cover:
-              'https://cdn.eleadmin.com/20200609/faa0202700ee455b90fe77d8bef98bc0.jpg'
+            cover: 'https://cdn.eleadmin.com/20200609/faa0202700ee455b90fe77d8bef98bc0.jpg'
           },
           {
             title: 'Webpack',
             url: 'https://www.webpackjs.com',
             time: '6 小时前',
-            cover:
-              'https://cdn.eleadmin.com/20200609/d3519518b00d42d3936b2ab5ce3a4cc3.jpg'
+            cover: 'https://cdn.eleadmin.com/20200609/d3519518b00d42d3936b2ab5ce3a4cc3.jpg'
           },
           {
             title: 'Node.js',
             url: 'http://nodejs.cn',
             time: '8 小时前',
-            cover:
-              'https://cdn.eleadmin.com/20200609/fe9196dd091e438fba115205c1003ee7.jpg'
+            cover: 'https://cdn.eleadmin.com/20200609/fe9196dd091e438fba115205c1003ee7.jpg'
           }
         ]
       };

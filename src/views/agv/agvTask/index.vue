@@ -19,51 +19,15 @@
         cache-key="zyzlrkzlTable"
       >
         <template slot="toolbar">
-          <el-button
-            @click="openEdit(null)"
-            type="primary"
-            icon="el-icon-plus"
-            class="ele-btn-icon"
-            size="small"
-            >添加
-          </el-button>
-          <el-button
-            @click="refresh"
-            type="success"
-            icon="el-icon-refresh-right"
-            class="ele-btn-icon"
-            size="small"
-            >刷新
-          </el-button>
-          <el-button
-            @click="showQueryDialog"
-            type="success"
-            icon="el-icon-search"
-            class="ele-btn-icon"
-            size="small"
-            >查询
-          </el-button>
-          <el-button
-            @click="openEdit1(row)"
-            type="danger"
-            icon="el-icon-delete"
-            class="ele-btn-icon"
-            size="small"
-          >
-            修改状态</el-button
-          >
+          <el-button @click="openEdit(null)" type="primary" icon="el-icon-plus" class="ele-btn-icon" size="small">添加 </el-button>
+          <el-button @click="refresh" type="success" icon="el-icon-refresh-right" class="ele-btn-icon" size="small">刷新 </el-button>
+          <el-button @click="showQueryDialog" type="success" icon="el-icon-search" class="ele-btn-icon" size="small">查询 </el-button>
+          <el-button @click="openEdit1(row)" type="danger" icon="el-icon-delete" class="ele-btn-icon" size="small"> 修改状态</el-button>
           <!-- <el-button @click="doDelete(1)" type="warning" icon="el-icon-lock" class="ele-btn-icon" size="small">
               手动下发AGV搬运任务</el-button> -->
           <!-- <el-button @click="doFinish" type="warning" icon="el-icon-unlock" class="ele-btn-icon"
               size="small">手动完成</el-button> -->
-          <el-button
-            @click="doCancel"
-            type="warning"
-            icon="el-icon-unlock"
-            class="ele-btn-icon"
-            size="small"
-            >取消任务
-          </el-button>
+          <el-button @click="doCancel" type="warning" icon="el-icon-unlock" class="ele-btn-icon" size="small">取消任务 </el-button>
         </template>
         <template slot="zt" slot-scope="{ row }">
           <span v-html="getZlztCellRender('zt', row)"></span>
@@ -72,48 +36,20 @@
           <span v-html="getZlztCellRender('type', row)"></span>
         </template>
         <template slot="action" slot-scope="{ row }">
-          <el-popconfirm
-            class="ele-action"
-            title="确定要删除此任务吗？"
-            @confirm="removeInstruction(row)"
-          >
-            <el-link
-              type="danger"
-              slot="reference"
-              :underline="false"
-              icon="el-icon-delete"
-              :disabled="row.code == 'end'"
-              >删除</el-link
-            >
+          <el-popconfirm class="ele-action" title="确定要删除此任务吗？" @confirm="removeInstruction(row)">
+            <el-link type="danger" slot="reference" :underline="false" icon="el-icon-delete" :disabled="row.code == 'end'">删除</el-link>
           </el-popconfirm>
         </template>
       </ele-pro-table>
     </el-card>
     <!-- 增加指令-->
-    <el-dialog
-      title="添加任务"
-      :visible.sync="showEdit"
-      width="350px"
-      @closed="handleClose"
-      :close-on-click-modal="false"
-    >
-      <el-form
-        ref="form"
-        :model="form"
-        label-width="100px"
-        label-position="center"
-        custom-class="ele-dialog-form"
-      >
+    <el-dialog title="添加任务" :visible.sync="showEdit" width="350px" @closed="handleClose" :close-on-click-modal="false">
+      <el-form ref="form" :model="form" label-width="100px" label-position="center" custom-class="ele-dialog-form">
         <el-row>
           <el-col :span="24">
             <el-form-item label="任务类型" prop="type">
               <el-select v-model="form.type">
-                <el-option
-                  v-for="state in typeOptions"
-                  :key="state.dm"
-                  :value="state.dm"
-                  :label="state.mc"
-                />
+                <el-option v-for="state in typeOptions" :key="state.dm" :value="state.dm" :label="state.mc" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -148,85 +84,42 @@
         </el-row>
       </el-form>
       <div slot="footer" class>
-        <el-button type="primary" @click="handleSubmit" :loading="loading"
-          >确 定</el-button
-        >
+        <el-button type="primary" @click="handleSubmit" :loading="loading">确 定</el-button>
         <el-button @click="showEdit = false">取 消</el-button>
       </div>
     </el-dialog>
-    <el-dialog
-      title="修改状态"
-      :visible.sync="showEdit1"
-      width="350px"
-      @closed="handleClose"
-      :close-on-click-modal="false"
-    >
-      <el-form
-        ref="form"
-        :model="form"
-        label-width="100px"
-        label-position="center"
-        custom-class="ele-dialog-form"
-      >
+    <el-dialog title="修改状态" :visible.sync="showEdit1" width="350px" @closed="handleClose" :close-on-click-modal="false">
+      <el-form ref="form" :model="form" label-width="100px" label-position="center" custom-class="ele-dialog-form">
         <el-row>
           <el-col :span="24">
             <el-form-item label="任务类型" prop="code">
               <el-select v-model="code">
-                <el-option
-                  v-for="state in ztOptions"
-                  :key="state.dm"
-                  :value="state.dm"
-                  :label="state.mc"
-                />
+                <el-option v-for="state in ztOptions" :key="state.dm" :value="state.dm" :label="state.mc" />
               </el-select>
             </el-form-item>
           </el-col>
         </el-row>
       </el-form>
       <div slot="footer" class>
-        <el-button type="primary" @click="handleSubmit1" :loading="loading"
-          >确 定</el-button
-        >
+        <el-button type="primary" @click="handleSubmit1" :loading="loading">确 定</el-button>
         <el-button @click="showEdit1 = false">取 消</el-button>
       </div>
     </el-dialog>
     <!--查询界面-->
-    <el-dialog
-      title="检索"
-      :visible.sync="showQuery"
-      width="760px"
-      @closed="handleQueryClose"
-      :close-on-click-modal="false"
-    >
-      <el-form
-        ref="whereForm"
-        :model="whereForm"
-        label-width="100px"
-        label-position="center"
-        custom-class="ele-dialog-form"
-      >
+    <el-dialog title="检索" :visible.sync="showQuery" width="760px" @closed="handleQueryClose" :close-on-click-modal="false">
+      <el-form ref="whereForm" :model="whereForm" label-width="100px" label-position="center" custom-class="ele-dialog-form">
         <el-row>
           <el-col :span="12">
             <el-form-item label="指令状态" prop="code">
               <el-select v-model="whereForm.code" :clearable="true">
-                <el-option
-                  v-for="state in statusData"
-                  :key="state.dm"
-                  :value="state.dm"
-                  :label="state.mc"
-                />
+                <el-option v-for="state in statusData" :key="state.dm" :value="state.dm" :label="state.mc" />
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="作业类型" prop="type">
               <el-select v-model="whereForm.type" :clearable="true">
-                <el-option
-                  v-for="state in typeOptions"
-                  :key="state.dm"
-                  :value="state.dm"
-                  :label="state.mc"
-                />
+                <el-option v-for="state in typeOptions" :key="state.dm" :value="state.dm" :label="state.mc" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -234,40 +127,24 @@
         <el-row>
           <el-col :span="12">
             <el-form-item label="托盘号" prop="ctnrCode">
-              <el-input
-                clearable
-                v-model="whereForm.ctnrCode"
-                placeholder="请输入"
-              />
+              <el-input clearable v-model="whereForm.ctnrCode" placeholder="请输入" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="指令号" prop="reqCode">
-              <el-input
-                clearable
-                v-model="whereForm.reqCode"
-                placeholder="请输入"
-              />
+              <el-input clearable v-model="whereForm.reqCode" placeholder="请输入" />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row>
           <el-col :span="12">
             <el-form-item label="起始位置" prop="startLocaltion">
-              <el-input
-                clearable
-                v-model="whereForm.startLocaltion"
-                placeholder="请输入"
-              />
+              <el-input clearable v-model="whereForm.startLocaltion" placeholder="请输入" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="目标位置" prop="endLocaltion">
-              <el-input
-                clearable
-                v-model="whereForm.endLocaltion"
-                placeholder="请输入"
-              />
+              <el-input clearable v-model="whereForm.endLocaltion" placeholder="请输入" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -306,9 +183,7 @@
         </el-row>
       </el-form>
       <div slot="footer" class>
-        <el-button type="primary" @click="handleQuery" :loading="loading"
-          >确 定</el-button
-        >
+        <el-button type="primary" @click="handleQuery" :loading="loading">确 定</el-button>
         <el-button @click="showQuery = false">取 消</el-button>
         <el-button @click="handleQueryClose">重置</el-button>
       </div>
@@ -317,13 +192,7 @@
 </template>
 
 <script>
-  import {
-    addAgvTask,
-    listAgvTask,
-    cancelAgvTask,
-    deleteAgvTask,
-    modifyAgvTask
-  } from '@/api/agv/agvgl';
+  import { addAgvTask, listAgvTask, cancelAgvTask, deleteAgvTask, modifyAgvTask } from '@/api/agv/agvgl';
   import { listDmMc } from '@/api/common/simpleData';
 
   const DEFAULT_SEARCH_FORM = {
@@ -719,12 +588,7 @@
             label = '搬运';
           }
         }
-        temp =
-          '<span style="color:black;display:inline-block;background-color:' +
-          color +
-          ';padding:0px 10px;border-radius: 1em 1em 1em 1em;width:55px;">' +
-          label +
-          '</span><br/>';
+        temp = '<span style="color:black;display:inline-block;background-color:' + color + ';padding:0px 10px;border-radius: 1em 1em 1em 1em;width:55px;">' + label + '</span><br/>';
         return temp;
       },
       refresh() {
@@ -824,12 +688,7 @@
           if (and) {
             extra += ' and ';
           }
-          extra +=
-            "(reqTime between '" +
-            this.whereForm.reqTime[0] +
-            "' and '" +
-            this.whereForm.reqTime[1] +
-            "')";
+          extra += "(reqTime between '" + this.whereForm.reqTime[0] + "' and '" + this.whereForm.reqTime[1] + "')";
           and = true;
           this.$delete(this.whereForm, 'reqTime');
         }
@@ -837,12 +696,7 @@
           if (and) {
             extra += ' and ';
           }
-          extra +=
-            "(respTime between '" +
-            this.whereForm.respTime[0] +
-            "' and '" +
-            this.whereForm.respTime[1] +
-            "')";
+          extra += "(respTime between '" + this.whereForm.respTime[0] + "' and '" + this.whereForm.respTime[1] + "')";
           and = true;
           this.$delete(this.whereForm, 'respTime');
         }

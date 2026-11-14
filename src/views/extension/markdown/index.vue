@@ -7,13 +7,7 @@
         <el-button size="small" @click="showText">获取内容</el-button>
       </div>
       <!-- 编辑器 -->
-      <byte-md-editor
-        :value="content"
-        :locale="zh_Hans"
-        :plugins="plugins"
-        @change="handleChange"
-        class="ele-bytemd-wrap"
-      />
+      <byte-md-editor :value="content" :locale="zh_Hans" :plugins="plugins" @change="handleChange" class="ele-bytemd-wrap" />
     </el-card>
     <!-- 内容弹窗 -->
     <el-dialog width="400px" title="编辑器内容" :visible.sync="showViewContent">

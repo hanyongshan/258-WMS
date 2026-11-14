@@ -1,54 +1,23 @@
 <!-- 字典编辑弹窗 -->
 <template>
-  <el-dialog
-    width="460px"
-    :visible="visible"
-    :close-on-click-modal="false"
-    :title="isUpdate ? '修改字典' : '添加字典'"
-    @update:visible="updateVisible"
-  >
+  <el-dialog width="460px" :visible="visible" :close-on-click-modal="false" :title="isUpdate ? '修改字典' : '添加字典'" @update:visible="updateVisible">
     <el-form ref="form" :model="form" :rules="rules" label-width="82px">
       <el-form-item label="字典名称:" prop="dictName">
-        <el-input
-          clearable
-          :maxlength="20"
-          v-model="form.dictName"
-          placeholder="请输入字典名称"
-        />
+        <el-input clearable :maxlength="20" v-model="form.dictName" placeholder="请输入字典名称" />
       </el-form-item>
       <el-form-item label="字典值:" prop="dictCode">
-        <el-input
-          clearable
-          :maxlength="20"
-          v-model="form.dictCode"
-          placeholder="请输入字典值"
-        />
+        <el-input clearable :maxlength="20" v-model="form.dictCode" placeholder="请输入字典值" />
       </el-form-item>
       <el-form-item label="排序号:" prop="sortNumber">
-        <el-input-number
-          :min="0"
-          :max="9999"
-          v-model="form.sortNumber"
-          controls-position="right"
-          placeholder="请输入排序号"
-          class="ele-fluid ele-text-left"
-        />
+        <el-input-number :min="0" :max="9999" v-model="form.sortNumber" controls-position="right" placeholder="请输入排序号" class="ele-fluid ele-text-left" />
       </el-form-item>
       <el-form-item label="备注:">
-        <el-input
-          :rows="4"
-          type="textarea"
-          :maxlength="200"
-          v-model="form.comments"
-          placeholder="请输入备注"
-        />
+        <el-input :rows="4" type="textarea" :maxlength="200" v-model="form.comments" placeholder="请输入备注" />
       </el-form-item>
     </el-form>
     <div slot="footer">
       <el-button @click="updateVisible(false)">取消</el-button>
-      <el-button type="primary" :loading="loading" @click="save">
-        保存
-      </el-button>
+      <el-button type="primary" :loading="loading" @click="save"> 保存 </el-button>
     </div>
   </el-dialog>
 </template>

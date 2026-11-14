@@ -5,11 +5,12 @@ import axios from '@/utils/request';
  * @param params 查询条件
  */
 export async function pageDictionaryData(params) {
-  const res = await axios.post('/wms/servlet/server/system/dictionary-data/page',params==undefined?'{}': params,
-    {headers: {
-    'class':'2021',
-    'method':'1270'
-  }});
+  const res = await axios.post('/wms/servlet/server/system/dictionary-data/page', params == undefined ? '{}' : params, {
+    headers: {
+      class: '2021',
+      method: '1270'
+    }
+  });
   if (res.data.code === 0) {
     return res.data.data;
   }
@@ -21,8 +22,7 @@ export async function pageDictionaryData(params) {
  * @param params 查询条件
  */
 export async function listDictionaryData(params) {
-  const res = await axios.post('/wms/servlet/server/system/dictionary-data', params,
-  {headers: {'class':'2021','method':'1270'}});
+  const res = await axios.post('/wms/servlet/server/system/dictionary-data', params, { headers: { class: '2021', method: '1270' } });
   if (res.data.code === 0) {
     return res.data.data;
   }
@@ -34,11 +34,12 @@ export async function listDictionaryData(params) {
  * @param data 字典数据信息
  */
 export async function addDictionaryData(data) {
-  const res = await axios.post('/wms/servlet/server/system/dictionary-data', data,
-  {headers: {
-  'class':'2021',
-  'method':'1271'
-}});
+  const res = await axios.post('/wms/servlet/server/system/dictionary-data', data, {
+    headers: {
+      class: '2021',
+      method: '1271'
+    }
+  });
   if (res.data.code === 0) {
     return res.data.message;
   }
@@ -50,11 +51,12 @@ export async function addDictionaryData(data) {
  * @param data 字典数据信息
  */
 export async function updateDictionaryData(data) {
-  const res = await axios.post('/wms/servlet/server/system/dictionary-data', data,
-  {headers: {
-  'class':'2021',
-  'method':'1272'
-}});
+  const res = await axios.post('/wms/servlet/server/system/dictionary-data', data, {
+    headers: {
+      class: '2021',
+      method: '1272'
+    }
+  });
   if (res.data.code === 0) {
     return res.data.message;
   }
@@ -65,12 +67,17 @@ export async function updateDictionaryData(data) {
  * 删除字典数据
  * @param id 字典数据id
  */
-export async function removeDictionaryData(parentid,id) {
-  const res = await axios.post('/wms/servlet/server/system/dictionary-data/' ,{'dictId':parentid,'dictDataId':id},
-  {headers: {
-  'class':'2021',
-  'method':'1273'
-}});
+export async function removeDictionaryData(parentid, id) {
+  const res = await axios.post(
+    '/wms/servlet/server/system/dictionary-data/',
+    { dictId: parentid, dictDataId: id },
+    {
+      headers: {
+        class: '2021',
+        method: '1273'
+      }
+    }
+  );
   if (res.data.code === 0) {
     return res.data.message;
   }
@@ -82,8 +89,13 @@ export async function removeDictionaryData(parentid,id) {
  * @param data 字典数据id集合
  */
 export async function removeDictionaryDataBatch(data) {
-  const res = await axios.post('/wms/servlet/server/system/dictionary-data/batch', {
-    data:data},{headers: {'class':'2021','method':'1274'}});
+  const res = await axios.post(
+    '/wms/servlet/server/system/dictionary-data/batch',
+    {
+      data: data
+    },
+    { headers: { class: '2021', method: '1274' } }
+  );
   if (res.data.code === 0) {
     return res.data.message;
   }

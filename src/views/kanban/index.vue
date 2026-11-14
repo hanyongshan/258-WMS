@@ -8,8 +8,7 @@
           <div class="d-flex jc-center">
             <dv-decoration-8 class="dv-dec-8" :color="decorationColor" />
             <div class="title">
-              <div  class="title-text" @click="fullScreen">穗柯智能</div>
-            
+              <div class="title-text" @click="fullScreen">穗柯智能</div>
 
               <dv-decoration-6 class="dv-dec-6" :reverse="true" :color="['#50e3c2', '#67a1e5']" />
             </div>
@@ -48,7 +47,7 @@
                 <centerLeft1 />
               </dv-border-box-12>
             </div>
-            
+
             <!-- 中间 -->
             <div>
               <center />
@@ -77,98 +76,97 @@
 </template>
 
 <script>
-import drawMixin from "@/utils/drawMixin";
-import { formatTime } from '@/utils/index.js'
-import centerLeft1 from './centerLeft1'
-// import centerLeft2 from './centerLeft2'
-import centerRight1 from './centerRight1'
-// import centerRight2 from './centerRight2'
-import center from './center'
-import bottomLeft from './bottomLeft'
-import bottomRight from './bottomRight'
+  import drawMixin from '@/utils/drawMixin';
+  import { formatTime } from '@/utils/index.js';
+  import centerLeft1 from './centerLeft1';
+  // import centerLeft2 from './centerLeft2'
+  import centerRight1 from './centerRight1';
+  // import centerRight2 from './centerRight2'
+  import center from './center';
+  import bottomLeft from './bottomLeft';
+  import bottomRight from './bottomRight';
 
-import 'vue-awesome/icons/chart-bar.js';
-import 'vue-awesome/icons/chart-area.js';
-import 'vue-awesome/icons/chart-pie.js';
-import 'vue-awesome/icons/chart-line.js';
-import 'vue-awesome/icons/align-left.js';
+  import 'vue-awesome/icons/chart-bar.js';
+  import 'vue-awesome/icons/chart-area.js';
+  import 'vue-awesome/icons/chart-pie.js';
+  import 'vue-awesome/icons/chart-line.js';
+  import 'vue-awesome/icons/align-left.js';
 
-import screenfull from "screenfull"
-export default {
-  mixins: [drawMixin],
-  data() {
-    return {
-      timing: null,
-      loading: true,
-      dateDay: null,
-      dateYear: null,
-      dateWeek: null,
-      weekday: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'],
-      decorationColor: ['#568aea', '#000000'],
-      isFullscreen: false //	定义一个判断当前是否为全屏的变量
-    }
-  },
-  components: {
-    centerLeft1,
-    // centerLeft2,
-    centerRight1,
-    // centerRight2,
-    center,
-    bottomLeft,
-    bottomRight
-  },
-  mounted() {
-    this.timeFn()
-    this.cancelLoading()
-    this.init()
-  },
-  beforeDestroy() {
-    clearInterval(this.timing)
-  },
-
-  methods: {
-    timeFn() {
-      this.timing = setInterval(() => {
-        this.dateDay = formatTime(new Date(), 'HH: mm: ss')
-        this.dateYear = formatTime(new Date(), 'yyyy-MM-dd')
-        this.dateWeek = this.weekday[new Date().getDay()]
-      }, 1000)
+  import screenfull from 'screenfull';
+  export default {
+    mixins: [drawMixin],
+    data() {
+      return {
+        timing: null,
+        loading: true,
+        dateDay: null,
+        dateYear: null,
+        dateWeek: null,
+        weekday: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'],
+        decorationColor: ['#568aea', '#000000'],
+        isFullscreen: false //	定义一个判断当前是否为全屏的变量
+      };
     },
-    cancelLoading() {
-      setTimeout(() => {
-        this.loading = false
-      }, 500)
+    components: {
+      centerLeft1,
+      // centerLeft2,
+      centerRight1,
+      // centerRight2,
+      center,
+      bottomLeft,
+      bottomRight
     },
-    init() {
-      if (screenfull.isEnabled) {
-        screenfull.on('change', this.fullChange)
+    mounted() {
+      this.timeFn();
+      this.cancelLoading();
+      this.init();
+    },
+    beforeDestroy() {
+      clearInterval(this.timing);
+    },
+
+    methods: {
+      timeFn() {
+        this.timing = setInterval(() => {
+          this.dateDay = formatTime(new Date(), 'HH: mm: ss');
+          this.dateYear = formatTime(new Date(), 'yyyy-MM-dd');
+          this.dateWeek = this.weekday[new Date().getDay()];
+        }, 1000);
+      },
+      cancelLoading() {
+        setTimeout(() => {
+          this.loading = false;
+        }, 500);
+      },
+      init() {
+        if (screenfull.isEnabled) {
+          screenfull.on('change', this.fullChange);
+        }
+      },
+      //切换
+      fullScreen() {
+        // if (!screenfull.isEnabled) {
+        //   return false
+        // }
+        // console.log(document.fullscreenEnabled)
+        let element = document.getElementById('index'); //指定全屏区域元素
+        screenfull.request(element);
+        // screenfull.toggle();//会报错，但是不影响使用
+        //全屏
+      },
+      fullChange() {
+        this.isFullscreen = screenfull.isFullscreen;
       }
     },
-    //切换
-    fullScreen() {
-      // if (!screenfull.isEnabled) {
-      //   return false
-      // }
-      // console.log(document.fullscreenEnabled)
-      let element = document.getElementById('index')//指定全屏区域元素
-      screenfull.request(element) 
-      // screenfull.toggle();//会报错，但是不影响使用
-      //全屏
-    },
-    fullChange() {
-      this.isFullscreen = screenfull.isFullscreen
+    destroy() {
+      if (screenfull.isEnabled) {
+        screenfull.off('change', this.fullChange);
+      }
     }
-  },
-  destroy() {
-    if (screenfull.isEnabled) {
-      screenfull.off('change', this.fullChange)
-    }
-  },
-}
+  };
 </script>
-<style lang="less" scoped>
-</style>
+<style lang="less" scoped></style>
 <style lang="scss" scoped>
-@import "@/assets/scss/index.scss";
-@import "@/assets/scss/style.scss";
+  @import '@/assets/scss/index.scss';
+  @import '@/assets/scss/style.scss';
 </style>

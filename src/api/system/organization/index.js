@@ -5,11 +5,13 @@ import axios from '@/utils/request';
  * @param params 查询条件
  */
 export async function pageOrganizations(params) {
-  const res = await axios.get('/wms/servlet/server/system/organization/page', {headers: {
-    'class':'2021',
-    'method':'1207',
-    'json': JSON.stringify(params)
-  }});
+  const res = await axios.get('/wms/servlet/server/system/organization/page', {
+    headers: {
+      class: '2021',
+      method: '1207',
+      json: JSON.stringify(params)
+    }
+  });
   if (res.data.code === 0) {
     return res.data.data;
   }
@@ -21,11 +23,13 @@ export async function pageOrganizations(params) {
  * @param params 查询条件
  */
 export async function listOrganizations(params) {
-  const res = await axios.get('/wms/servlet/server/system/organization/search', {headers: {
-    'class':'2021',
-    'method':'1207',
-    'json': JSON.stringify(params)
-  }});
+  const res = await axios.get('/wms/servlet/server/system/organization/search', {
+    headers: {
+      class: '2021',
+      method: '1207',
+      json: JSON.stringify(params)
+    }
+  });
   if (res.data.code === 0) {
     return res.data.data;
   }
@@ -37,10 +41,12 @@ export async function listOrganizations(params) {
  * @param data 机构信息
  */
 export async function addOrganization(data) {
-  const res = await axios.post('/wms/servlet/server/system/organization', data,{headers: {
-    'class':'2021',
-    'method':'1208'
-  }});
+  const res = await axios.post('/wms/servlet/server/system/organization', data, {
+    headers: {
+      class: '2021',
+      method: '1208'
+    }
+  });
   if (res.data.code === 0) {
     return res.data.message;
   }
@@ -52,10 +58,12 @@ export async function addOrganization(data) {
  * @param data 机构信息
  */
 export async function updateOrganization(data) {
-  const res = await axios.post('/wms/servlet/server/system/organization', data,{headers: {
-    'class':'2021',
-    'method':'1209'
-  }});
+  const res = await axios.post('/wms/servlet/server/system/organization', data, {
+    headers: {
+      class: '2021',
+      method: '1209'
+    }
+  });
   if (res.data.code === 0) {
     return res.data.message;
   }
@@ -67,10 +75,16 @@ export async function updateOrganization(data) {
  * @param id 机构id
  */
 export async function removeOrganization(id) {
-  const res = await axios.post('/wms/servlet/server/system/organization/' ,{'organizationId':id},{headers: {
-    'class':'2021',
-    'method':'1210'
-  }});
+  const res = await axios.post(
+    '/wms/servlet/server/system/organization/',
+    { organizationId: id },
+    {
+      headers: {
+        class: '2021',
+        method: '1210'
+      }
+    }
+  );
   if (res.data.code === 0) {
     return res.data.message;
   }

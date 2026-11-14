@@ -1,27 +1,10 @@
 <!-- 快捷方式 -->
 <template>
-  <draggable
-    tag="el-row"
-    v-model="data"
-    :component-data="{ props: { gutter: 15 } }"
-    :animation="300"
-    @end="onEnd"
-  >
-    <el-col
-      v-for="item in data"
-      :key="item.url"
-      :lg="3"
-      :md="6"
-      :sm="6"
-      :xs="12"
-    >
+  <draggable tag="el-row" v-model="data" :component-data="{ props: { gutter: 15 } }" :animation="300" @end="onEnd">
+    <el-col v-for="item in data" :key="item.url" :lg="3" :md="6" :sm="6" :xs="12">
       <el-card shadow="hover" body-style="padding: 0;">
         <router-link :to="item.url" class="app-link-block">
-          <i
-            :class="['app-link-icon', item.icon]"
-            :style="{ color: item.color }"
-          >
-          </i>
+          <i :class="['app-link-icon', item.icon]" :style="{ color: item.color }"> </i>
           <div class="app-link-title">{{ item.title }}</div>
         </router-link>
       </el-card>

@@ -1,8 +1,8 @@
-import request from '@/utils/request'
+import request from '@/utils/request';
 
 export async function list(queryParams) {
-  const res = await request.post('/wms/servlet/server/system/querycpxx',  queryParams, {
-    headers: {'class':'2022','method':'2'}
+  const res = await request.post('/wms/servlet/server/system/querycpxx', queryParams, {
+    headers: { class: '2022', method: '2' }
   });
   if (res.data.code === 0) {
     return res.data.data;
@@ -14,7 +14,7 @@ export function detail(id) {
   return request({
     url: '/mall-sms/api/v1/adverts/' + id,
     method: 'get'
-  })
+  });
 }
 
 export function add(data) {
@@ -23,10 +23,10 @@ export function add(data) {
     method: 'post',
     data: JSON.stringify(data),
     headers: {
-      'class':'2022',
-      'method':'5'
+      class: '2022',
+      method: '5'
     }
-  })
+  });
 }
 
 export function update(data) {
@@ -35,22 +35,22 @@ export function update(data) {
     method: 'put',
     data: data,
     headers: {
-      'class':'2022',
-      'method':'6'
+      class: '2022',
+      method: '6'
     }
-  })
+  });
 }
 
 export function del(ids) {
   return request({
-   url: '/wms/servlet/base/delCpxx',
-   method: 'put',
-   headers: {
-     'class':'2022',
-     'method':'7',
-     'json' :  JSON.stringify({'cpbh':ids})
-   }
-  })
+    url: '/wms/servlet/base/delCpxx',
+    method: 'put',
+    headers: {
+      class: '2022',
+      method: '7',
+      json: JSON.stringify({ cpbh: ids })
+    }
+  });
 }
 
 export function patch(id, data) {
@@ -58,7 +58,7 @@ export function patch(id, data) {
     url: '/mall-sms/api/v1/adverts/' + id,
     method: 'patch',
     data: data
-  })
+  });
 }
 
 /**
@@ -67,12 +67,16 @@ export function patch(id, data) {
  * @param value 字段的值
  * @param id 修改时的id
  */
- export async function checkExistence(field, value, id) {
-  const res = await request.post('/wms/servlet/server/base/cpbh/existence', 
-     { field:field, value:value, id:id },{headers: {
-      'class':'2021',
-      'method':'2005'
-    }}
+export async function checkExistence(field, value, id) {
+  const res = await request.post(
+    '/wms/servlet/server/base/cpbh/existence',
+    { field: field, value: value, id: id },
+    {
+      headers: {
+        class: '2021',
+        method: '2005'
+      }
+    }
   );
   if (res.data.code === 0) {
     return res.data.message;

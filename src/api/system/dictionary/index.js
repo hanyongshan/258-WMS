@@ -5,11 +5,13 @@ import axios from '@/utils/request';
  * @param params 查询条件
  */
 export async function listDictionaries(params) {
-  const res = await axios.get('/wms/servlet/server/system/dictionary', {headers: {
-    'class':'2021',
-    'method':'1260',
-    'json': params==undefined?'{}': params
-  }});
+  const res = await axios.get('/wms/servlet/server/system/dictionary', {
+    headers: {
+      class: '2021',
+      method: '1260',
+      json: params == undefined ? '{}' : params
+    }
+  });
   if (res.data.code === 0) {
     return res.data.data;
   }
@@ -21,11 +23,12 @@ export async function listDictionaries(params) {
  * @param data 字典信息
  */
 export async function addDictionary(data) {
-  const res = await axios.post('/wms/servlet/server/system/dictionary', data,
-  {headers: {
-    'class':'2021',
-    'method':'1261'
-  }});
+  const res = await axios.post('/wms/servlet/server/system/dictionary', data, {
+    headers: {
+      class: '2021',
+      method: '1261'
+    }
+  });
   if (res.data.code === 0) {
     return res.data.message;
   }
@@ -37,11 +40,12 @@ export async function addDictionary(data) {
  * @param data 字典信息
  */
 export async function updateDictionary(data) {
-  const res = await axios.post('/wms/servlet/server/system/dictionary', data,
-  {headers: {
-    'class':'2021',
-    'method':'1262'
-  }});
+  const res = await axios.post('/wms/servlet/server/system/dictionary', data, {
+    headers: {
+      class: '2021',
+      method: '1262'
+    }
+  });
   if (res.data.code === 0) {
     return res.data.message;
   }
@@ -53,11 +57,16 @@ export async function updateDictionary(data) {
  * @param id 字典id
  */
 export async function removeDictionary(id) {
-  const res = await axios.post('/wms/servlet/server/system/dictionary/' , {'dictId':id},
-  {headers: {
-    'class':'2021',
-    'method':'1263'
-  }});
+  const res = await axios.post(
+    '/wms/servlet/server/system/dictionary/',
+    { dictId: id },
+    {
+      headers: {
+        class: '2021',
+        method: '1263'
+      }
+    }
+  );
   if (res.data.code === 0) {
     return res.data.message;
   }

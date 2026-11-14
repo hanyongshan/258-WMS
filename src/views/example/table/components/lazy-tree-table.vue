@@ -1,20 +1,9 @@
 <template>
   <el-card shadow="never">
     <!-- 数据表格 -->
-    <ele-pro-table
-      ref="table"
-      row-key="menuId"
-      title="树形表格懒加载"
-      :columns="columns"
-      :datasource="datasource"
-      :need-page="false"
-      :lazy="true"
-      size="mini"
-    >
+    <ele-pro-table ref="table" row-key="menuId" title="树形表格懒加载" :columns="columns" :datasource="datasource" :need-page="false" :lazy="true" size="mini">
       <!-- 标题列 -->
-      <template slot="title" slot-scope="{ row }">
-        <i :class="row.icon"></i> {{ row.title }}
-      </template>
+      <template slot="title" slot-scope="{ row }"> <i :class="row.icon"></i> {{ row.title }} </template>
     </ele-pro-table>
   </el-card>
 </template>

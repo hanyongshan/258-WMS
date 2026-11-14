@@ -19,11 +19,7 @@
           </el-radio-group>
         </el-form-item>
         <el-form-item label="条码文本: ">
-          <el-select
-            v-if="options.format === 'EAN13'"
-            v-model="text"
-            class="ele-fluid"
-          >
+          <el-select v-if="options.format === 'EAN13'" v-model="text" class="ele-fluid">
             <el-option value="1234567890128" label="1234567890128" />
             <el-option value="6971872201359" label="6971872201359" />
             <el-option value="6954531770199" label="6954531770199" />
@@ -46,10 +42,7 @@
         <el-form-item v-if="options.displayValue" label="文本大小: ">
           <el-slider v-model="options.fontSize" :min="12" :max="36" :step="2" />
         </el-form-item>
-        <el-form-item
-          v-if="options.displayValue && options.format === 'CODE128'"
-          label="文本位置: "
-        >
+        <el-form-item v-if="options.displayValue && options.format === 'CODE128'" label="文本位置: ">
           <el-radio-group v-model="options.textPosition">
             <el-radio label="bottom">bottom</el-radio>
             <el-radio label="top">top</el-radio>

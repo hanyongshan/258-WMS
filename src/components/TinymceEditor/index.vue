@@ -35,13 +35,7 @@
   import 'tinymce/plugins/visualchars';
   import 'tinymce/plugins/wordcount';
   import 'tinymce/plugins/emoticons/js/emojis';
-  import {
-    DEFAULT_CONFIG,
-    DARK_CONFIG,
-    uuid,
-    bindHandlers,
-    openAlert
-  } from './util';
+  import { DEFAULT_CONFIG, DARK_CONFIG, uuid, bindHandlers, openAlert } from './util';
 
   export default {
     name: 'TinymceEditor',
@@ -100,11 +94,7 @@
       },
       /* 修改内容 */
       setContent(value) {
-        if (
-          this.editorIns &&
-          typeof value === 'string' &&
-          value !== this.editorIns.getContent()
-        ) {
+        if (this.editorIns && typeof value === 'string' && value !== this.editorIns.getContent()) {
           this.editorIns.setContent(value);
         }
       },

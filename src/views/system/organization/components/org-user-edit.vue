@@ -1,47 +1,20 @@
 <!-- 用户编辑弹窗 -->
 <template>
-  <ele-modal
-    width="680px"
-    :visible="visible"
-    :close-on-click-modal="true"
-    custom-class="ele-dialog-form"
-    :title="isUpdate ? '修改用户' : '添加用户'"
-    @update:visible="updateVisible"
-  >
+  <ele-modal width="680px" :visible="visible" :close-on-click-modal="true" custom-class="ele-dialog-form" :title="isUpdate ? '修改用户' : '添加用户'" @update:visible="updateVisible">
     <el-form ref="form" :model="form" :rules="rules" label-width="82px">
       <el-row :gutter="15">
         <el-col :sm="12">
           <el-form-item label="所属机构:">
-            <org-select
-              :data="organizationList"
-              placeholder="请选择所属机构"
-              v-model="form.organizationId"
-            />
+            <org-select :data="organizationList" placeholder="请选择所属机构" v-model="form.organizationId" />
           </el-form-item>
           <el-form-item label="用户账号:" prop="username">
-            <el-input
-              clearable
-              :maxlength="20"
-              :disabled="isUpdate"
-              v-model="form.username"
-              placeholder="请输入账号"
-            />
+            <el-input clearable :maxlength="20" :disabled="isUpdate" v-model="form.username" placeholder="请输入账号" />
           </el-form-item>
           <el-form-item label="用户名:" prop="nickname">
-            <el-input
-              clearable
-              :maxlength="20"
-              v-model="form.nickname"
-              placeholder="请输入用户名"
-            />
+            <el-input clearable :maxlength="20" v-model="form.nickname" placeholder="请输入用户名" />
           </el-form-item>
           <el-form-item label="性别:" prop="sex">
-            <el-select
-              clearable
-              class="ele-block"
-              v-model="form.sex"
-              placeholder="请选择性别"
-            >
+            <el-select clearable class="ele-block" v-model="form.sex" placeholder="请选择性别">
               <el-option label="男" value="1" />
               <el-option label="女" value="2" />
             </el-select>
@@ -52,46 +25,23 @@
         </el-col>
         <el-col :sm="12">
           <el-form-item label="手机号:" prop="phone">
-            <el-input
-              clearable
-              :maxlength="11"
-              v-model="form.phone"
-              placeholder="请输入手机号"
-            />
+            <el-input clearable :maxlength="11" v-model="form.phone" placeholder="请输入手机号" />
           </el-form-item>
           <el-form-item label="邮箱:" prop="email">
-            <el-input
-              clearable
-              :maxlength="100"
-              v-model="form.email"
-              placeholder="请输入邮箱"
-            />
+            <el-input clearable :maxlength="100" v-model="form.email" placeholder="请输入邮箱" />
           </el-form-item>
           <el-form-item v-if="!isUpdate" label="登录密码:" prop="password">
-            <el-input
-              show-password
-              :maxlength="20"
-              v-model="form.password"
-              placeholder="请输入登录密码"
-            />
+            <el-input show-password :maxlength="20" v-model="form.password" placeholder="请输入登录密码" />
           </el-form-item>
           <el-form-item label="个人简介:">
-            <el-input
-              :rows="4"
-              type="textarea"
-              :maxlength="200"
-              v-model="form.introduction"
-              placeholder="请输入个人简介"
-            />
+            <el-input :rows="4" type="textarea" :maxlength="200" v-model="form.introduction" placeholder="请输入个人简介" />
           </el-form-item>
         </el-col>
       </el-row>
     </el-form>
     <div slot="footer">
       <el-button @click="updateVisible(false)">取消</el-button>
-      <el-button type="primary" :loading="loading" @click="save">
-        保存
-      </el-button>
+      <el-button type="primary" :loading="loading" @click="save"> 保存 </el-button>
     </div>
   </ele-modal>
 </template>

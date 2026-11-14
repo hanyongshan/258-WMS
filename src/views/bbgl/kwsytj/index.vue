@@ -32,51 +32,50 @@
 </template>
 
 <script>
-import KwsytjList from './components/kwsytj-list';
-export default {
-  name: 'KWSYTJ',
-  components: { KwsytjList },
-  data() {
-    return {
-      selection: [],
+  import KwsytjList from './components/kwsytj-list';
+  export default {
+    name: 'KWSYTJ',
+    components: { KwsytjList },
+    data() {
+      return {
+        selection: [],
 
-      columns: [
-        {
-          columnKey: 'index',
-          type: 'index',
-          width: 30,
-          align: 'center',
-          showOverflowTooltip: true
-        },
-        {
-          columnKey: 'selection',
-          type: 'selection',
-          width: 30,
-          align: 'center'
-        },
-        {
-          prop: 'mc',
-          label: '汇总栏位',
-          showOverflowTooltip: true,
-          minWidth: 80
-        },
-      ],
-      datasource: [
-        { 'dm': 'hdh', 'mc': '巷道号' },
-        { 'dm': 'pai', 'mc': '排号' },
-        { 'dm': 'lie', 'mc': '列号' },
-        { 'dm': 'ceng', 'mc': '层号' },
-        { 'dm': 'xnkw', 'mc': '库位类型' },
-        { 'dm': 'kwbh', 'mc': '库位号' }
+        columns: [
+          {
+            columnKey: 'index',
+            type: 'index',
+            width: 30,
+            align: 'center',
+            showOverflowTooltip: true
+          },
+          {
+            columnKey: 'selection',
+            type: 'selection',
+            width: 30,
+            align: 'center'
+          },
+          {
+            prop: 'mc',
+            label: '汇总栏位',
+            showOverflowTooltip: true,
+            minWidth: 80
+          }
+        ],
+        datasource: [
+          { dm: 'hdh', mc: '巷道号' },
+          { dm: 'pai', mc: '排号' },
+          { dm: 'lie', mc: '列号' },
+          { dm: 'ceng', mc: '层号' },
+          { dm: 'xnkw', mc: '库位类型' },
+          { dm: 'kwbh', mc: '库位号' }
         ]
-    };
-  },
+      };
+    },
 
-  methods: {
-    selectionChange() { },
-  }
-};
+    methods: {
+      selectionChange() {}
+    }
+  };
 </script>
 
-<style scoped>
-</style>
+<style scoped></style>

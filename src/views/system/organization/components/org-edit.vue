@@ -1,46 +1,20 @@
 <!-- 机构编辑弹窗 -->
 <template>
-  <ele-modal
-    width="680px"
-    :visible="visible"
-    :close-on-click-modal="true"
-    custom-class="ele-dialog-form"
-    :title="isUpdate ? '修改机构' : '添加机构'"
-    @update:visible="updateVisible"
-  >
+  <ele-modal width="680px" :visible="visible" :close-on-click-modal="true" custom-class="ele-dialog-form" :title="isUpdate ? '修改机构' : '添加机构'" @update:visible="updateVisible">
     <el-form ref="form" :model="form" :rules="rules" label-width="82px">
       <el-row :gutter="15">
         <el-col :sm="12">
           <el-form-item label="上级机构:">
-            <org-select
-              v-model="form.parentId"
-              :data="organizationList"
-              placeholder="请选择上级机构"
-            />
+            <org-select v-model="form.parentId" :data="organizationList" placeholder="请选择上级机构" />
           </el-form-item>
           <el-form-item label="机构名称:" prop="organizationName">
-            <el-input
-              clearable
-              :maxlength="20"
-              v-model="form.organizationName"
-              placeholder="请输入机构名称"
-            />
+            <el-input clearable :maxlength="20" v-model="form.organizationName" placeholder="请输入机构名称" />
           </el-form-item>
           <el-form-item label="机构全称:" prop="organizationFullName">
-            <el-input
-              clearable
-              :maxlength="100"
-              v-model="form.organizationFullName"
-              placeholder="请输入机构全称"
-            />
+            <el-input clearable :maxlength="100" v-model="form.organizationFullName" placeholder="请输入机构全称" />
           </el-form-item>
           <el-form-item label="机构代码:" prop="organizationCode">
-            <el-input
-              clearable
-              :maxlength="20"
-              v-model="form.organizationCode"
-              placeholder="请输入机构代码"
-            />
+            <el-input clearable :maxlength="20" v-model="form.organizationCode" placeholder="请输入机构代码" />
           </el-form-item>
         </el-col>
         <el-col :sm="12">
@@ -48,32 +22,17 @@
             <org-type-select v-model="form.organizationType" />
           </el-form-item>
           <el-form-item label="排序号:" prop="sortNumber">
-            <el-input-number
-              :min="0"
-              :max="99999"
-              v-model="form.sortNumber"
-              controls-position="right"
-              placeholder="请输入排序号"
-              class="ele-fluid ele-text-left"
-            />
+            <el-input-number :min="0" :max="99999" v-model="form.sortNumber" controls-position="right" placeholder="请输入排序号" class="ele-fluid ele-text-left" />
           </el-form-item>
           <el-form-item label="备注:">
-            <el-input
-              :rows="4"
-              type="textarea"
-              :maxlength="200"
-              v-model="form.comments"
-              placeholder="请输入备注"
-            />
+            <el-input :rows="4" type="textarea" :maxlength="200" v-model="form.comments" placeholder="请输入备注" />
           </el-form-item>
         </el-col>
       </el-row>
     </el-form>
     <div slot="footer">
       <el-button @click="updateVisible(false)">取消</el-button>
-      <el-button type="primary" :loading="loading" @click="save">
-        保存
-      </el-button>
+      <el-button type="primary" :loading="loading" @click="save"> 保存 </el-button>
     </div>
   </ele-modal>
 </template>
@@ -81,10 +40,7 @@
 <script>
   import OrgSelect from './org-select';
   import OrgTypeSelect from './org-type-select';
-  import {
-    addOrganization,
-    updateOrganization
-  } from '@/api/system/organization';
+  import { addOrganization, updateOrganization } from '@/api/system/organization';
   const DEFAULT_FORM = {
     organizationId: null,
     parentId: null,
@@ -169,9 +125,7 @@
             ...this.form,
             parentId: this.form.parentId || 0
           };
-          const saveOrUpdate = this.isUpdate
-            ? updateOrganization
-            : addOrganization;
+          const saveOrUpdate = this.isUpdate ? updateOrganization : addOrganization;
           saveOrUpdate(data)
             .then((msg) => {
               this.loading = false;

@@ -96,9 +96,9 @@ export default {
     choose: { _name: '批量选择' },
     document: { _name: '案卷调整' }
   },
-  base:{
-    goods:{
-      cpbh:'物料编号'
+  base: {
+    goods: {
+      cpbh: '物料编号'
     }
   },
 

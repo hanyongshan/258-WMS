@@ -73,16 +73,16 @@ export function hasAnyPermission(value) {
   return arrayHasAny(store.state.user?.authorities, value);
 }
 /**
- * 
- * @param  
+ *
+ * @param
  * @returns 用户的登录信息
  */
- export function getBgck() {
-  return store.state.user?.info.bgck
+export function getBgck() {
+  return store.state.user?.info.bgck;
 }
 
 export function getJbjs() {
-  return store.state.user?.info.jbjs
+  return store.state.user?.info.jbjs;
 }
 
 export default {

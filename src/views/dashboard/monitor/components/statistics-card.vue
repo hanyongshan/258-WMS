@@ -7,9 +7,7 @@
           <i class="el-icon-s-custom"></i>
         </el-tag>
         <div class="monitor-count-card-num ele-text-heading">21.2 k</div>
-        <div class="monitor-count-card-text ele-text-secondary">
-          总访问人数
-        </div>
+        <div class="monitor-count-card-text ele-text-secondary"> 总访问人数 </div>
         <ele-avatar-list :data="visitUsers" :size="22" :max="4" />
       </el-card>
     </el-col>
@@ -19,18 +17,13 @@
           <i class="el-icon-_sent"></i>
         </el-tag>
         <div class="monitor-count-card-num ele-text-heading">1.6 k</div>
-        <div class="monitor-count-card-text ele-text-secondary">
-          点击量 (近30天)
-        </div>
+        <div class="monitor-count-card-text ele-text-secondary"> 点击量 (近30天) </div>
         <div class="monitor-count-card-trend ele-text-success">
           <i class="el-icon-arrow-up"></i>
           <span>110.5%</span>
         </div>
         <el-tooltip content="指标说明" placement="top">
-          <i
-            class="el-icon-_question ele-text-placeholder monitor-count-card-tips"
-          >
-          </i>
+          <i class="el-icon-_question ele-text-placeholder monitor-count-card-tips"> </i>
         </el-tooltip>
       </el-card>
     </el-col>
@@ -40,9 +33,7 @@
           <i class="el-icon-s-flag"></i>
         </el-tag>
         <div class="monitor-count-card-num ele-text-heading">826.0</div>
-        <div class="monitor-count-card-text ele-text-secondary">
-          到达量 (近30天)
-        </div>
+        <div class="monitor-count-card-text ele-text-secondary"> 到达量 (近30天) </div>
         <div class="monitor-count-card-trend ele-text-danger">
           <i class="el-icon-arrow-down"></i>
           <span>15.5%</span>
@@ -61,10 +52,7 @@
           <span>65.8%</span>
         </div>
         <el-tooltip content="指标说明" placement="top">
-          <i
-            class="el-icon-_question ele-text-placeholder monitor-count-card-tips"
-          >
-          </i>
+          <i class="el-icon-_question ele-text-placeholder monitor-count-card-tips"> </i>
         </el-tooltip>
       </el-card>
     </el-col>
@@ -80,28 +68,23 @@
         visitUsers: [
           {
             name: 'SunSmile',
-            avatar:
-              'https://cdn.eleadmin.com/20200609/c184eef391ae48dba87e3057e70238fb.jpg'
+            avatar: 'https://cdn.eleadmin.com/20200609/c184eef391ae48dba87e3057e70238fb.jpg'
           },
           {
             name: '你的名字很好听',
-            avatar:
-              'https://cdn.eleadmin.com/20200609/b6a811873e704db49db994053a5019b2.jpg'
+            avatar: 'https://cdn.eleadmin.com/20200609/b6a811873e704db49db994053a5019b2.jpg'
           },
           {
             name: '全村人的希望',
-            avatar:
-              'https://cdn.eleadmin.com/20200609/948344a2a77c47a7a7b332fe12ff749a.jpg'
+            avatar: 'https://cdn.eleadmin.com/20200609/948344a2a77c47a7a7b332fe12ff749a.jpg'
           },
           {
             name: 'Jasmine',
-            avatar:
-              'https://cdn.eleadmin.com/20200609/f6bc05af944a4f738b54128717952107.jpg'
+            avatar: 'https://cdn.eleadmin.com/20200609/f6bc05af944a4f738b54128717952107.jpg'
           },
           {
             name: '酷酷的大叔',
-            avatar:
-              'https://cdn.eleadmin.com/20200609/2d98970a51b34b6b859339c96b240dcd.jpg'
+            avatar: 'https://cdn.eleadmin.com/20200609/2d98970a51b34b6b859339c96b240dcd.jpg'
           },
           {
             name: '管理员',

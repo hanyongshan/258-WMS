@@ -2,53 +2,23 @@
   <div class="ele-body ele-body-card">
     <profile-card />
     <link-card ref="linkCard" />
-    <draggable
-      tag="el-row"
-      v-model="data"
-      handle=".el-card__header"
-      :component-data="{ props: { gutter: 15 } }"
-      :animation="300"
-      @end="onEnd"
-    >
-      <el-col
-        v-for="(item, index) in data"
-        :key="item.name"
-        :md="item.md"
-        :sm="item.sm"
-      >
-        <component
-          :is="item.name"
-          :title="item.title"
-          @remove="onRemove(index)"
-          @edit="onEdit(index)"
-        />
+    <draggable tag="el-row" v-model="data" handle=".el-card__header" :component-data="{ props: { gutter: 15 } }" :animation="300" @end="onEnd">
+      <el-col v-for="(item, index) in data" :key="item.name" :md="item.md" :sm="item.sm">
+        <component :is="item.name" :title="item.title" @remove="onRemove(index)" @edit="onEdit(index)" />
       </el-col>
     </draggable>
     <el-card shadow="never" body-style="padding: 0;">
       <div class="ele-cell" style="line-height: 42px">
-        <div
-          class="ele-cell-content ele-text-primary workplace-bottom-btn"
-          @click="add"
-        >
-          <i class="el-icon-circle-plus-outline"></i> 添加视图
-        </div>
+        <div class="ele-cell-content ele-text-primary workplace-bottom-btn" @click="add"> <i class="el-icon-circle-plus-outline"></i> 添加视图 </div>
         <el-divider direction="vertical"></el-divider>
-        <div
-          class="ele-cell-content ele-text-primary workplace-bottom-btn"
-          @click="reset"
-        >
-          <i class="el-icon-refresh-left"></i> 重置布局
-        </div>
+        <div class="ele-cell-content ele-text-primary workplace-bottom-btn" @click="reset"> <i class="el-icon-refresh-left"></i> 重置布局 </div>
       </div>
     </el-card>
     <!-- 编辑弹窗 -->
     <ele-modal width="680px" :visible.sync="visible" title="未添加的视图">
       <el-row :gutter="15" style="margin-bottom: -15px">
         <el-col v-for="item in notAddedData" :key="item.name" :md="8" :sm="24">
-          <div
-            class="workplace-card-item ele-border-lighter"
-            @click="addView(item)"
-          >
+          <div class="workplace-card-item ele-border-lighter" @click="addView(item)">
             <div class="workplace-card-header ele-border-lighter">
               {{ item.title }}
             </div>
@@ -137,9 +107,7 @@
     computed: {
       // 未添加的数据
       notAddedData() {
-        return this.defaultData.filter(
-          (d) => !this.data.some((t) => t.name === d.name)
-        );
+        return this.defaultData.filter((d) => !this.data.some((t) => t.name === d.name));
       }
     },
     methods: {

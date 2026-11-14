@@ -1,20 +1,10 @@
 <template>
   <el-card shadow="never" header="基础用法">
     <div style="max-width: 260px">
-      <ele-tree-select
-        :data="data"
-        v-model="value"
-        :clearable="true"
-        placeholder="请选择"
-        :disabled="disabled"
-        :default-expand-all="true"
-        :expand-on-click-node="expandOnClickNode"
-      />
+      <ele-tree-select :data="data" v-model="value" :clearable="true" placeholder="请选择" :disabled="disabled" :default-expand-all="true" :expand-on-click-node="expandOnClickNode" />
     </div>
     <div class="ele-cell" style="margin-top: 15px">
-      <div style="line-height: 22px">
-        &nbsp;<em></em><em></em><em></em>禁用：
-      </div>
+      <div style="line-height: 22px"> &nbsp;<em></em><em></em><em></em>禁用： </div>
       <div class="ele-cell-content">
         <el-radio-group v-model="disabled">
           <el-radio :label="false">否</el-radio>

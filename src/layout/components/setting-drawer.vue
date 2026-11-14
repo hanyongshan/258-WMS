@@ -1,35 +1,15 @@
 <!-- 主题设置抽屉 -->
 <template>
-  <el-drawer
-    size="300px"
-    :visible="visible"
-    :append-to-body="true"
-    :title="$t('layout.setting.title')"
-    @update:visible="updateVisible"
-  >
-    <div
-      :class="['ele-setting-wrapper', { 'ele-setting-dark': theme.darkMode }]"
-    >
+  <el-drawer size="300px" :visible="visible" :append-to-body="true" :title="$t('layout.setting.title')" @update:visible="updateVisible">
+    <div :class="['ele-setting-wrapper', { 'ele-setting-dark': theme.darkMode }]">
       <!-- 侧栏风格 -->
-      <div
-        v-if="theme.layoutStyle !== 'top'"
-        class="ele-setting-theme ele-text-primary"
-      >
-        <el-tooltip
-          :content="$t('layout.setting.sideStyles.dark')"
-          placement="top"
-        >
-          <div
-            class="ele-bg-base ele-side-dark"
-            @click="updateSideStyle('dark')"
-          >
+      <div v-if="theme.layoutStyle !== 'top'" class="ele-setting-theme ele-text-primary">
+        <el-tooltip :content="$t('layout.setting.sideStyles.dark')" placement="top">
+          <div class="ele-bg-base ele-side-dark" @click="updateSideStyle('dark')">
             <i class="el-icon-check" v-if="theme.sideStyle === 'dark'"></i>
           </div>
         </el-tooltip>
-        <el-tooltip
-          :content="$t('layout.setting.sideStyles.light')"
-          placement="top"
-        >
+        <el-tooltip :content="$t('layout.setting.sideStyles.light')" placement="top">
           <div class="ele-bg-base" @click="updateSideStyle('light')">
             <i class="el-icon-check" v-if="theme.sideStyle === 'light'"></i>
           </div>
@@ -37,36 +17,18 @@
       </div>
       <!-- 顶栏风格 -->
       <div class="ele-setting-theme ele-text-primary">
-        <el-tooltip
-          :content="$t('layout.setting.headStyles.light')"
-          placement="top"
-        >
-          <div
-            class="ele-bg-base ele-head-light"
-            @click="updateHeadStyle('light')"
-          >
+        <el-tooltip :content="$t('layout.setting.headStyles.light')" placement="top">
+          <div class="ele-bg-base ele-head-light" @click="updateHeadStyle('light')">
             <i class="el-icon-check" v-if="theme.headStyle === 'light'"></i>
           </div>
         </el-tooltip>
-        <el-tooltip
-          :content="$t('layout.setting.headStyles.dark')"
-          placement="top"
-        >
-          <div
-            class="ele-bg-base ele-head-dark"
-            @click="updateHeadStyle('dark')"
-          >
+        <el-tooltip :content="$t('layout.setting.headStyles.dark')" placement="top">
+          <div class="ele-bg-base ele-head-dark" @click="updateHeadStyle('dark')">
             <i class="el-icon-check" v-if="theme.headStyle === 'dark'"></i>
           </div>
         </el-tooltip>
-        <el-tooltip
-          :content="$t('layout.setting.headStyles.primary')"
-          placement="top"
-        >
-          <div
-            class="ele-bg-base ele-head-primary"
-            @click="updateHeadStyle('primary')"
-          >
+        <el-tooltip :content="$t('layout.setting.headStyles.primary')" placement="top">
+          <div class="ele-bg-base ele-head-primary" @click="updateHeadStyle('primary')">
             <div class="ele-bg-primary"></div>
             <i class="el-icon-check" v-if="theme.headStyle === 'primary'"></i>
           </div>
@@ -74,31 +36,13 @@
       </div>
       <!-- 主题色 -->
       <div class="ele-setting-colors">
-        <el-tooltip
-          v-for="item in themes"
-          :key="item.name"
-          :content="$t('layout.setting.colors.' + item.name)"
-          placement="top"
-        >
-          <div
-            class="ele-setting-color-item"
-            :style="{ 'background-color': item.color || item.value }"
-            @click="updateColor(item.value)"
-          >
-            <i
-              class="el-icon-check"
-              v-if="item.value ? item.value === theme.color : !theme.color"
-            >
-            </i>
+        <el-tooltip v-for="item in themes" :key="item.name" :content="$t('layout.setting.colors.' + item.name)" placement="top">
+          <div class="ele-setting-color-item" :style="{ 'background-color': item.color || item.value }" @click="updateColor(item.value)">
+            <i class="el-icon-check" v-if="item.value ? item.value === theme.color : !theme.color"> </i>
           </div>
         </el-tooltip>
         <!-- 颜色选择器 -->
-        <el-color-picker
-          v-model="colorValue"
-          :predefine="predefineColors"
-          class="ele-setting-color-picker"
-          @change="updateColor"
-        />
+        <el-color-picker v-model="colorValue" :predefine="predefineColors" class="ele-setting-color-picker" @change="updateColor" />
       </div>
       <!-- 暗黑模式 -->
       <div class="ele-setting-item">
@@ -115,53 +59,29 @@
         {{ $t('layout.setting.layoutStyle') }}
       </div>
       <div class="ele-setting-theme ele-text-primary hidden-xs-only">
-        <el-tooltip
-          :content="$t('layout.setting.layoutStyles.side')"
-          placement="top"
-        >
-          <div
-            class="ele-bg-base ele-side-dark"
-            @click="updateLayoutStyle('side')"
-          >
+        <el-tooltip :content="$t('layout.setting.layoutStyles.side')" placement="top">
+          <div class="ele-bg-base ele-side-dark" @click="updateLayoutStyle('side')">
             <i class="el-icon-check" v-if="theme.layoutStyle === 'side'"></i>
           </div>
         </el-tooltip>
-        <el-tooltip
-          :content="$t('layout.setting.layoutStyles.top')"
-          placement="top"
-        >
-          <div
-            class="ele-bg-base ele-head-dark ele-layout-top"
-            @click="updateLayoutStyle('top')"
-          >
+        <el-tooltip :content="$t('layout.setting.layoutStyles.top')" placement="top">
+          <div class="ele-bg-base ele-head-dark ele-layout-top" @click="updateLayoutStyle('top')">
             <i class="el-icon-check" v-if="theme.layoutStyle === 'top'"></i>
           </div>
         </el-tooltip>
-        <el-tooltip
-          :content="$t('layout.setting.layoutStyles.mix')"
-          placement="top"
-        >
-          <div
-            class="ele-bg-base ele-layout-mix"
-            @click="updateLayoutStyle('mix')"
-          >
+        <el-tooltip :content="$t('layout.setting.layoutStyles.mix')" placement="top">
+          <div class="ele-bg-base ele-layout-mix" @click="updateLayoutStyle('mix')">
             <i class="el-icon-check" v-if="theme.layoutStyle === 'mix'"></i>
           </div>
         </el-tooltip>
       </div>
       <!-- 侧栏菜单布局 -->
-      <div
-        v-if="theme.layoutStyle !== 'top'"
-        class="ele-setting-item hidden-xs-only"
-      >
+      <div v-if="theme.layoutStyle !== 'top'" class="ele-setting-item hidden-xs-only">
         <div class="setting-item-title">
           {{ $t('layout.setting.sideMenuStyle') }}
         </div>
         <div class="setting-item-control">
-          <el-switch
-            :value="theme.sideMenuStyle === 'mix'"
-            @change="updateSideMenuStyle"
-          />
+          <el-switch :value="theme.sideMenuStyle === 'mix'" @change="updateSideMenuStyle" />
         </div>
       </div>
       <!-- 内容区域铺满 -->
@@ -192,34 +112,20 @@
           {{ $t('layout.setting.fixedHeader') }}
         </div>
         <div class="setting-item-control">
-          <el-switch
-            :disabled="theme.fixedBody"
-            :value="theme.fixedHeader"
-            @change="updateFixedHeader"
-          />
+          <el-switch :disabled="theme.fixedBody" :value="theme.fixedHeader" @change="updateFixedHeader" />
         </div>
       </div>
       <!-- 固定侧栏 -->
-      <div
-        v-if="theme.layoutStyle !== 'top'"
-        class="ele-setting-item hidden-xs-only"
-      >
+      <div v-if="theme.layoutStyle !== 'top'" class="ele-setting-item hidden-xs-only">
         <div class="setting-item-title">
           {{ $t('layout.setting.fixedSidebar') }}
         </div>
         <div class="setting-item-control">
-          <el-switch
-            :disabled="theme.fixedBody"
-            :value="theme.fixedSidebar"
-            @change="updateFixedSidebar"
-          />
+          <el-switch :disabled="theme.fixedBody" :value="theme.fixedSidebar" @change="updateFixedSidebar" />
         </div>
       </div>
       <!-- logo 自适应宽度 -->
-      <div
-        v-if="theme.layoutStyle !== 'top'"
-        class="ele-setting-item hidden-xs-only"
-      >
+      <div v-if="theme.layoutStyle !== 'top'" class="ele-setting-item hidden-xs-only">
         <div class="setting-item-title">
           {{ $t('layout.setting.logoAutoSize') }}
         </div>
@@ -233,11 +139,7 @@
           {{ $t('layout.setting.colorfulIcon') }}
         </div>
         <div class="setting-item-control">
-          <el-switch
-            :disabled="theme.layoutStyle === 'top'"
-            :value="theme.colorfulIcon"
-            @change="updateColorfulIcon"
-          />
+          <el-switch :disabled="theme.layoutStyle === 'top'" :value="theme.colorfulIcon" @change="updateColorfulIcon" />
         </div>
       </div>
       <!-- 侧栏排他展开 -->
@@ -246,11 +148,7 @@
           {{ $t('layout.setting.sideUniqueOpen') }}
         </div>
         <div class="setting-item-control">
-          <el-switch
-            :disabled="theme.layoutStyle === 'top'"
-            :value="theme.sideUniqueOpen"
-            @change="updateSideUniqueOpen"
-          />
+          <el-switch :disabled="theme.layoutStyle === 'top'" :value="theme.sideUniqueOpen" @change="updateSideUniqueOpen" />
         </div>
       </div>
       <!-- 全局页脚 -->
@@ -286,23 +184,10 @@
           {{ $t('layout.setting.tabStyle') }}
         </div>
         <div class="setting-item-control" style="width: 90px">
-          <el-select
-            size="mini"
-            :value="theme.tabStyle"
-            @change="updateTabStyle"
-          >
-            <el-option
-              :label="$t('layout.setting.tabStyles.default')"
-              value="default"
-            />
-            <el-option
-              :label="$t('layout.setting.tabStyles.dot')"
-              value="dot"
-            />
-            <el-option
-              :label="$t('layout.setting.tabStyles.card')"
-              value="card"
-            />
+          <el-select size="mini" :value="theme.tabStyle" @change="updateTabStyle">
+            <el-option :label="$t('layout.setting.tabStyles.default')" value="default" />
+            <el-option :label="$t('layout.setting.tabStyles.dot')" value="dot" />
+            <el-option :label="$t('layout.setting.tabStyles.card')" value="card" />
           </el-select>
         </div>
       </div>
@@ -312,50 +197,21 @@
           {{ $t('layout.setting.transitionName') }}
         </div>
         <div class="setting-item-control" style="width: 110px">
-          <el-select
-            size="mini"
-            :value="theme.transitionName"
-            @change="updateTransitionName"
-          >
-            <el-option
-              :label="$t('layout.setting.transitions.slideRight')"
-              value="slide-right"
-            />
-            <el-option
-              :label="$t('layout.setting.transitions.slideBottom')"
-              value="slide-bottom"
-            />
-            <el-option
-              :label="$t('layout.setting.transitions.zoomIn')"
-              value="zoom-in"
-            />
-            <el-option
-              :label="$t('layout.setting.transitions.zoomOut')"
-              value="zoom-out"
-            />
-            <el-option
-              :label="$t('layout.setting.transitions.fade')"
-              value="fade"
-            />
+          <el-select size="mini" :value="theme.transitionName" @change="updateTransitionName">
+            <el-option :label="$t('layout.setting.transitions.slideRight')" value="slide-right" />
+            <el-option :label="$t('layout.setting.transitions.slideBottom')" value="slide-bottom" />
+            <el-option :label="$t('layout.setting.transitions.zoomIn')" value="zoom-in" />
+            <el-option :label="$t('layout.setting.transitions.zoomOut')" value="zoom-out" />
+            <el-option :label="$t('layout.setting.transitions.fade')" value="fade" />
           </el-select>
         </div>
       </div>
       <!-- 提示 -->
       <el-divider />
-      <el-alert
-        type="warning"
-        :closable="false"
-        class="ele-alert-border"
-        :title="$t('layout.setting.tips')"
-      />
+      <el-alert type="warning" :closable="false" class="ele-alert-border" :title="$t('layout.setting.tips')" />
       <!-- 重置 -->
       <div class="ele-setting-button-group">
-        <el-button
-          size="small"
-          class="ele-fluid"
-          icon="el-icon-refresh-left"
-          @click="resetSetting"
-        >
+        <el-button size="small" class="ele-fluid" icon="el-icon-refresh-left" @click="resetSetting">
           {{ $t('layout.setting.reset') }}
         </el-button>
       </div>
@@ -398,18 +254,7 @@
     }
   ];
   // 颜色选择器预设颜色
-  const predefineColors = [
-    '#f5222d',
-    '#fa541c',
-    '#fa8c16',
-    '#faad14',
-    '#a0d911',
-    '#52c41a',
-    '#13c2c2',
-    '#2f54eb',
-    '#722ed1',
-    '#eb2f96'
-  ];
+  const predefineColors = ['#f5222d', '#fa541c', '#fa8c16', '#faad14', '#a0d911', '#52c41a', '#13c2c2', '#2f54eb', '#722ed1', '#eb2f96'];
 
   export default {
     name: 'SettingDrawer',
@@ -420,8 +265,7 @@
     data() {
       const color = this.$store.state.theme.color;
       // 颜色选择器选中颜色
-      const colorValue =
-        color && !themes.some((t) => t.value === color) ? color : undefined;
+      const colorValue = color && !themes.some((t) => t.value === color) ? color : undefined;
       return {
         themes,
         predefineColors,
@@ -451,10 +295,7 @@
         this.$store.dispatch('theme/setLayoutStyle', value);
       },
       updateSideMenuStyle(value) {
-        this.$store.dispatch(
-          'theme/setSideMenuStyle',
-          value ? 'mix' : 'default'
-        );
+        this.$store.dispatch('theme/setSideMenuStyle', value ? 'mix' : 'default');
       },
       updateTabStyle(value) {
         this.$store.dispatch('theme/setTabStyle', value);
@@ -487,9 +328,7 @@
         this.$store.dispatch('theme/setWeakMode', value);
       },
       updateDarkMode(value) {
-        this.doWithLoading(() =>
-          this.$store.dispatch('theme/setDarkMode', value)
-        );
+        this.doWithLoading(() => this.$store.dispatch('theme/setDarkMode', value));
       },
       updateColor(value) {
         this.colorValue = undefined;

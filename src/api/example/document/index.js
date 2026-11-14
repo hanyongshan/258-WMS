@@ -5,10 +5,7 @@ import axios from '@/utils/request';
  * @param params
  */
 export async function getPieceList(params) {
-  const res = await axios.get(
-    'https://cdn.eleadmin.com/20200610/document.json',
-    { params }
-  );
+  const res = await axios.get('https://cdn.eleadmin.com/20200610/document.json', { params });
   if (res.data.code === 0) {
     return res.data.data;
   }
@@ -20,10 +17,7 @@ export async function getPieceList(params) {
  * @param params
  */
 export async function getArchiveList(params) {
-  const res = await axios.get(
-    'https://cdn.eleadmin.com/20200610/archive.json',
-    { params }
-  );
+  const res = await axios.get('https://cdn.eleadmin.com/20200610/archive.json', { params });
   if (res.data.code === 0) {
     return res.data.data;
   }

@@ -5,12 +5,13 @@ import axios from '@/utils/request';
  * @param params 查询条件
  */
 export async function pageRoles(params) {
-  const res = await axios.get( '/wms/servlet/server/system/role/page', 
-    {headers: {
-      'class':'2021',
-      'method':'1230',
-      'json': JSON.stringify(params)
-    }});
+  const res = await axios.get('/wms/servlet/server/system/role/page', {
+    headers: {
+      class: '2021',
+      method: '1230',
+      json: JSON.stringify(params)
+    }
+  });
   if (res.data.code === 0) {
     return res.data.data;
   }
@@ -22,11 +23,13 @@ export async function pageRoles(params) {
  * @param params 查询条件
  */
 export async function listRoles(params) {
-  const res = await axios.get('/wms/servlet/server/system/role',  {headers: {
-    'class':'2021',
-    'method':'1230',
-    'json':  params==undefined?'{}': params
-  }});
+  const res = await axios.get('/wms/servlet/server/system/role', {
+    headers: {
+      class: '2021',
+      method: '1230',
+      json: params == undefined ? '{}' : params
+    }
+  });
   if (res.data.code === 0) {
     return res.data.data;
   }
@@ -38,7 +41,7 @@ export async function listRoles(params) {
  * @param data 角色信息
  */
 export async function addRole(data) {
-  const res = await axios.post('/wms/servlet/server/system/role', data,{headers: {'class':'2021','method':'1234'}});
+  const res = await axios.post('/wms/servlet/server/system/role', data, { headers: { class: '2021', method: '1234' } });
   if (res.data.code === 0) {
     return res.data.message;
   }
@@ -50,7 +53,7 @@ export async function addRole(data) {
  * @param data 角色信息
  */
 export async function updateRole(data) {
-  const res = await axios.post('/wms/servlet/server/system/role', data,{headers: {'class':'2021','method':'1235'}});
+  const res = await axios.post('/wms/servlet/server/system/role', data, { headers: { class: '2021', method: '1235' } });
   if (res.data.code === 0) {
     return res.data.message;
   }
@@ -62,7 +65,7 @@ export async function updateRole(data) {
  * @param id 角色id
  */
 export async function removeRole(id) {
-  const res = await axios.post('/wms/servlet/server/system/role', {'roleCode':id},{headers: {'class':'2021','method':'1236'}});
+  const res = await axios.post('/wms/servlet/server/system/role', { roleCode: id }, { headers: { class: '2021', method: '1236' } });
   if (res.data.code === 0) {
     return res.data.message;
   }
@@ -74,8 +77,13 @@ export async function removeRole(id) {
  * @param ids 角色id集合
  */
 export async function removeRoles(data) {
-  const res = await axios.post('/wms/servlet/server/system/role/batch', {
-   'ids': data},{headers: {'class':'2021','method':'1237'}});
+  const res = await axios.post(
+    '/wms/servlet/server/system/role/batch',
+    {
+      ids: data
+    },
+    { headers: { class: '2021', method: '1237' } }
+  );
   if (res.data.code === 0) {
     return res.data.message;
   }
@@ -87,8 +95,7 @@ export async function removeRoles(data) {
  * @param roleId 角色id
  */
 export async function listRoleMenus(roleId) {
-  const res = await axios.post('/wms/servlet/server/system/role-menu' , {'roleId':roleId},
-  {headers: {'class':'2021','method':'1238'}});
+  const res = await axios.post('/wms/servlet/server/system/role-menu', { roleId: roleId }, { headers: { class: '2021', method: '1238' } });
   if (res.data.code === 0) {
     return res.data.data;
   }
@@ -101,8 +108,7 @@ export async function listRoleMenus(roleId) {
  * @param data 菜单id集合
  */
 export async function updateRoleMenus(roleId, data) {
-  const res = await axios.post('/wms/servlet/server/system/role-menu',{'roleId':roleId,'data':data} ,
-  {headers: {'class':'2021','method':'1239'}});
+  const res = await axios.post('/wms/servlet/server/system/role-menu', { roleId: roleId, data: data }, { headers: { class: '2021', method: '1239' } });
   if (res.data.code === 0) {
     return res.data.message;
   }

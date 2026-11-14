@@ -4,108 +4,35 @@
       <!-- 搜索表单 -->
       <menu-search @search="reload" />
       <!-- 数据表格 -->
-      <ele-pro-table
-        ref="table"
-        row-key="menuId"
-        :columns="columns"
-        :datasource="datasource"
-        :default-expand-all="false"
-        :need-page="false"
-        :parse-data="parseData"
-        @done="onDone"
-      >
+      <ele-pro-table ref="table" row-key="menuId" :columns="columns" :datasource="datasource" :default-expand-all="false" :need-page="false" :parse-data="parseData" @done="onDone">
         <!-- 表头工具栏 -->
         <template slot="toolbar">
-          <el-button
-            size="small"
-            type="primary"
-            icon="el-icon-plus"
-            class="ele-btn-icon"
-            @click="openEdit()"
-          >
-            添加
-          </el-button>
-          <el-button class="ele-btn-icon" size="small" @click="expandAll">
-            展开全部
-          </el-button>
-          <el-button class="ele-btn-icon" size="small" @click="foldAll">
-            折叠全部
-          </el-button>
+          <el-button size="small" type="primary" icon="el-icon-plus" class="ele-btn-icon" @click="openEdit()"> 添加 </el-button>
+          <el-button class="ele-btn-icon" size="small" @click="expandAll"> 展开全部 </el-button>
+          <el-button class="ele-btn-icon" size="small" @click="foldAll"> 折叠全部 </el-button>
         </template>
         <!-- 标题列 -->
-        <template slot="title" slot-scope="{ row }">
-          <i :class="row.icon"></i> {{ row.title }}
-        </template>
+        <template slot="title" slot-scope="{ row }"> <i :class="row.icon"></i> {{ row.title }} </template>
         <!-- 类型列 -->
         <template slot="menuType" slot-scope="{ row }">
-          <el-tag
-            v-if="isUrl(row.path)"
-            type="warning"
-            size="mini"
-            :disable-transitions="true"
-          >
-            外链
-          </el-tag>
-          <el-tag
-            v-else-if="isUrl(row.component)"
-            type="success"
-            size="mini"
-            :disable-transitions="true"
-          >
-            内链
-          </el-tag>
-          <el-tag
-            v-else
-            :type="['primary', 'info'][row.menuType]"
-            size="mini"
-            :disable-transitions="true"
-          >
+          <el-tag v-if="isUrl(row.path)" type="warning" size="mini" :disable-transitions="true"> 外链 </el-tag>
+          <el-tag v-else-if="isUrl(row.component)" type="success" size="mini" :disable-transitions="true"> 内链 </el-tag>
+          <el-tag v-else :type="['primary', 'info'][row.menuType]" size="mini" :disable-transitions="true">
             {{ ['菜单', '按钮'][row.menuType] }}
           </el-tag>
         </template>
         <!-- 操作列 -->
         <template slot="action" slot-scope="{ row }">
-          <el-link
-            type="primary"
-            :underline="false"
-            icon="el-icon-plus"
-            @click="openEdit(null, row.menuId)"
-          >
-            添加
-          </el-link>
-          <el-link
-            type="primary"
-            :underline="false"
-            icon="el-icon-edit"
-            @click="openEdit(row)"
-          >
-            修改
-          </el-link>
-          <el-popconfirm
-            class="ele-action"
-            title="确定要删除吗？"
-            @confirm="remove(row)"
-          >
-            <el-link
-              type="danger"
-              slot="reference"
-              :underline="false"
-              icon="el-icon-delete"
-            >
-              删除
-            </el-link>
+          <el-link type="primary" :underline="false" icon="el-icon-plus" @click="openEdit(null, row.menuId)"> 添加 </el-link>
+          <el-link type="primary" :underline="false" icon="el-icon-edit" @click="openEdit(row)"> 修改 </el-link>
+          <el-popconfirm class="ele-action" title="确定要删除吗？" @confirm="remove(row)">
+            <el-link type="danger" slot="reference" :underline="false" icon="el-icon-delete"> 删除 </el-link>
           </el-popconfirm>
         </template>
       </ele-pro-table>
     </el-card>
     <!-- 编辑弹窗 -->
-    <menu-edit
-      :data="current"
-      :parent-id="parentId"
-      :menu-list="menuList"
-      :visible.sync="showEdit"
-      @done="reload"
-    />
+    <menu-edit :data="current" :parent-id="parentId" :menu-list="menuList" :visible.sync="showEdit" @done="reload" />
   </div>
 </template>
 
@@ -266,12 +193,7 @@
       },
       /* 判断是否是外链 */
       isUrl(url) {
-        return !!(
-          url &&
-          (url.startsWith('http://') ||
-            url.startsWith('https://') ||
-            url.startsWith('//'))
-        );
+        return !!(url && (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('//')));
       }
     }
   };

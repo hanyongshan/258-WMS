@@ -1,7 +1,14 @@
 <!-- 用户编辑弹窗 -->
 <template>
-  <el-dialog width="700px" :visible="visible" :lock-scroll="false" :destroy-on-close="true"
-    custom-class="ele-dialog-form" :title="isUpdate ? '修改设备信息' : '添加堆设备机信息'" @update:visible="updateVisible">
+  <el-dialog
+    width="700px"
+    :visible="visible"
+    :lock-scroll="false"
+    :destroy-on-close="true"
+    custom-class="ele-dialog-form"
+    :title="isUpdate ? '修改设备信息' : '添加堆设备机信息'"
+    @update:visible="updateVisible"
+  >
     <el-form ref="form" :model="form" :rules="rules" label-width="82px">
       <el-row :gutter="15">
         <el-col :sm="12">
@@ -21,7 +28,7 @@
               <el-option v-for="item in statusList" :key="item.status" :label="item.name" :value="item.status" />
             </el-select>
           </el-form-item>
-          <el-form-item label="托盘编号:"  prop="tpbh">
+          <el-form-item label="托盘编号:" prop="tpbh">
             <el-input clearable v-model="form.tpbh" placeholder="请输入托盘编号" />
           </el-form-item>
         </el-col>
@@ -37,8 +44,7 @@
             </el-select>
           </el-form-item>
           <el-form-item label="堆垛机巷道:" label-width="120px" prop="ddj_hdh">
-            <el-input-number :min="1" :max="20" v-model="form.ddj_hdh" placeholder="请输入堆垛机巷道" controls-position="right"
-              class="ele-fluid ele-text-left" />
+            <el-input-number :min="1" :max="20" v-model="form.ddj_hdh" placeholder="请输入堆垛机巷道" controls-position="right" class="ele-fluid ele-text-left" />
           </el-form-item>
           <el-form-item label="agv工位号:" label-width="120px" prop="ddj_hdh">
             <el-input clearable v-model="form.sbcs3" placeholder="请输入agv工位号" />
@@ -60,129 +66,133 @@
 </template>
 
 <script>
-import { maintainOtherTable } from '@/api/base/othetable';
-import { listDmMc } from "@/api/common/simpleData";
-export default {
-  name: 'ASRSEdit',
-  props: {
-    // 弹窗是否打开
-    visible: Boolean,
-    // 修改回显的数据
-    data: Object
-  },
-  created() {
-    this.loadData();
-  },
-  data() {
-    return {
-      // 表单数据
-      form: Object.assign({}, this.data, {
-        sbzt: '2'
-      }),
-      // 表单验证规则
-      rules: {
-        EquipType: [
-          { required: true, message: '请输入设备类型', trigger: 'blur' }
+  import { maintainOtherTable } from '@/api/base/othetable';
+  import { listDmMc } from '@/api/common/simpleData';
+  export default {
+    name: 'ASRSEdit',
+    props: {
+      // 弹窗是否打开
+      visible: Boolean,
+      // 修改回显的数据
+      data: Object
+    },
+    created() {
+      this.loadData();
+    },
+    data() {
+      return {
+        // 表单数据
+        form: Object.assign({}, this.data, {
+          sbzt: '2'
+        }),
+        // 表单验证规则
+        rules: {
+          EquipType: [{ required: true, message: '请输入设备类型', trigger: 'blur' }],
+          sbid: [{ required: true, message: '请输入设备编号', trigger: 'blur' }],
+          sbmc: [{ required: true, message: '请输入设备名称', trigger: 'blur' }],
+          sbcs1: [{ required: true, message: '请输入起始排', trigger: 'blur' }],
+          sbcs2: [{ required: true, message: '请输入截止排', trigger: 'blur' }],
+          sbzt: [{ required: true, message: '请选择状态', trigger: 'blur' }]
+        },
+        // 提交状态
+        loading: false,
+        // 是否是修改
+        isUpdate: false,
+        typeList: [
+          { type: '堆垛机', name: '堆垛机' },
+          { type: '车间缓存位', name: '车间缓存位' },
+          { type: '拣货口', name: '拣货口' },
+          { type: '入库口', name: '入库口' },
+          { type: '拣选位', name: '拣选位' },
+          { type: '周转位', name: '周转位' },
+          { type: '成品入库口', name: '成品入库口' }
         ],
-        sbid: [
-          { required: true, message: '请输入设备编号', trigger: 'blur' }
+        // 角色列表
+        statusList: [
+          { status: '0', name: '设备故障' },
+          { status: '2', name: '设备正常' },
+          { status: '1', name: '禁止入库' },
+          { status: '4', name: '禁止出库' }
         ],
-        sbmc: [
-          { required: true, message: '请输入设备名称', trigger: 'blur' }
+        PalletSupplyPointList: [
+          { status: '0', name: '否' },
+          { status: '1', name: '是' }
         ],
-        sbcs1: [
-          { required: true, message: '请输入起始排', trigger: 'blur' }
-        ],
-        sbcs2: [
-          { required: true, message: '请输入截止排', trigger: 'blur' }
-        ],
-        sbzt: [
-          { required: true, message: '请选择状态', trigger: 'blur' }
-        ],
-      },
-      // 提交状态
-      loading: false,
-      // 是否是修改
-      isUpdate: false,
-      typeList: [{ type: '堆垛机', name: '堆垛机' }, { type: '车间缓存位', name: '车间缓存位' }, { type: '拣货口', name: '拣货口' }, { type: '入库口', name: '入库口' }, { type: '拣选位', name: '拣选位' }, { type: '周转位', name: '周转位' }, { type: '成品入库口', name: '成品入库口' }],
-      // 角色列表
-      statusList: [{ status: '0', name: '设备故障' }, { status: '2', name: '设备正常' }, { status: '1', name: '禁止入库' }, { status: '4', name: '禁止出库' }],
-      PalletSupplyPointList: [{ status: '0', name: '否' }, { status: '1', name: '是' }],
-      paiData: [],
-    };
-  },
-  watch: {
-    visible(visible) {
-      if (visible) {
-        if (this.data) {
-          this.form = Object.assign({}, this.data);
-          this.isUpdate = true;
-        } else {
-          this.form = {};
-          this.isUpdate = false;
-        }
-      } else {
-        this.form = {};
-      }
-    }
-  },
-  methods: {
-    /* 保存编辑 */
-    save() {
-      this.$refs['form'].validate((valid) => {
-        if (valid) {
-          this.loading = true;
-          if (this.isUpdate) {
-            Object.assign(this.form, { 'table': 'wxzd_sbztxx', 'key': 'sbid', 'opr': '2' })
-            this.$delete(this.form, 'total')
-            maintainOtherTable(this.form)
-              .then(res => {
-                this.loading = false;
-                this.$message({ type: 'success', message: res });
-                if (!this.isUpdate) {
-                  this.form = {};
-                }
-                this.updateVisible(false);
-                this.$emit('done');
-              }).catch(e => {
-                this.loading = false;
-                this.$message.error(e.message);
-              });
+        paiData: []
+      };
+    },
+    watch: {
+      visible(visible) {
+        if (visible) {
+          if (this.data) {
+            this.form = Object.assign({}, this.data);
+            this.isUpdate = true;
           } else {
-            Object.assign(this.form, { 'table': 'wxzd_sbztxx', 'key': 'sbid', 'opr': '1' })
-            this.$delete(this.form, 'total')
-            maintainOtherTable(this.form)
-              .then(res => {
-                this.loading = false;
-                this.$message({ type: 'success', message: res });
-                if (!this.isUpdate) {
-                  this.form = {};
-                }
-                this.updateVisible(false);
-                this.$emit('done');
-
-              }).catch(e => {
-                this.loading = false;
-                this.$message.error(e.message);
-              });
+            this.form = {};
+            this.isUpdate = false;
           }
         } else {
-          return false;
+          this.form = {};
         }
-      });
+      }
     },
-    loadData() {
-      listDmMc({ 'table': 'kwjbxx', 'sbm': 'pai' }).then(response => {
-        this.paiData = response
-      })
-    },
-    /* 更新visible */
-    updateVisible(value) {
-      this.$emit('update:visible', value);
-    },
-  }
-}
+    methods: {
+      /* 保存编辑 */
+      save() {
+        this.$refs['form'].validate((valid) => {
+          if (valid) {
+            this.loading = true;
+            if (this.isUpdate) {
+              Object.assign(this.form, { table: 'wxzd_sbztxx', key: 'sbid', opr: '2' });
+              this.$delete(this.form, 'total');
+              maintainOtherTable(this.form)
+                .then((res) => {
+                  this.loading = false;
+                  this.$message({ type: 'success', message: res });
+                  if (!this.isUpdate) {
+                    this.form = {};
+                  }
+                  this.updateVisible(false);
+                  this.$emit('done');
+                })
+                .catch((e) => {
+                  this.loading = false;
+                  this.$message.error(e.message);
+                });
+            } else {
+              Object.assign(this.form, { table: 'wxzd_sbztxx', key: 'sbid', opr: '1' });
+              this.$delete(this.form, 'total');
+              maintainOtherTable(this.form)
+                .then((res) => {
+                  this.loading = false;
+                  this.$message({ type: 'success', message: res });
+                  if (!this.isUpdate) {
+                    this.form = {};
+                  }
+                  this.updateVisible(false);
+                  this.$emit('done');
+                })
+                .catch((e) => {
+                  this.loading = false;
+                  this.$message.error(e.message);
+                });
+            }
+          } else {
+            return false;
+          }
+        });
+      },
+      loadData() {
+        listDmMc({ table: 'kwjbxx', sbm: 'pai' }).then((response) => {
+          this.paiData = response;
+        });
+      },
+      /* 更新visible */
+      updateVisible(value) {
+        this.$emit('update:visible', value);
+      }
+    }
+  };
 </script>
 
-<style scoped>
-</style>
+<style scoped></style>

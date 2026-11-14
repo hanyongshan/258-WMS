@@ -7,26 +7,12 @@
       <ele-pro-table ref="table" :datasource="datasource" :columns="columns">
         <!-- 表头工具栏 -->
         <template slot="toolbar">
-          <el-button
-            size="small"
-            type="primary"
-            icon="el-icon-download"
-            class="ele-btn-icon"
-            @click="exportData"
-          >
-            导出
-          </el-button>
+          <el-button size="small" type="primary" icon="el-icon-download" class="ele-btn-icon" @click="exportData"> 导出 </el-button>
         </template>
         <!-- 操作类型列 -->
         <template slot="loginType" slot-scope="{ row }">
-          <el-tag
-            size="mini"
-            :disable-transitions="true"
-            :type="['success', 'danger', 'info', 'warning'][row.loginType]"
-          >
-            {{
-              ['登录成功', '登录失败', '退出登录', '刷新TOKEN'][row.loginType]
-            }}
+          <el-tag size="mini" :disable-transitions="true" :type="['success', 'danger', 'info', 'warning'][row.loginType]">
+            {{ ['登录成功', '登录失败', '退出登录', '刷新TOKEN'][row.loginType] }}
           </el-tag>
         </template>
       </ele-pro-table>
@@ -37,10 +23,7 @@
 <script>
   import { utils, writeFile } from 'xlsx';
   import LoginRecordSearch from './components/login-record-search';
-  import {
-    pageLoginRecords,
-    listLoginRecords
-  } from '@/api/system/login-record';
+  import { pageLoginRecords, listLoginRecords } from '@/api/system/login-record';
 
   export default {
     name: 'SystemLoginRecord',
@@ -164,19 +147,7 @@
       },
       /* 导出数据 */
       exportData() {
-        const array = [
-          [
-            '账号',
-            '用户名',
-            'IP地址',
-            '设备型号',
-            '操作系统',
-            '浏览器',
-            '操作类型',
-            '备注',
-            '登录时间'
-          ]
-        ];
+        const array = [['账号', '用户名', 'IP地址', '设备型号', '操作系统', '浏览器', '操作类型', '备注', '登录时间']];
         const loading = this.$loading({ lock: true });
         this.$refs.table.doRequest(({ where, order }) => {
           listLoginRecords({ ...where, ...order })
@@ -190,9 +161,7 @@
                   d.device,
                   d.os,
                   d.browser,
-                  ['登录成功', '登录失败', '退出登录', '刷新TOKEN'][
-                    d.loginType
-                  ],
+                  ['登录成功', '登录失败', '退出登录', '刷新TOKEN'][d.loginType],
                   d.comments,
                   this.$util.toDateString(d.createTime)
                 ]);

@@ -1,30 +1,14 @@
 <!-- 自定义表格筛选 -->
 <template>
-  <div
-    style="position: absolute; right: 8px; margin-top: -10px; top: 50%"
-    @click.stop=""
-  >
-    <el-popover
-      :width="200"
-      trigger="click"
-      v-model="visible"
-      placement="bottom"
-      transition="el-zoom-in-top"
-    >
-      <i
-        slot="reference"
-        class="el-icon-_filter ele-text-secondary"
-        style="font-weight: bold"
-      >
-      </i>
+  <div style="position: absolute; right: 8px; margin-top: -10px; top: 50%" @click.stop="">
+    <el-popover :width="200" trigger="click" v-model="visible" placement="bottom" transition="el-zoom-in-top">
+      <i slot="reference" class="el-icon-_filter ele-text-secondary" style="font-weight: bold"> </i>
       <div>
         <div>
           <el-input size="mini" v-model="nickname" placeholder="请输入关键字" />
         </div>
         <div style="margin-top: 10px">
-          <el-button type="primary" size="mini" @click="search">
-            搜索
-          </el-button>
+          <el-button type="primary" size="mini" @click="search"> 搜索 </el-button>
           <el-button size="mini" @click="reset">重置</el-button>
         </div>
       </div>

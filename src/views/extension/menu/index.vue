@@ -5,10 +5,7 @@
         <el-radio-button :label="false">Light</el-radio-button>
         <el-radio-button :label="true">Dark</el-radio-button>
       </el-radio-group>
-      <div
-        style="margin: 15px 0 5px 0; overflow: auto"
-        class="ele-scrollbar-hide"
-      >
+      <div style="margin: 15px 0 5px 0; overflow: auto" class="ele-scrollbar-hide">
         <div style="max-width: 600px" class="demo-menu-wrap">
           <el-menu mode="horizontal" :class="themeClass" default-active="1-1">
             <el-submenu index="1">
@@ -61,12 +58,7 @@
         <el-radio-button :label="true">折叠</el-radio-button>
       </el-radio-group>
       <div style="max-width: 200px; margin: 15px 0 5px 0">
-        <el-menu
-          mode="vertical"
-          default-active="4"
-          :class="themeClass"
-          :collapse="collapse"
-        >
+        <el-menu mode="vertical" default-active="4" :class="themeClass" :collapse="collapse">
           <el-submenu index="1" :popper-class="themeClass">
             <template slot="title">
               <i class="el-icon-s-tools"></i>

@@ -6,11 +6,7 @@
         <div slot="header" class="ele-cell">
           <div class="ele-cell-content">总销售额</div>
           <el-tooltip content="指标说明" placement="top">
-            <i
-              class="el-icon-_question ele-text-placeholder"
-              style="cursor: pointer"
-            >
-            </i>
+            <i class="el-icon-_question ele-text-placeholder" style="cursor: pointer"> </i>
           </el-tooltip>
         </div>
         <div class="analysis-chart-card-num ele-text-heading">¥ 126,560</div>
@@ -36,11 +32,7 @@
         </div>
         <div class="analysis-chart-card-num ele-text-heading">8,846</div>
         <div class="analysis-chart-card-content">
-          <v-chart
-            ref="visitChart"
-            style="height: 40px"
-            :option="visitChartOption"
-          />
+          <v-chart ref="visitChart" style="height: 40px" :option="visitChartOption" />
         </div>
         <el-divider />
         <div class="analysis-chart-card-text">日访问量 1,234</div>
@@ -54,11 +46,7 @@
         </div>
         <div class="analysis-chart-card-num ele-text-heading">6,560</div>
         <div class="analysis-chart-card-content">
-          <v-chart
-            ref="payNumChart"
-            style="height: 40px"
-            :option="payNumChartOption"
-          />
+          <v-chart ref="payNumChart" style="height: 40px" :option="payNumChartOption" />
         </div>
         <el-divider />
         <div class="analysis-chart-card-text">转化率 60%</div>
@@ -72,12 +60,7 @@
         </div>
         <div class="analysis-chart-card-num ele-text-heading">78%</div>
         <div class="analysis-chart-card-content" style="padding-top: 25px">
-          <el-progress
-            :percentage="78"
-            :show-text="false"
-            :stroke-width="10"
-            color="#13c2c2"
-          />
+          <el-progress :percentage="78" :show-text="false" :stroke-width="10" color="#13c2c2" />
         </div>
         <el-divider />
         <div class="analysis-chart-card-text">
@@ -130,8 +113,7 @@
               color: '#975fe5',
               tooltip: {
                 trigger: 'axis',
-                formatter:
-                  '<i class="ele-chart-dot" style="background: #975fe5;"></i>{b0}: {c0}'
+                formatter: '<i class="ele-chart-dot" style="background: #975fe5;"></i>{b0}: {c0}'
               },
               grid: {
                 top: 10,
@@ -172,8 +154,7 @@
             this.payNumChartOption = {
               tooltip: {
                 trigger: 'axis',
-                formatter:
-                  '<i class="ele-chart-dot" style="background: #3aa1ff;"></i>{b0}: {c0}'
+                formatter: '<i class="ele-chart-dot" style="background: #3aa1ff;"></i>{b0}: {c0}'
               },
               grid: {
                 top: 10,

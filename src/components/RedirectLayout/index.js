@@ -5,9 +5,7 @@ export default {
   name: 'RedirectLayout',
   created() {
     const { params, query } = this.$route;
-    const from = Array.isArray(params.path)
-      ? params.path.join('/')
-      : params.path;
+    const from = Array.isArray(params.path) ? params.path.join('/') : params.path;
     const path = '/' + from;
     setTimeout(() => {
       setRouteReload(null).then(() => {

@@ -1,3 +1,3 @@
 export default {
-    add:'增加',
-}
+  add: '增加'
+};

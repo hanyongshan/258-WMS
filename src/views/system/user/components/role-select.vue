@@ -1,19 +1,7 @@
 <!-- 角色选择下拉框 -->
 <template>
-  <el-select
-    multiple
-    clearable
-    :value="value"
-    class="ele-block"
-    :placeholder="placeholder"
-    @input="updateValue"
-  >
-    <el-option
-      v-for="item in data"
-      :key="item.roleId"
-      :value="item.roleId"
-      :label="item.roleName"
-    />
+  <el-select multiple clearable :value="value" class="ele-block" :placeholder="placeholder" @input="updateValue">
+    <el-option v-for="item in data" :key="item.roleId" :value="item.roleId" :label="item.roleName" />
   </el-select>
 </template>
 

@@ -19,22 +19,8 @@
         cache-key="zyzlrkzlTable"
       >
         <template slot="toolbar">
-          <el-button
-            @click="refresh"
-            type="success"
-            icon="el-icon-refresh-right"
-            class="ele-btn-icon"
-            size="small"
-            >刷新
-          </el-button>
-          <el-button
-            @click="showQueryDialog"
-            type="success"
-            icon="el-icon-search"
-            class="ele-btn-icon"
-            size="small"
-            >查询
-          </el-button>
+          <el-button @click="refresh" type="success" icon="el-icon-refresh-right" class="ele-btn-icon" size="small">刷新 </el-button>
+          <el-button @click="showQueryDialog" type="success" icon="el-icon-search" class="ele-btn-icon" size="small">查询 </el-button>
         </template>
         <template slot="zt" slot-scope="{ row }">
           <span v-html="getZlztCellRender('zt', row)"></span>
@@ -46,42 +32,20 @@
     </el-card>
 
     <!--查询界面-->
-    <el-dialog
-      title="检索"
-      :visible.sync="showQuery"
-      width="760px"
-      @closed="handleQueryClose"
-      :close-on-click-modal="false"
-    >
-      <el-form
-        ref="whereForm"
-        :model="whereForm"
-        label-width="100px"
-        label-position="center"
-        custom-class="ele-dialog-form"
-      >
+    <el-dialog title="检索" :visible.sync="showQuery" width="760px" @closed="handleQueryClose" :close-on-click-modal="false">
+      <el-form ref="whereForm" :model="whereForm" label-width="100px" label-position="center" custom-class="ele-dialog-form">
         <el-row>
           <el-col :span="12">
             <el-form-item label="指令状态" prop="code">
               <el-select v-model="whereForm.code" :clearable="true">
-                <el-option
-                  v-for="state in statusData"
-                  :key="state.dm"
-                  :value="state.dm"
-                  :label="state.mc"
-                />
+                <el-option v-for="state in statusData" :key="state.dm" :value="state.dm" :label="state.mc" />
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="作业类型" prop="type">
               <el-select v-model="whereForm.type" :clearable="true">
-                <el-option
-                  v-for="state in typeOptions"
-                  :key="state.dm"
-                  :value="state.dm"
-                  :label="state.mc"
-                />
+                <el-option v-for="state in typeOptions" :key="state.dm" :value="state.dm" :label="state.mc" />
               </el-select>
             </el-form-item>
           </el-col>
@@ -89,40 +53,24 @@
         <el-row>
           <el-col :span="12">
             <el-form-item label="托盘号" prop="ctnrCode">
-              <el-input
-                clearable
-                v-model="whereForm.ctnrCode"
-                placeholder="请输入"
-              />
+              <el-input clearable v-model="whereForm.ctnrCode" placeholder="请输入" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="指令号" prop="reqCode">
-              <el-input
-                clearable
-                v-model="whereForm.reqCode"
-                placeholder="请输入"
-              />
+              <el-input clearable v-model="whereForm.reqCode" placeholder="请输入" />
             </el-form-item>
           </el-col>
         </el-row>
         <el-row>
           <el-col :span="12">
             <el-form-item label="起始位置" prop="startLocaltion">
-              <el-input
-                clearable
-                v-model="whereForm.startLocaltion"
-                placeholder="请输入"
-              />
+              <el-input clearable v-model="whereForm.startLocaltion" placeholder="请输入" />
             </el-form-item>
           </el-col>
           <el-col :span="12">
             <el-form-item label="目标位置" prop="endLocaltion">
-              <el-input
-                clearable
-                v-model="whereForm.endLocaltion"
-                placeholder="请输入"
-              />
+              <el-input clearable v-model="whereForm.endLocaltion" placeholder="请输入" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -160,9 +108,7 @@
         </el-row>
       </el-form>
       <div slot="footer" class>
-        <el-button type="primary" @click="handleQuery" :loading="loading"
-          >确 定</el-button
-        >
+        <el-button type="primary" @click="handleQuery" :loading="loading">确 定</el-button>
         <el-button @click="showQuery = false">取 消</el-button>
         <el-button @click="handleQueryClose">重置</el-button>
       </div>
@@ -399,12 +345,7 @@
             label = '出库';
           }
         }
-        temp =
-          '<span style="color:black;display:inline-block;background-color:' +
-          color +
-          ';padding:0px 10px;border-radius: 1em 1em 1em 1em;width:55px;">' +
-          label +
-          '</span><br/>';
+        temp = '<span style="color:black;display:inline-block;background-color:' + color + ';padding:0px 10px;border-radius: 1em 1em 1em 1em;width:55px;">' + label + '</span><br/>';
         return temp;
       },
       refresh() {
@@ -478,12 +419,7 @@
           if (and) {
             extra += ' and ';
           }
-          extra +=
-            "(reqTime between '" +
-            this.whereForm.reqTime[0] +
-            "' and '" +
-            this.whereForm.reqTime[1] +
-            "')";
+          extra += "(reqTime between '" + this.whereForm.reqTime[0] + "' and '" + this.whereForm.reqTime[1] + "')";
           and = true;
           this.$delete(this.whereForm, 'reqTime');
         }
@@ -491,12 +427,7 @@
           if (and) {
             extra += ' and ';
           }
-          extra +=
-            "(respTime between '" +
-            this.whereForm.respTime[0] +
-            "' and '" +
-            this.whereForm.respTime[1] +
-            "')";
+          extra += "(respTime between '" + this.whereForm.respTime[0] + "' and '" + this.whereForm.respTime[1] + "')";
           and = true;
           this.$delete(this.whereForm, 'respTime');
         }

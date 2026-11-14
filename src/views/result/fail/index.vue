@@ -2,11 +2,7 @@
   <div class="ele-body">
     <el-card shadow="never">
       <div style="max-width: 900px; margin: 45px auto">
-        <ele-result
-          type="fail"
-          title="提交失败"
-          desc="请核对并修改以下信息后, 再重新提交。"
-        >
+        <ele-result type="fail" title="提交失败" desc="请核对并修改以下信息后, 再重新提交。">
           <span>您提交的内容有如下错误: </span>
           <div class="error-tips-item">
             <i class="el-icon-circle-close ele-text-danger"></i>

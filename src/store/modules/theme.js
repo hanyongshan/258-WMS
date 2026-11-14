@@ -1,21 +1,8 @@
 /**
  * 主题状态管理
  */
-import {
-  changeColor,
-  screenWidth,
-  screenHeight,
-  contentWidth,
-  contentHeight,
-  WEAK_CLASS,
-  BODY_LIMIT_CLASS,
-  DISABLES_CLASS
-} from 'ele-admin';
-import {
-  TAB_KEEP_ALIVE,
-  KEEP_ALIVE_EXCLUDES,
-  THEME_STORE_NAME
-} from '@/config/setting';
+import { changeColor, screenWidth, screenHeight, contentWidth, contentHeight, WEAK_CLASS, BODY_LIMIT_CLASS, DISABLES_CLASS } from 'ele-admin';
+import { TAB_KEEP_ALIVE, KEEP_ALIVE_EXCLUDES, THEME_STORE_NAME } from '@/config/setting';
 
 /**
  * state 默认值
@@ -415,11 +402,7 @@ export default {
           commit('SET', { key, value: DEFAULT_STATE[key] });
         });
         localStorage.removeItem(THEME_STORE_NAME);
-        Promise.all([
-          changeStyleResponsive(state.styleResponsive),
-          changeWeakMode(state.weakMode),
-          changeTheme(state.color, state.darkMode)
-        ])
+        Promise.all([changeStyleResponsive(state.styleResponsive), changeWeakMode(state.weakMode), changeTheme(state.color, state.darkMode)])
           .then(() => {
             resolve();
           })
@@ -476,9 +459,7 @@ export default {
      * @param key 页签 key
      */
     async tabRemove({ dispatch, state }, { key, active }) {
-      const i = state.tabs.findIndex(
-        (t) => t.key === key || t.fullPath === key
-      );
+      const i = state.tabs.findIndex((t) => t.key === key || t.fullPath === key);
       if (i === -1) {
         return {};
       }
@@ -536,12 +517,7 @@ export default {
               return Promise.reject();
             }
             const path = index === -1 ? state.tabs[i].fullPath : void 0;
-            dispatch(
-              'setTabs',
-              state.tabs
-                .slice(0, i + 1)
-                .concat(state.tabs.filter((d, j) => !d.closable && j > i))
-            );
+            dispatch('setTabs', state.tabs.slice(0, i + 1).concat(state.tabs.filter((d, j) => !d.closable && j > i)));
             return { path };
           }
         }

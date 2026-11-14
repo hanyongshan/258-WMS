@@ -4,19 +4,13 @@
     <i class="el-icon-_language" :style="iconStyle"></i>
     <el-dropdown-menu slot="dropdown">
       <el-dropdown-item command="en">
-        <span :class="{ 'ele-text-primary': language === 'en' }">
-          English
-        </span>
+        <span :class="{ 'ele-text-primary': language === 'en' }"> English </span>
       </el-dropdown-item>
       <el-dropdown-item command="zh_CN">
-        <span :class="{ 'ele-text-primary': language === 'zh_CN' }">
-          简体中文
-        </span>
+        <span :class="{ 'ele-text-primary': language === 'zh_CN' }"> 简体中文 </span>
       </el-dropdown-item>
       <el-dropdown-item command="zh_TW">
-        <span :class="{ 'ele-text-primary': language === 'zh_TW' }">
-          繁體中文
-        </span>
+        <span :class="{ 'ele-text-primary': language === 'zh_TW' }"> 繁體中文 </span>
       </el-dropdown-item>
     </el-dropdown-menu>
   </el-dropdown>

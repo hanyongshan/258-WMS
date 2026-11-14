@@ -1,26 +1,10 @@
 <template>
   <el-card shadow="never" header="可搜索">
     <div style="max-width: 260px">
-      <ele-table-select
-        ref="select"
-        v-model="value"
-        :multiple="true"
-        :clearable="true"
-        placeholder="请选择"
-        value-key="userId"
-        label-key="nickname"
-        :table-config="tableConfig"
-        :popper-width="580"
-      >
+      <ele-table-select ref="select" v-model="value" :multiple="true" :clearable="true" placeholder="请选择" value-key="userId" label-key="nickname" :table-config="tableConfig" :popper-width="580">
         <!-- 角色列 -->
         <template slot="roles" slot-scope="{ row }">
-          <el-tag
-            v-for="item in row.roles"
-            :key="item.roleId"
-            size="mini"
-            type="primary"
-            :disable-transitions="true"
-          >
+          <el-tag v-for="item in row.roles" :key="item.roleId" size="mini" type="primary" :disable-transitions="true">
             {{ item.roleName }}
           </el-tag>
         </template>

@@ -1,10 +1,6 @@
 <template>
   <el-card shadow="never" header="热门搜索">
-    <v-chart
-      ref="hotSearchChart"
-      style="height: 303px"
-      :option="hotSearchChartOption"
-    />
+    <v-chart ref="hotSearchChart" style="height: 303px" :option="hotSearchChartOption" />
   </el-card>
 </template>
 

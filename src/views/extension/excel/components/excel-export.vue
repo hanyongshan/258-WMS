@@ -12,9 +12,7 @@
     >
       <template slot="toolbar">
         <el-button size="small" @click="exportBas">导出excel</el-button>
-        <el-button size="small" @click="exportAdv">
-          导出带单元格合并
-        </el-button>
+        <el-button size="small" @click="exportAdv"> 导出带单元格合并 </el-button>
         <el-button size="small" @click="exportSel">导出选中</el-button>
       </template>
     </ele-pro-table>
@@ -163,19 +161,9 @@
     methods: {
       /* 导出 excel */
       exportBas() {
-        const array = [
-          ['用户名', '省', '市', '区', '街道', '详细地址', '金额']
-        ];
+        const array = [['用户名', '省', '市', '区', '街道', '详细地址', '金额']];
         this.users.forEach((d) => {
-          array.push([
-            d.username,
-            d.province,
-            d.city,
-            d.zone,
-            d.street,
-            d.address,
-            d.amount
-          ]);
+          array.push([d.username, d.province, d.city, d.zone, d.street, d.address, d.amount]);
         });
         const sheetName = 'Sheet1';
         const workbook = {
@@ -192,15 +180,7 @@
           [null, '省', '市', '区', '街道', '详细地址', null]
         ];
         this.users.forEach((d) => {
-          array.push([
-            d.username,
-            d.province,
-            d.city,
-            d.zone,
-            d.street,
-            d.address,
-            d.amount
-          ]);
+          array.push([d.username, d.province, d.city, d.zone, d.street, d.address, d.amount]);
         });
         const sheet = utils.aoa_to_sheet(array);
         sheet['!merges'] = [
@@ -222,19 +202,9 @@
           this.$message.error('请至少选择一条数据');
           return;
         }
-        const array = [
-          ['用户名', '省', '市', '区', '街道', '详细地址', '金额']
-        ];
+        const array = [['用户名', '省', '市', '区', '街道', '详细地址', '金额']];
         this.select.forEach((d) => {
-          array.push([
-            d.username,
-            d.province,
-            d.city,
-            d.zone,
-            d.street,
-            d.address,
-            d.amount
-          ]);
+          array.push([d.username, d.province, d.city, d.zone, d.street, d.address, d.amount]);
         });
         const sheetName = 'Sheet1';
         const workbook = {

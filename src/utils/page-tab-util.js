@@ -7,12 +7,7 @@ import { Message } from 'element-ui';
 import { removeToken } from '@/utils/token-util';
 import { setDocumentTitle } from '@/utils/document-title-util';
 import { loginOut } from '@/api/system/onlineuser';
-import {
-  HOME_PATH,
-  LAYOUT_PATH,
-  REDIRECT_PATH,
-  REPEATABLE_TABS
-} from '@/config/setting';
+import { HOME_PATH, LAYOUT_PATH, REDIRECT_PATH, REPEATABLE_TABS } from '@/config/setting';
 const HOME_ROUTE = HOME_PATH || LAYOUT_PATH;
 const BASE_URL = process.env.BASE_URL;
 
@@ -210,11 +205,7 @@ export function isHomeRoute(route) {
   if (HOME_ROUTE === path) {
     return true;
   }
-  return (
-    matched[0] &&
-    matched[0].path === LAYOUT_PATH &&
-    matched[0].redirect === path
-  );
+  return matched[0] && matched[0].path === LAYOUT_PATH && matched[0].redirect === path;
 }
 
 /**
@@ -231,22 +222,21 @@ export function goHomeRoute(from) {
  * @param from 登录后跳转的地址
  */
 export function logout(route, from) {
-
-
-
-  loginOut().then(() => {
-    removeToken();
-    if (route) {
-      router.push({
-        path: '/login',
-        query: from ? { from } : void 0
-      });
-    } else {
-      // 这样跳转避免再次登录重复注册动态路由
-      // location.replace(BASE_URL + 'login' + (from ? '?from=' + from : ''));
-      location.reload();
-    }
-  }).catch((e) => { 
-    Message.error(e.message);
-  });
+  loginOut()
+    .then(() => {
+      removeToken();
+      if (route) {
+        router.push({
+          path: '/login',
+          query: from ? { from } : void 0
+        });
+      } else {
+        // 这样跳转避免再次登录重复注册动态路由
+        // location.replace(BASE_URL + 'login' + (from ? '?from=' + from : ''));
+        location.reload();
+      }
+    })
+    .catch((e) => {
+      Message.error(e.message);
+    });
 }

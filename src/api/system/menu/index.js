@@ -5,8 +5,8 @@ import axios from '@/utils/request';
  * @param params 查询条件
  */
 export async function listMenus(params) {
-  const res = await axios.post('/wms/servlet/server/system/querymenu',  params, {
-    headers: {'class':'2021','method':'10001'}
+  const res = await axios.post('/wms/servlet/server/system/querymenu', params, {
+    headers: { class: '2021', method: '10001' }
   });
   if (res.data.code === 0) {
     return res.data.data;
@@ -19,8 +19,7 @@ export async function listMenus(params) {
  * @param data 菜单信息
  */
 export async function addMenu(data) {
-  const res = await axios.post('/wms/servlet/server/system/menu', data,
-  {headers: {'class':'2021','method':'1244'}});
+  const res = await axios.post('/wms/servlet/server/system/menu', data, { headers: { class: '2021', method: '1244' } });
   if (res.data.code === 0) {
     return res.data.message;
   }
@@ -32,8 +31,7 @@ export async function addMenu(data) {
  * @param data 菜单信息
  */
 export async function updateMenu(data) {
-  const res = await axios.post('/wms/servlet/server/system/menu', data,
-  {headers: {'class':'2021','method':'1243'}});
+  const res = await axios.post('/wms/servlet/server/system/menu', data, { headers: { class: '2021', method: '1243' } });
   if (res.data.code === 0) {
     return res.data.message;
   }
@@ -45,8 +43,7 @@ export async function updateMenu(data) {
  * @param id 菜单id
  */
 export async function removeMenu(id) {
-  const res = await axios.post('/wms/servlet/server/system/menu' , {'menuId':id},
-  {headers: {'class':'2021','method':'1245'}});
+  const res = await axios.post('/wms/servlet/server/system/menu', { menuId: id }, { headers: { class: '2021', method: '1245' } });
   if (res.data.code === 0) {
     return res.data.message;
   }

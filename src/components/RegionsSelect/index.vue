@@ -1,14 +1,6 @@
 <!-- 省市区选择组件 -->
 <template>
-  <el-cascader
-    clearable
-    :value="value"
-    :options="regionsData"
-    :placeholder="placeholder"
-    popper-class="ele-pop-wrap-higher"
-    :props="props"
-    @input="updateValue"
-  />
+  <el-cascader clearable :value="value" :options="regionsData" :placeholder="placeholder" popper-class="ele-pop-wrap-higher" :props="props" @input="updateValue" />
 </template>
 
 <script>

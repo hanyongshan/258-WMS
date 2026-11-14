@@ -4,23 +4,11 @@
       <div ref="printRef" class="demo-qrcode-images ele-bg-white">
         <div class="demo-qrcode-image-item">
           <div class="demo-qr-code-title">canvas 渲染</div>
-          <ele-qr-code
-            :value="text"
-            :size="size"
-            :level="level"
-            :margin="margin"
-            :image-settings="image"
-          />
+          <ele-qr-code :value="text" :size="size" :level="level" :margin="margin" :image-settings="image" />
         </div>
         <div class="demo-qrcode-image-item">
           <div class="demo-qr-code-title">svg 渲染</div>
-          <ele-qr-code-svg
-            :value="text"
-            :size="size"
-            :level="level"
-            :margin="margin"
-            :image-settings="image"
-          />
+          <ele-qr-code-svg :value="text" :size="size" :level="level" :margin="margin" :image-settings="image" />
         </div>
       </div>
       <el-form label-width="88px" style="max-width: 340px">
@@ -51,24 +39,10 @@
           <el-form-item label="图片宽高">
             <div class="ele-cell">
               <div style="width: 80px; margin-right: 20px">
-                <el-input-number
-                  v-model="image.width"
-                  size="mini"
-                  :min="0"
-                  :max="size"
-                  controls-position="right"
-                  class="ele-fluid"
-                />
+                <el-input-number v-model="image.width" size="mini" :min="0" :max="size" controls-position="right" class="ele-fluid" />
               </div>
               <div style="width: 80px">
-                <el-input-number
-                  v-model="image.height"
-                  size="mini"
-                  :min="0"
-                  :max="size"
-                  controls-position="right"
-                  class="ele-fluid"
-                />
+                <el-input-number v-model="image.height" size="mini" :min="0" :max="size" controls-position="right" class="ele-fluid" />
               </div>
             </div>
           </el-form-item>
@@ -78,25 +52,11 @@
               <template v-if="!center">
                 <div style="padding: 0 10px">x</div>
                 <div style="width: 80px">
-                  <el-input-number
-                    v-model="image.x"
-                    size="mini"
-                    :min="0"
-                    :max="size"
-                    controls-position="right"
-                    class="ele-fluid"
-                  />
+                  <el-input-number v-model="image.x" size="mini" :min="0" :max="size" controls-position="right" class="ele-fluid" />
                 </div>
                 <div style="padding: 0 10px">y</div>
                 <div style="width: 80px">
-                  <el-input-number
-                    v-model="image.y"
-                    size="mini"
-                    :min="0"
-                    :max="size"
-                    controls-position="right"
-                    class="ele-fluid"
-                  />
+                  <el-input-number v-model="image.y" size="mini" :min="0" :max="size" controls-position="right" class="ele-fluid" />
                 </div>
               </template>
             </div>

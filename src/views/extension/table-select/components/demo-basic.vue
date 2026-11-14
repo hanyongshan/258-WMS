@@ -14,13 +14,7 @@
       >
         <!-- 角色列 -->
         <template slot="roles" slot-scope="{ row }">
-          <el-tag
-            v-for="item in row.roles"
-            :key="item.roleId"
-            size="mini"
-            type="primary"
-            :disable-transitions="true"
-          >
+          <el-tag v-for="item in row.roles" :key="item.roleId" size="mini" type="primary" :disable-transitions="true">
             {{ item.roleName }}
           </el-tag>
         </template>
@@ -36,9 +30,7 @@
       </div>
     </div>
     <div style="margin-top: 12px">
-      <el-button size="small" type="primary" @click="setInitValue">
-        回显数据
-      </el-button>
+      <el-button size="small" type="primary" @click="setInitValue"> 回显数据 </el-button>
     </div>
   </el-card>
 </template>

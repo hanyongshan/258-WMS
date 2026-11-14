@@ -1,13 +1,6 @@
 <!-- 顶栏消息通知 -->
 <template>
-  <el-popover
-    :width="330"
-    trigger="click"
-    v-model="visible"
-    class="ele-notice-group"
-    transition="el-zoom-in-top"
-    popper-class="ele-notice-pop"
-  >
+  <el-popover :width="330" trigger="click" v-model="visible" class="ele-notice-group" transition="el-zoom-in-top" popper-class="ele-notice-pop">
     <div slot="reference" class="ele-notice-group">
       <el-badge :value="unreadNum" :hidden="!unreadNum">
         <i class="el-icon-bell"></i>
@@ -16,11 +9,7 @@
     <el-tabs v-model="active">
       <el-tab-pane name="notice" :label="noticeTitle">
         <div class="ele-notice-list ele-scrollbar-mini">
-          <div
-            v-for="(item, index) in notice"
-            :key="index"
-            class="ele-notice-item"
-          >
+          <div v-for="(item, index) in notice" :key="index" class="ele-notice-item">
             <div class="ele-cell ele-notice-item-wrapper">
               <i :class="[item.icon, 'ele-notice-item-icon']"></i>
               <div class="ele-cell-content">
@@ -34,19 +23,13 @@
         <div v-if="notice.length" class="ele-cell ele-notice-actions">
           <div class="ele-cell-content" @click="clearNotice">清空通知</div>
           <el-divider direction="vertical" class="line-color-light" />
-          <router-link to="/user/message?type=notice" class="ele-cell-content">
-            查看更多
-          </router-link>
+          <router-link to="/user/message?type=notice" class="ele-cell-content"> 查看更多 </router-link>
         </div>
         <ele-empty v-if="!notice.length" text="已查看所有通知" />
       </el-tab-pane>
       <el-tab-pane name="letter" :label="letterTitle">
         <div class="ele-notice-list ele-scrollbar-mini">
-          <div
-            v-for="(item, index) in letter"
-            :key="index"
-            class="ele-notice-item"
-          >
+          <div v-for="(item, index) in letter" :key="index" class="ele-notice-item">
             <div class="ele-cell ele-notice-item-wrapper ele-cell-align-top">
               <el-avatar :src="item.avatar" size="medium" />
               <div class="ele-cell-content">
@@ -63,19 +46,13 @@
         <div v-if="letter.length" class="ele-cell ele-notice-actions">
           <div class="ele-cell-content" @click="clearLetter">清空私信</div>
           <el-divider direction="vertical" class="line-color-light" />
-          <router-link to="/user/message?type=letter" class="ele-cell-content">
-            查看更多
-          </router-link>
+          <router-link to="/user/message?type=letter" class="ele-cell-content"> 查看更多 </router-link>
         </div>
         <ele-empty v-if="!letter.length" text="已读完所有私信" />
       </el-tab-pane>
       <el-tab-pane :label="todoTitle" name="todo">
         <div class="ele-notice-list ele-scrollbar-mini">
-          <div
-            v-for="(item, index) in todo"
-            :key="index"
-            class="ele-notice-item"
-          >
+          <div v-for="(item, index) in todo" :key="index" class="ele-notice-item">
             <div class="ele-notice-item-wrapper">
               <div class="ele-cell ele-cell-align-top">
                 <div class="ele-cell-content ele-elip">{{ item.title }}</div>
@@ -93,9 +70,7 @@
         <div v-if="todo.length" class="ele-cell ele-notice-actions">
           <div class="ele-cell-content" @click="clearTodo">清空待办</div>
           <el-divider direction="vertical" class="line-color-light" />
-          <router-link to="/user/message?type=todo" class="ele-cell-content">
-            查看更多
-          </router-link>
+          <router-link to="/user/message?type=todo" class="ele-cell-content"> 查看更多 </router-link>
         </div>
         <ele-empty v-if="!todo.length" text="已完成所有任务" />
       </el-tab-pane>

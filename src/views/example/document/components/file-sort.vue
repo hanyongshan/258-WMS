@@ -1,12 +1,5 @@
 <template>
-  <ele-modal
-    top="5vh"
-    width="1100px"
-    :visible="visible"
-    title="卷内文件调整"
-    custom-class="demo-file-sort-dialog"
-    @update:visible="updateVisible"
-  >
+  <ele-modal top="5vh" width="1100px" :visible="visible" title="卷内文件调整" custom-class="demo-file-sort-dialog" @update:visible="updateVisible">
     <el-row :gutter="15">
       <el-col :md="8">
         <ele-pro-table
@@ -26,69 +19,18 @@
         </ele-pro-table>
       </el-col>
       <el-col :md="8">
-        <ele-pro-table
-          ref="fileTable"
-          :loading="loading"
-          sub-title="卷内列表"
-          :datasource="data1"
-          :columns="columns2"
-          height="400px"
-          :selection.sync="selection1"
-          :need-page="false"
-          :toolkit="[]"
-        >
+        <ele-pro-table ref="fileTable" :loading="loading" sub-title="卷内列表" :datasource="data1" :columns="columns2" height="400px" :selection.sync="selection1" :need-page="false" :toolkit="[]">
           <template slot="toolkit">
-            <el-button
-              type="primary"
-              icon="el-icon-top"
-              class="ele-btn-icon"
-              size="mini"
-              @click="moveUp"
-            >
-              上移
-            </el-button>
-            <el-button
-              type="primary"
-              icon="el-icon-bottom"
-              class="ele-btn-icon"
-              size="mini"
-              @click="moveDown"
-            >
-              下移
-            </el-button>
-            <el-button
-              type="primary"
-              icon="el-icon-top-right"
-              class="ele-btn-icon"
-              size="mini"
-              @click="moveOut"
-            >
-              调出
-            </el-button>
+            <el-button type="primary" icon="el-icon-top" class="ele-btn-icon" size="mini" @click="moveUp"> 上移 </el-button>
+            <el-button type="primary" icon="el-icon-bottom" class="ele-btn-icon" size="mini" @click="moveDown"> 下移 </el-button>
+            <el-button type="primary" icon="el-icon-top-right" class="ele-btn-icon" size="mini" @click="moveOut"> 调出 </el-button>
           </template>
         </ele-pro-table>
       </el-col>
       <el-col :md="8">
-        <ele-pro-table
-          :loading="loading"
-          sub-title="未归档列表"
-          :datasource="data2"
-          :columns="columns2"
-          height="400px"
-          :selection.sync="selection2"
-          :need-page="false"
-          :toolkit="[]"
-        >
+        <ele-pro-table :loading="loading" sub-title="未归档列表" :datasource="data2" :columns="columns2" height="400px" :selection.sync="selection2" :need-page="false" :toolkit="[]">
           <template slot="toolkit">
-            <el-button
-              type="primary"
-              icon="el-icon-top-left"
-              class="ele-btn-icon"
-              size="mini"
-              @click="moveIn"
-            >
-              调入
-            </el-button>
+            <el-button type="primary" icon="el-icon-top-left" class="ele-btn-icon" size="mini" @click="moveIn"> 调入 </el-button>
           </template>
         </ele-pro-table>
       </el-col>

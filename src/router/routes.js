@@ -40,12 +40,9 @@ export function getMenuRoutes(menus, homePath) {
     }
   ];
   // 路由铺平处理
-  eachTreeData(
-    menuToRoutes(menus, getComponent, [], null, null, iframeMixins),
-    (route) => {
-      routes.push({ ...route, children: null });
-    }
-  );
+  eachTreeData(menuToRoutes(menus, getComponent, [], null, null, iframeMixins), (route) => {
+    routes.push({ ...route, children: null });
+  });
   return {
     path: LAYOUT_PATH,
     component: EleLayout,

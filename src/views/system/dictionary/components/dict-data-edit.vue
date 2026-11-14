@@ -1,63 +1,29 @@
 <!-- 字典项编辑弹窗 -->
 <template>
-  <el-dialog
-    width="460px"
-    :visible="visible"
-    :close-on-click-modal="false"
-    :title="isUpdate ? '修改字典项' : '添加字典项'"
-    @update:visible="updateVisible"
-  >
+  <el-dialog width="460px" :visible="visible" :close-on-click-modal="false" :title="isUpdate ? '修改字典项' : '添加字典项'" @update:visible="updateVisible">
     <el-form :model="form" ref="form" :rules="rules" label-width="96px">
       <el-form-item label="字典项名称:" prop="dictDataName">
-        <el-input
-          clearable
-          :maxlength="200"
-          v-model="form.dictDataName"
-          placeholder="请输入字典项名称"
-        />
+        <el-input clearable :maxlength="200" v-model="form.dictDataName" placeholder="请输入字典项名称" />
       </el-form-item>
       <el-form-item label="字典项值:" prop="dictDataCode">
-        <el-input
-          clearable
-          :maxlength="20"
-          v-model="form.dictDataCode"
-          placeholder="请输入字典项值"
-        />
+        <el-input clearable :maxlength="20" v-model="form.dictDataCode" placeholder="请输入字典项值" />
       </el-form-item>
       <el-form-item label="排序号:" prop="sortNumber">
-        <el-input-number
-          :min="0"
-          :max="9999"
-          v-model="form.sortNumber"
-          placeholder="请输入排序号"
-          controls-position="right"
-          class="ele-fluid ele-text-left"
-        />
+        <el-input-number :min="0" :max="9999" v-model="form.sortNumber" placeholder="请输入排序号" controls-position="right" class="ele-fluid ele-text-left" />
       </el-form-item>
       <el-form-item label="备注:">
-        <el-input
-          :rows="4"
-          type="textarea"
-          :maxlength="200"
-          v-model="form.comments"
-          placeholder="请输入备注"
-        />
+        <el-input :rows="4" type="textarea" :maxlength="200" v-model="form.comments" placeholder="请输入备注" />
       </el-form-item>
     </el-form>
     <div slot="footer">
       <el-button @click="updateVisible(false)">取消 </el-button>
-      <el-button type="primary" :loading="loading" @click="save">
-        保存
-      </el-button>
+      <el-button type="primary" :loading="loading" @click="save"> 保存 </el-button>
     </div>
   </el-dialog>
 </template>
 
 <script>
-  import {
-    addDictionaryData,
-    updateDictionaryData
-  } from '@/api/system/dictionary-data';
+  import { addDictionaryData, updateDictionaryData } from '@/api/system/dictionary-data';
   const DEFAULT_FORM = {
     dictDataId: null,
     dictDataName: '',
@@ -118,9 +84,7 @@
             return false;
           }
           this.loading = true;
-          const saveOrUpdate = this.isUpdate
-            ? updateDictionaryData
-            : addDictionaryData;
+          const saveOrUpdate = this.isUpdate ? updateDictionaryData : addDictionaryData;
           saveOrUpdate({
             ...this.form,
             dictId: this.dictId

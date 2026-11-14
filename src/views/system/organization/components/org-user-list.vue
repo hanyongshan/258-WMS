@@ -1,83 +1,33 @@
 <template>
   <div>
     <!-- 数据表格 -->
-    <ele-pro-table
-      ref="table"
-      :columns="columns"
-      :datasource="datasource"
-      height="calc(100vh - 265px)"
-      full-height="calc(100vh - 116px)"
-      tool-class="ele-toolbar-form"
-    >
+    <ele-pro-table ref="table" :columns="columns" :datasource="datasource" height="calc(100vh - 265px)" full-height="calc(100vh - 116px)" tool-class="ele-toolbar-form">
       <!-- 表头工具栏 -->
       <template slot="toolbar">
         <org-user-search @search="reload">
-          <el-button
-            size="small"
-            type="primary"
-            icon="el-icon-plus"
-            class="ele-btn-icon"
-            @click="openEdit()"
-          >
-            添加
-          </el-button>
+          <el-button size="small" type="primary" icon="el-icon-plus" class="ele-btn-icon" @click="openEdit()"> 添加 </el-button>
         </org-user-search>
       </template>
       <!-- 角色列 -->
       <template slot="roles" slot-scope="{ row }">
-        <el-tag
-          v-for="item in row.roles"
-          :key="item.roleId"
-          type="primary"
-          size="mini"
-          :disable-transitions="true"
-        >
+        <el-tag v-for="item in row.roles" :key="item.roleId" type="primary" size="mini" :disable-transitions="true">
           {{ item.roleName }}
         </el-tag>
       </template>
       <!-- 状态列 -->
       <template slot="status" slot-scope="{ row }">
-        <el-switch
-          :active-value="0"
-          :inactive-value="1"
-          v-model="row.status"
-          @change="editStatus(row)"
-        />
+        <el-switch :active-value="0" :inactive-value="1" v-model="row.status" @change="editStatus(row)" />
       </template>
       <!-- 操作列 -->
       <template slot="action" slot-scope="{ row }">
-        <el-link
-          type="primary"
-          :underline="false"
-          icon="el-icon-edit"
-          @click="openEdit(row)"
-        >
-          修改
-        </el-link>
-        <el-popconfirm
-          class="ele-action"
-          title="确定要删除此用户吗？"
-          @confirm="remove(row)"
-        >
-          <el-link
-            type="danger"
-            slot="reference"
-            :underline="false"
-            icon="el-icon-delete"
-          >
-            删除
-          </el-link>
+        <el-link type="primary" :underline="false" icon="el-icon-edit" @click="openEdit(row)"> 修改 </el-link>
+        <el-popconfirm class="ele-action" title="确定要删除此用户吗？" @confirm="remove(row)">
+          <el-link type="danger" slot="reference" :underline="false" icon="el-icon-delete"> 删除 </el-link>
         </el-popconfirm>
       </template>
     </ele-pro-table>
     <!-- 编辑弹窗 -->
-    <org-user-edit
-      :data="current"
-      :visible.sync="showEdit"
-      :organization-list="organizationList"
-      :organization-id="organizationId"
-      @done="reload"
-    />
+    <org-user-edit :data="current" :visible.sync="showEdit" :organization-list="organizationList" :organization-id="organizationId" @done="reload" />
   </div>
 </template>
 

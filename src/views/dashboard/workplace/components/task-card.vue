@@ -1,9 +1,5 @@
 <template>
-  <el-card
-    shadow="never"
-    body-style="padding: 0;height: 338px;overflow: hidden;"
-    class="workplace-table-card"
-  >
+  <el-card shadow="never" body-style="padding: 0;height: 338px;overflow: hidden;" class="workplace-table-card">
     <template slot="header">
       <span>{{ title }}</span>
       <more-icon @remove="onRemove" @edit="onEdit" />
@@ -23,22 +19,13 @@
           <th style="text-align: center">状态</th>
         </tr>
       </thead>
-      <draggable
-        tag="tbody"
-        :animation="300"
-        v-model="taskList"
-        handle=".sort-handle"
-      >
+      <draggable tag="tbody" :animation="300" v-model="taskList" handle=".sort-handle">
         <tr v-for="d in taskList" :key="d.id">
           <td style="text-align: center">
             <i class="sort-handle el-icon-_nav ele-text-placeholder"></i>
           </td>
           <td>
-            <el-tag
-              size="mini"
-              class="ele-tag-round"
-              :type="['danger', 'warning', 'primary'][d.priority - 1]"
-            >
+            <el-tag size="mini" class="ele-tag-round" :type="['danger', 'warning', 'primary'][d.priority - 1]">
               {{ d.priority }}
             </el-tag>
           </td>
@@ -48,13 +35,7 @@
             </el-link>
           </td>
           <td style="text-align: center">
-            <span
-              :class="
-                ['ele-text-warning', 'ele-text-success', 'ele-text-info'][
-                  d.status
-                ]
-              "
-            >
+            <span :class="['ele-text-warning', 'ele-text-success', 'ele-text-info'][d.status]">
               {{ ['未开始', '进行中', '已完成'][d.status] }}
             </span>
           </td>

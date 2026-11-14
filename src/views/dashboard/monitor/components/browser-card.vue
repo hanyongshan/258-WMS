@@ -1,10 +1,6 @@
 <template>
   <el-card shadow="never" header="浏览器分布" body-style="padding: 0 10px;">
-    <v-chart
-      ref="browserChart"
-      style="height: 240px"
-      :option="browserChartOption"
-    />
+    <v-chart ref="browserChart" style="height: 240px" :option="browserChartOption" />
   </el-card>
 </template>
 

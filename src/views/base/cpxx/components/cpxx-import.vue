@@ -1,34 +1,12 @@
 <!-- 基础数据导入弹窗 -->
 <template>
-  <el-dialog
-    width="520px"
-    title="导入基础数据"
-    :visible="visible"
-    :close-on-click-modal="false"
-    @update:visible="updateVisible"
-  >
-    <el-upload
-      drag
-      action=""
-      class="ele-block"
-      v-loading="loading"
-      accept=".xls,.xlsx"
-      :show-file-list="false"
-      :before-upload="doUpload"
-    >
+  <el-dialog width="520px" title="导入基础数据" :visible="visible" :close-on-click-modal="false" @update:visible="updateVisible">
+    <el-upload drag action="" class="ele-block" v-loading="loading" accept=".xls,.xlsx" :show-file-list="false" :before-upload="doUpload">
       <i class="el-icon-upload"></i>
       <div class="el-upload__text">将文件拖到此处, 或 <em>点击上传</em></div>
       <div class="el-upload__tip ele-text-center" slot="tip">
         <span>只能上传xls、xlsx文件, </span>
-        <el-link
-          download
-          :href="url"
-          type="primary"
-          :underline="false"
-          style="vertical-align: baseline"
-        >
-          下载模板
-        </el-link>
+        <el-link download :href="url" type="primary" :underline="false" style="vertical-align: baseline"> 下载模板 </el-link>
       </div>
     </el-upload>
   </el-dialog>

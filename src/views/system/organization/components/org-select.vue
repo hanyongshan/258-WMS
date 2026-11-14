@@ -1,15 +1,6 @@
 <!-- 机构选择下拉框 -->
 <template>
-  <ele-tree-select
-    clearable
-    :value="value || ''"
-    :data="data"
-    label-key="organizationName"
-    value-key="organizationId"
-    default-expand-all
-    :placeholder="placeholder"
-    @input="updateValue"
-  />
+  <ele-tree-select clearable :value="value || ''" :data="data" label-key="organizationName" value-key="organizationId" default-expand-all :placeholder="placeholder" @input="updateValue" />
 </template>
 
 <script>

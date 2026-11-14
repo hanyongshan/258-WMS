@@ -5,13 +5,13 @@ import axios from '@/utils/request';
  * @param params 查询条件
  */
 export async function pageUsers(params) {
-  const res = await axios.post(
-    '/wms/servlet/server/system/user/page',params,
-    {headers: {
-      'class':'2021',
-      'method':'220'
+  const res = await axios.post('/wms/servlet/server/system/user/page', params, {
+    headers: {
+      class: '2021',
+      method: '220'
       // 'json': JSON.stringify(params)
-    }});
+    }
+  });
   if (res.data.code === 0) {
     return res.data.data;
   }
@@ -49,10 +49,12 @@ export async function getUser(id) {
  * @param data 用户信息
  */
 export async function addUser(data) {
-  const res = await axios.post('/wms/servlet/server/system/user', data , {headers: {
-    'class':'2021',
-    'method':'2000',
-  }});
+  const res = await axios.post('/wms/servlet/server/system/user', data, {
+    headers: {
+      class: '2021',
+      method: '2000'
+    }
+  });
   if (res.data.code === 0) {
     return res.data.message;
   }
@@ -63,10 +65,12 @@ export async function addUser(data) {
  * @param data 用户信息
  */
 export async function updateUser(data) {
-  const res = await axios.post('/wms/servlet/server/system/user', data, {headers: {
-    'class':'2021',
-    'method':'2001'
-  }});
+  const res = await axios.post('/wms/servlet/server/system/user', data, {
+    headers: {
+      class: '2021',
+      method: '2001'
+    }
+  });
   if (res.data.code === 0) {
     return res.data.message;
   }
@@ -78,9 +82,16 @@ export async function updateUser(data) {
  * @param id 用户id
  */
 export async function removeUser(id) {
-  const res = await axios.post('/wms/servlet/server/system/user/',{'userId':id},{headers: {
-    'class':'2021',
-    'method':'2002'}});
+  const res = await axios.post(
+    '/wms/servlet/server/system/user/',
+    { userId: id },
+    {
+      headers: {
+        class: '2021',
+        method: '2002'
+      }
+    }
+  );
   if (res.data.code === 0) {
     return res.data.message;
   }
@@ -92,10 +103,18 @@ export async function removeUser(id) {
  * @param data 用户id集合
  */
 export async function removeUsers(data) {
-  const res = await axios.post('/wms/servlet/server/system/user/batch', {
-    data:data},{headers: {
-    'class':'2021',
-    'method':'2003'}});
+  const res = await axios.post(
+    '/wms/servlet/server/system/user/batch',
+    {
+      data: data
+    },
+    {
+      headers: {
+        class: '2021',
+        method: '2003'
+      }
+    }
+  );
   if (res.data.code === 0) {
     return res.data.message;
   }
@@ -107,10 +126,19 @@ export async function removeUsers(data) {
  * @param status 状态
  */
 export async function updateUserStatus(userId, status) {
-  const res = await axios.post('/wms/servlet/server/system/user/status', {
-    userId:userId,status:status},{headers: {
-      'class':'2021',
-      'method':'2004'}});
+  const res = await axios.post(
+    '/wms/servlet/server/system/user/status',
+    {
+      userId: userId,
+      status: status
+    },
+    {
+      headers: {
+        class: '2021',
+        method: '2004'
+      }
+    }
+  );
   if (res.data.code === 0) {
     return res.data.message;
   }
@@ -124,10 +152,19 @@ export async function updateUserStatus(userId, status) {
  * @returns {Promise<string>}
  */
 export async function updateUserPassword(userId, password = '123456') {
-  const res = await axios.put('/wms/servlet/server/system/user/password', {
-    userId:userId,password:password},{headers: {
-    'class':'2021',
-    'method':'2004'}});
+  const res = await axios.put(
+    '/wms/servlet/server/system/user/password',
+    {
+      userId: userId,
+      password: password
+    },
+    {
+      headers: {
+        class: '2021',
+        method: '2004'
+      }
+    }
+  );
   if (res.data.code === 0) {
     return res.data.message;
   }
@@ -141,9 +178,12 @@ export async function updateUserPassword(userId, password = '123456') {
 export async function importUsers(file) {
   const formData = new FormData();
   formData.append('file', file);
-  const res = await axios.post('/wms/servlet/server/system/user/import', formData,{headers: {
-    'class':'2021',
-    'method':'3000'}});
+  const res = await axios.post('/wms/servlet/server/system/user/import', formData, {
+    headers: {
+      class: '2021',
+      method: '3000'
+    }
+  });
   if (res.data.code === 0) {
     return res.data.message;
   }
@@ -157,11 +197,15 @@ export async function importUsers(file) {
  * @param id 修改时的id
  */
 export async function checkExistence(field, value, id) {
-  const res = await axios.post('/wms/servlet/server/system/user/existence', 
-     { field:field, value:value, id:id },{headers: {
-      'class':'2021',
-      'method':'2005'
-    }}
+  const res = await axios.post(
+    '/wms/servlet/server/system/user/existence',
+    { field: field, value: value, id: id },
+    {
+      headers: {
+        class: '2021',
+        method: '2005'
+      }
+    }
   );
   if (res.data.code === 0) {
     return res.data.message;

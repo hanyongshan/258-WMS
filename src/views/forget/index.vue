@@ -1,118 +1,43 @@
 <template>
-  <div
-    :class="[
-      'login-wrapper',
-      ['', 'login-form-right', 'login-form-left'][direction]
-    ]"
-  >
-    <el-form
-      ref="form"
-      size="large"
-      :model="form"
-      :rules="rules"
-      class="login-form ele-bg-white"
-      @keyup.enter.native="doSubmit"
-    >
+  <div :class="['login-wrapper', ['', 'login-form-right', 'login-form-left'][direction]]">
+    <el-form ref="form" size="large" :model="form" :rules="rules" class="login-form ele-bg-white" @keyup.enter.native="doSubmit">
       <h4>忘记密码</h4>
       <el-form-item prop="phone">
-        <el-input
-          clearable
-          v-model="form.phone"
-          placeholder="请输入绑定手机号"
-          prefix-icon="el-icon-mobile-phone"
-        />
+        <el-input clearable v-model="form.phone" placeholder="请输入绑定手机号" prefix-icon="el-icon-mobile-phone" />
       </el-form-item>
       <el-form-item prop="password">
-        <el-input
-          show-password
-          v-model="form.password"
-          placeholder="请输入新的登录密码"
-          prefix-icon="el-icon-lock"
-        />
+        <el-input show-password v-model="form.password" placeholder="请输入新的登录密码" prefix-icon="el-icon-lock" />
       </el-form-item>
       <el-form-item prop="password2">
-        <el-input
-          show-password
-          v-model="form.password2"
-          placeholder="请再次输入登录密码"
-          prefix-icon="el-icon-key"
-        />
+        <el-input show-password v-model="form.password2" placeholder="请再次输入登录密码" prefix-icon="el-icon-key" />
       </el-form-item>
       <el-form-item prop="code">
         <div class="login-input-group">
-          <el-input
-            clearable
-            v-model="form.code"
-            placeholder="请输入验证码"
-            prefix-icon="el-icon-_vercode"
-          />
-          <el-button
-            size="large"
-            :disabled="!!countdownTimer"
-            style="margin-left: 10px"
-            @click="showImgCodeCheck"
-          >
+          <el-input clearable v-model="form.code" placeholder="请输入验证码" prefix-icon="el-icon-_vercode" />
+          <el-button size="large" :disabled="!!countdownTimer" style="margin-left: 10px" @click="showImgCodeCheck">
             <span v-if="!countdownTimer">发送验证码</span>
             <span v-else>已发送 {{ countdownTime }} s</span>
           </el-button>
         </div>
       </el-form-item>
       <div class="el-form-item">
-        <el-link
-          type="primary"
-          :underline="false"
-          class="ele-pull-right"
-          @click="$router.push('/login')"
-        >
-          返回登录
-        </el-link>
+        <el-link type="primary" :underline="false" class="ele-pull-right" @click="$router.push('/login')"> 返回登录 </el-link>
       </div>
       <div class="el-form-item">
-        <el-button
-          size="large"
-          type="primary"
-          class="login-btn"
-          :loading="loading"
-          @click="doSubmit"
-        >
-          修改密码
-        </el-button>
+        <el-button size="large" type="primary" class="login-btn" :loading="loading" @click="doSubmit"> 修改密码 </el-button>
       </div>
     </el-form>
-    <div class="login-copyright">
-      copyright © 2022 eleadmin.com all rights reserved.
-    </div>
+    <div class="login-copyright"> copyright © 2022 eleadmin.com all rights reserved. </div>
     <!-- 图形验证码弹窗 -->
     <el-dialog width="320px" title="发送验证码" :visible.sync="showImgCode">
       <div class="login-input-group" style="margin-bottom: 15px">
-        <el-input
-          size="large"
-          v-model="imgCode"
-          placeholder="输入图形验证码"
-          @keyup.enter.native="sendCode"
-        />
-        <img
-          alt=""
-          :src="captcha"
-          class="login-captcha"
-          @click="changeImgCode"
-        />
+        <el-input size="large" v-model="imgCode" placeholder="输入图形验证码" @keyup.enter.native="sendCode" />
+        <img alt="" :src="captcha" class="login-captcha" @click="changeImgCode" />
       </div>
-      <el-button
-        size="large"
-        type="primary"
-        class="login-btn"
-        :loading="codeLoading"
-        @click="sendCode"
-      >
-        立即发送
-      </el-button>
+      <el-button size="large" type="primary" class="login-btn" :loading="codeLoading" @click="sendCode"> 立即发送 </el-button>
     </el-dialog>
     <!-- 实际项目去掉这段 -->
-    <div
-      class="hidden-xs-only"
-      style="position: absolute; right: 30px; bottom: 20px; z-index: 9"
-    >
+    <div class="hidden-xs-only" style="position: absolute; right: 30px; bottom: 20px; z-index: 9">
       <el-radio-group v-model="direction" size="mini">
         <el-radio-button label="2">居左</el-radio-button>
         <el-radio-button label="0">居中</el-radio-button>

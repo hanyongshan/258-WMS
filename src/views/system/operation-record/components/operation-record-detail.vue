@@ -1,18 +1,11 @@
 <!-- 详情弹窗 -->
 <template>
-  <ele-modal
-    title="详情"
-    width="680px"
-    :visible="visible"
-    @update:visible="updateVisible"
-  >
+  <ele-modal title="详情" width="680px" :visible="visible" @update:visible="updateVisible">
     <el-form size="mini" label-width="82px" class="ele-form-detail">
       <el-row :gutter="15">
         <el-col :sm="12">
           <el-form-item label="操作人:">
-            <div class="ele-text-secondary">
-              {{ data.nickname }}({{ data.username }})
-            </div>
+            <div class="ele-text-secondary"> {{ data.nickname }}({{ data.username }}) </div>
           </el-form-item>
           <el-form-item label="操作模块:">
             <div class="ele-text-secondary">
@@ -42,9 +35,7 @@
             </div>
           </el-form-item>
           <el-form-item label="请求耗时:">
-            <div v-if="!isNaN(data.spendTime)" class="ele-text-secondary">
-              {{ data.spendTime / 1000 }}s
-            </div>
+            <div v-if="!isNaN(data.spendTime)" class="ele-text-secondary"> {{ data.spendTime / 1000 }}s </div>
           </el-form-item>
           <el-form-item label="请求状态:">
             <el-tag :type="['success', 'danger'][data.status]" size="mini">

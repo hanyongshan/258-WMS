@@ -17,60 +17,60 @@
 </template>
 
 <script>
-export default {
-  data() {
-    return {
-      config: {
-        header: ['任务类型', '库位号', '托盘号', '生成时间'],
-        data: [
-          ['出库', '010101', 'T00001', '2022-04-05 11:30:00'],
-          ['出库', '010101', 'T00001', '2022-04-05 11:30:00'],
-          ['出库', '010101', 'T00001', '2022-04-05 11:30:00'],
-          ['出库', '010101', 'T00001', '2022-04-05 11:30:00'],
-          ['出库', '010101', 'T00001', '2022-04-05 11:30:00'],
-          ['入库', '010102', 'T00001', '2022-04-05 11:30:00'],
-          ['入库', '010102', 'T00001', '2022-04-05 11:30:00'],
-          ['入库', '010102', 'T00001', '2022-04-05 11:30:00'],
-          ['入库', '010102', 'T00001', '2022-04-05 11:30:00'],
-          ['入库', '010102', 'T00001', '2022-04-05 11:30:00'],
-        ],
-        rowNum: 7, //表格行数
-        headerHeight: 35,
-        headerBGC: '#0f1325', //表头
-        oddRowBGC: '#0f1325', //奇数行
-        evenRowBGC: '#171c33', //偶数行
-        index: true,
-        columnWidth: [60,100,100,100,200],
-        align: ['center']
-      }
+  export default {
+    data() {
+      return {
+        config: {
+          header: ['任务类型', '库位号', '托盘号', '生成时间'],
+          data: [
+            ['出库', '010101', 'T00001', '2022-04-05 11:30:00'],
+            ['出库', '010101', 'T00001', '2022-04-05 11:30:00'],
+            ['出库', '010101', 'T00001', '2022-04-05 11:30:00'],
+            ['出库', '010101', 'T00001', '2022-04-05 11:30:00'],
+            ['出库', '010101', 'T00001', '2022-04-05 11:30:00'],
+            ['入库', '010102', 'T00001', '2022-04-05 11:30:00'],
+            ['入库', '010102', 'T00001', '2022-04-05 11:30:00'],
+            ['入库', '010102', 'T00001', '2022-04-05 11:30:00'],
+            ['入库', '010102', 'T00001', '2022-04-05 11:30:00'],
+            ['入库', '010102', 'T00001', '2022-04-05 11:30:00']
+          ],
+          rowNum: 7, //表格行数
+          headerHeight: 35,
+          headerBGC: '#0f1325', //表头
+          oddRowBGC: '#0f1325', //奇数行
+          evenRowBGC: '#171c33', //偶数行
+          index: true,
+          columnWidth: [60, 100, 100, 100, 200],
+          align: ['center']
+        }
+      };
     }
-  }
-}
+  };
 </script>
 
 <style lang="scss" scoped>
-$box-height: 410px;
-$box-width: 600px;
-#centerRight1 {
-  padding: 16px;
-  padding-top: 20px;
-  height: $box-height;
-  width: $box-width;
-  border-radius: 5px;
-  .bg-color-black {
-    height: $box-height - 30px;
-    border-radius: 10px;
-  }
-  .text {
-    color: #c3cbde;
-  }
-  .body-box {
-    border-radius: 10px;
-    overflow: hidden;
-    .dv-scr-board {
-      width: 560px;
-      height: 340px;
+  $box-height: 410px;
+  $box-width: 600px;
+  #centerRight1 {
+    padding: 16px;
+    padding-top: 20px;
+    height: $box-height;
+    width: $box-width;
+    border-radius: 5px;
+    .bg-color-black {
+      height: $box-height - 30px;
+      border-radius: 10px;
+    }
+    .text {
+      color: #c3cbde;
+    }
+    .body-box {
+      border-radius: 10px;
+      overflow: hidden;
+      .dv-scr-board {
+        width: 560px;
+        height: 340px;
+      }
     }
   }
-}
 </style>

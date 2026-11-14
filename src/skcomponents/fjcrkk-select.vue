@@ -1,67 +1,65 @@
 <!-- 出入库口选择下拉框 -->
 <template>
-   <div class="wrap">
+  <div class="wrap">
     <div class="dark-select">
-    <el-select :multiple="false" :clearable="false" :value="value" class="ele-block" :placeholder="placeholder"
-      @change="updateValue" v-model="crkkSelected" :popper-append-to-body="true">
-      <el-option v-for="item in data" :key="item.id.toString()" :value="item.id.toString()" :label="item.value" />
-    </el-select>
-     </div>
+      <el-select :multiple="false" :clearable="false" :value="value" class="ele-block" :placeholder="placeholder" @change="updateValue" v-model="crkkSelected" :popper-append-to-body="true">
+        <el-option v-for="item in data" :key="item.id.toString()" :value="item.id.toString()" :label="item.value" />
+      </el-select>
+    </div>
   </div>
 </template>
 
 <script>
-
-import { getFjkk} from '@/api/cpckgl/cpckgl';
-export default {
-  name: 'fjCrkkSelect',
-  model: {
-    prop: 'value',
-    event: 'change'
-  },
-  props: {
-    // 选中的数据(v-modal)
-    value: String,
-    // 提示信息
-    placeholder: {
-      type: String,
-      default: '请选择类别'
+  import { getFjkk } from '@/api/cpckgl/cpckgl';
+  export default {
+    name: 'fjCrkkSelect',
+    model: {
+      prop: 'value',
+      event: 'change'
+    },
+    props: {
+      // 选中的数据(v-modal)
+      value: String,
+      // 提示信息
+      placeholder: {
+        type: String,
+        default: '请选择类别'
+      }
+    },
+    data() {
+      return {
+        data: [],
+        crkkSelected: ''
+      };
+    },
+    created() {
+      getFjkk().then((response) => {
+        this.data = response.data;
+        this.crkkSelected = this.data[0].id;
+        this.$emit('change', this.crkkSelected);
+      });
+    },
+    methods: {
+      updateValue(value) {
+        this.$emit('change', value);
+      }
     }
-  },
-  data() {
-    return {
-      data: [],
-      crkkSelected: ''
-    };
-  },
-  created() {
-    getFjkk().then(response => {
-      this.data=response.data;
-      this.crkkSelected = this.data[0].id;
-      this.$emit('change', this.crkkSelected);
-    })
-  },
-  methods: {
-    updateValue(value) {
-      this.$emit('change', value);
-    }
-  }
-};
+  };
 </script>
 
 <style scoped>
-.bottom-tool {
-  position: relative;
-  bottom: 0;
-  right: 0;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  padding: 10px 15px;
-  box-sizing: border-box;
-  background: var(--color-white);
-  box-shadow: 0 -1px 2px rgba(0, 0, 0, .03);
-  transition: padding-left .3s cubic-bezier(.2, 0, 0, 1) 0s;
-  z-index: 98
-}
+  .bottom-tool {
+    position: relative;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    box-sizing: border-box;
+    background: var(--color-white);
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.03);
+    transition: padding-left 0.3s cubic-bezier(0.2, 0, 0, 1) 0s;
+    z-index: 98;
+  }
 </style>

@@ -4,16 +4,13 @@ import axios from '@/utils/request';
  * 获取文件列表数据
  */
 export async function getFileList({ directory, sort, order } = {}) {
-  const res = await axios.get(
-    'https://cdn.eleadmin.com/20200610/extension-files.json',
-    {
-      params: {
-        directory,
-        sort,
-        order
-      }
+  const res = await axios.get('https://cdn.eleadmin.com/20200610/extension-files.json', {
+    params: {
+      directory,
+      sort,
+      order
     }
-  );
+  });
   if (res.data.code === 0) {
     // 模拟按文件夹筛选
     let data = res.data.data;

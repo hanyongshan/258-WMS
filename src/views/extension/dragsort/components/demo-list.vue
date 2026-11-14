@@ -4,11 +4,7 @@
       <el-card shadow="never" header="列表拖拽排序">
         <div class="demo-drag-list">
           <draggable v-model="list" handle=".sort-handle" animation="300">
-            <div
-              class="demo-drag-list-item ele-cell"
-              v-for="item in list"
-              :key="item.id"
-            >
+            <div class="demo-drag-list-item ele-cell" v-for="item in list" :key="item.id">
               <div class="ele-cell-content">{{ item.name }}</div>
               <i class="sort-handle el-icon-rank ele-text-secondary"></i>
             </div>
@@ -21,17 +17,8 @@
         <el-row :gutter="15">
           <el-col :span="12">
             <div class="demo-drag-list">
-              <draggable
-                v-model="list1"
-                handle=".sort-handle"
-                group="project1"
-                animation="300"
-              >
-                <div
-                  class="demo-drag-list-item ele-cell"
-                  v-for="item in list1"
-                  :key="item.id"
-                >
+              <draggable v-model="list1" handle=".sort-handle" group="project1" animation="300">
+                <div class="demo-drag-list-item ele-cell" v-for="item in list1" :key="item.id">
                   <div class="ele-cell-content">{{ item.name }}</div>
                   <i class="sort-handle el-icon-rank ele-text-secondary"></i>
                 </div>
@@ -40,17 +27,8 @@
           </el-col>
           <el-col :span="12">
             <div class="demo-drag-list">
-              <draggable
-                v-model="list2"
-                handle=".sort-handle"
-                group="project1"
-                animation="300"
-              >
-                <div
-                  class="demo-drag-list-item ele-cell"
-                  v-for="item in list2"
-                  :key="item.id"
-                >
+              <draggable v-model="list2" handle=".sort-handle" group="project1" animation="300">
+                <div class="demo-drag-list-item ele-cell" v-for="item in list2" :key="item.id">
                   <div class="ele-cell-content">{{ item.name }}</div>
                   <i class="sort-handle el-icon-rank ele-text-secondary"></i>
                 </div>

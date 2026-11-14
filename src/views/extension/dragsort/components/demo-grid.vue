@@ -4,11 +4,7 @@
       <el-card shadow="never" header="宫格拖拽排序">
         <div class="demo-drag-grid">
           <draggable v-model="grid" animation="300">
-            <div
-              class="demo-drag-grid-item"
-              v-for="item in grid"
-              :key="item.id"
-            >
+            <div class="demo-drag-grid-item" v-for="item in grid" :key="item.id">
               {{ item.name }}
             </div>
           </draggable>
@@ -21,11 +17,7 @@
           <el-col :span="12">
             <div class="demo-drag-grid">
               <draggable v-model="grid1" group="project2" animation="300">
-                <div
-                  class="demo-drag-grid-item"
-                  v-for="item in grid1"
-                  :key="item.id"
-                >
+                <div class="demo-drag-grid-item" v-for="item in grid1" :key="item.id">
                   {{ item.name }}
                 </div>
               </draggable>
@@ -34,11 +26,7 @@
           <el-col :span="12">
             <div class="demo-drag-grid">
               <draggable v-model="grid2" group="project2" animation="300">
-                <div
-                  class="demo-drag-grid-item"
-                  v-for="item in grid2"
-                  :key="item.id"
-                >
+                <div class="demo-drag-grid-item" v-for="item in grid2" :key="item.id">
                   {{ item.name }}
                 </div>
               </draggable>

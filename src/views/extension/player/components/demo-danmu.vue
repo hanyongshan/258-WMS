@@ -3,12 +3,7 @@
     <!-- 操作按钮 -->
     <div style="margin-bottom: 10px" class="ele-action-group">
       <div style="display: inline-block; width: 160px" class="ele-action">
-        <el-input
-          v-model="text"
-          placeholder="请输入弹幕内容"
-          size="mini"
-          :disabled="!ready"
-        />
+        <el-input v-model="text" placeholder="请输入弹幕内容" size="mini" :disabled="!ready" />
       </div>
       <el-button size="mini" :disabled="!ready" @click="shoot">发射</el-button>
     </div>
@@ -31,8 +26,7 @@
           lang: 'zh-cn',
           fluid: true,
           url: 'https://blz-videos.nosdn.127.net/1/OverWatch/AnimatedShots/Overwatch_TheatricalTeaser_WeAreOverwatch_zhCN.mp4',
-          poster:
-            'https://imgcache.qq.com/open_proj/proj_qcloud_v2/gateway/solution/general-video/css/img/scene/1.png',
+          poster: 'https://imgcache.qq.com/open_proj/proj_qcloud_v2/gateway/solution/general-video/css/img/scene/1.png',
           danmu: {
             comments: [
               {

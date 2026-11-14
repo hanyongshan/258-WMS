@@ -7,36 +7,17 @@
       <ele-pro-table ref="table" :datasource="datasource" :columns="columns">
         <!-- 表头工具栏 -->
         <template slot="toolbar">
-          <el-button
-            size="small"
-            type="primary"
-            class="ele-btn-icon"
-            icon="el-icon-download"
-            @click="exportData"
-          >
-            导出
-          </el-button>
+          <el-button size="small" type="primary" class="ele-btn-icon" icon="el-icon-download" @click="exportData"> 导出 </el-button>
         </template>
         <!-- 状态列 -->
         <template slot="status" slot-scope="{ row }">
-          <el-tag
-            size="mini"
-            :disable-transitions="true"
-            :type="['success', 'danger'][row.status]"
-          >
+          <el-tag size="mini" :disable-transitions="true" :type="['success', 'danger'][row.status]">
             {{ ['正常', '异常'][row.status] }}
           </el-tag>
         </template>
         <!-- 操作列 -->
         <template slot="action" slot-scope="{ row }">
-          <el-link
-            type="primary"
-            :underline="false"
-            icon="el-icon-view"
-            @click="openDetail(row)"
-          >
-            详情
-          </el-link>
+          <el-link type="primary" :underline="false" icon="el-icon-view" @click="openDetail(row)"> 详情 </el-link>
         </template>
       </ele-pro-table>
     </el-card>
@@ -49,10 +30,7 @@
   import { utils, writeFile } from 'xlsx';
   import OperationRecordSearch from './components/operation-record-search';
   import OperationRecordDetail from './components/operation-record-detail';
-  import {
-    pageOperationRecords,
-    listOperationRecords
-  } from '@/api/system/operation-record';
+  import { pageOperationRecords, listOperationRecords } from '@/api/system/operation-record';
 
   export default {
     name: 'SystemOperationRecord',
@@ -208,36 +186,14 @@
       },
       /* 导出数据 */
       exportData() {
-        const array = [
-          [
-            '账号',
-            '用户名',
-            '操作模块',
-            '操作功能',
-            '请求地址',
-            '请求方式',
-            '状态',
-            '耗时',
-            '操作时间'
-          ]
-        ];
+        const array = [['账号', '用户名', '操作模块', '操作功能', '请求地址', '请求方式', '状态', '耗时', '操作时间']];
         const loading = this.$loading({ lock: true });
         this.$refs.table.doRequest(({ where, order }) => {
           listOperationRecords({ ...where, ...order })
             .then((data) => {
               loading.close();
               data.forEach((d) => {
-                array.push([
-                  d.username,
-                  d.nickname,
-                  d.module,
-                  d.description,
-                  d.url,
-                  d.requestMethod,
-                  ['正常', '异常'][d.status],
-                  d.spendTime / 1000 + 's',
-                  this.$util.toDateString(d.createTime)
-                ]);
+                array.push([d.username, d.nickname, d.module, d.description, d.url, d.requestMethod, ['正常', '异常'][d.status], d.spendTime / 1000 + 's', this.$util.toDateString(d.createTime)]);
               });
               writeFile(
                 {

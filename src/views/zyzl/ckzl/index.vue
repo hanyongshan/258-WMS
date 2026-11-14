@@ -21,50 +21,28 @@
         <template slot="toolbar">
           <!-- <el-button @click="refresh" type="success" icon="el-icon-refresh-right" class="ele-btn-icon" size="small">刷新
           </el-button> -->
-          <el-form
-            size="small"
-            class="ele-form-search"
-            @keyup.enter.native="search"
-            @submit.native.prevent
-          >
+          <el-form size="small" class="ele-form-search" @keyup.enter.native="search" @submit.native.prevent>
             <el-row :gutter="10">
               <el-col v-bind="true ? { md: 3 } : { span: 3 }">
                 <el-form-item>
                   <el-select v-model="where.cklx" placeholder="请选择单据类型" :clearable="true">
-                    <el-option
-                      v-for="state in cklxData"
-                      :key="state.dm"
-                      :value="state.dm"
-                      :label="state.mc"
-                    />
+                    <el-option v-for="state in cklxData" :key="state.dm" :value="state.dm" :label="state.mc" />
                   </el-select>
                 </el-form-item>
               </el-col>
               <el-col :span="4">
                 <el-form-item prop="cpbh">
-                  <el-input
-                  :clearable="true"
-                    v-model="where.cpbh"
-                    placeholder="请输入物料编号"
-                  />
+                  <el-input :clearable="true" v-model="where.cpbh" placeholder="请输入物料编号" />
                 </el-form-item>
               </el-col>
               <el-col :span="4">
                 <el-form-item prop="lpxx">
-                  <el-input
-                  :clearable="true"
-                    v-model="where.lpxx"
-                    placeholder="请输入批号"
-                  />
+                  <el-input :clearable="true" v-model="where.lpxx" placeholder="请输入批号" />
                 </el-form-item>
               </el-col>
               <el-col :span="4">
                 <el-form-item prop="kwbh">
-                  <el-input
-                  :clearable="true"
-                    v-model="where.kwbh"
-                    placeholder="请输入库位编号"
-                  />
+                  <el-input :clearable="true" v-model="where.kwbh" placeholder="请输入库位编号" />
                 </el-form-item>
               </el-col>
               <el-col v-bind="true ? { md: 4 } : { span: 4 }">
@@ -330,7 +308,7 @@
             sortable: 'custom',
             showOverflowTooltip: true,
             minWidth: 110
-          },
+          }
           // {
           //   prop: 'zlbh',
           //   label: '指令号',
@@ -397,34 +375,26 @@
       };
     },
     created() {
-      listDmMc({ table: 'USUN_DM_MC_DZB', sbm: 'ZLZTZHD.SHZT' }).then(
-        (response) => {
-          this.djztData = response;
-        }
-      );
+      listDmMc({ table: 'USUN_DM_MC_DZB', sbm: 'ZLZTZHD.SHZT' }).then((response) => {
+        this.djztData = response;
+      });
       listDmMc({ table: 'USUN_DM_MC_DZB', sbm: 'zxzt' }).then((response) => {
         this.zxztData = response;
       });
       listDmMc({ table: 'USUN_DM_MC_DZB', sbm: 'cklx' }).then((response) => {
         this.cklxData = response;
       });
-      listDmMc({ table: 'USUN_DM_MC_DZB', sbm: 'kwjbxx.kqbs' }).then(
-        (response) => {
-          this.kqbsData = response;
-        }
-      );
+      listDmMc({ table: 'USUN_DM_MC_DZB', sbm: 'kwjbxx.kqbs' }).then((response) => {
+        this.kqbsData = response;
+      });
     },
     mounted() {
       this.sendErrorMesssage();
-      window.addEventListener('beforeunload', (e) =>
-        this.beforeunloadHandler(e)
-      );
+      window.addEventListener('beforeunload', (e) => this.beforeunloadHandler(e));
       window.addEventListener('unload', (e) => this.unloadHandler(e));
     },
     destroyed() {
-      window.removeEventListener('beforeunload', (e) =>
-        this.beforeunloadHandler(e)
-      );
+      window.removeEventListener('beforeunload', (e) => this.beforeunloadHandler(e));
       window.removeEventListener('unload', (e) => this.unloadHandler(e));
       if (this.timer) {
         clearInterval(this.timer); // 在Vue实例销毁前，清除我们的定时器
@@ -592,12 +562,7 @@
               } else {
                 color = '#FF69B4';
               }
-              temp =
-                '<span style="color:black;display:inline-block;background-color:' +
-                color +
-                ';padding:0px 10px;border-radius: 1em 1em 1em 1em;">' +
-                item.mc +
-                '</span><br/>';
+              temp = '<span style="color:black;display:inline-block;background-color:' + color + ';padding:0px 10px;border-radius: 1em 1em 1em 1em;">' + item.mc + '</span><br/>';
               return true;
             }
           });
@@ -617,12 +582,7 @@
               } else {
                 color = '#FF69B4';
               }
-              temp =
-                '<span style="color:black;display:inline-block;background-color:' +
-                color +
-                ';padding:0px 10px;border-radius: 1em 1em 1em 1em;">' +
-                item.mc +
-                '</span><br/>';
+              temp = '<span style="color:black;display:inline-block;background-color:' + color + ';padding:0px 10px;border-radius: 1em 1em 1em 1em;">' + item.mc + '</span><br/>';
               return true;
             }
           });
@@ -637,12 +597,7 @@
               } else {
                 color = 'red';
               }
-              temp =
-                '<span style="color:black;display:inline-block;background-color:' +
-                color +
-                ';padding:0px 10px;border-radius: 1em 1em 1em 1em;">' +
-                item.mc +
-                '</span><br/>';
+              temp = '<span style="color:black;display:inline-block;background-color:' + color + ';padding:0px 10px;border-radius: 1em 1em 1em 1em;">' + item.mc + '</span><br/>';
               return true;
             }
           });
@@ -663,34 +618,22 @@
               } else {
                 color = 'red';
               }
-              temp =
-                '<span style="color:black;display:inline-block;background-color:' +
-                color +
-                ';padding:0px 10px;border-radius: 1em 1em 1em 1em;">' +
-                item.mc +
-                '</span><br/>';
+              temp = '<span style="color:black;display:inline-block;background-color:' + color + ';padding:0px 10px;border-radius: 1em 1em 1em 1em;">' + item.mc + '</span><br/>';
               return true;
             }
           });
-        }
-        else if (field === 'ckqrzt') {
+        } else if (field === 'ckqrzt') {
           temp = row.ckqrzt;
-        if (row.ckqrzt === '0') {
-          color = 'white';
-          label = '就绪';
-        } else if (row.ckqrzt === '1') {
-          color = 'green';
-          label = '完成';
-        }
-        temp =
-                '<span style="color:black;display:inline-block;background-color:' +
-                color +
-                ';padding:0px 10px;border-radius: 1em 1em 1em 1em;">' +
-                label +
-                '</span><br/>';
-              return temp;
-      }
-        else if (field === 'cklx') {
+          if (row.ckqrzt === '0') {
+            color = 'white';
+            label = '就绪';
+          } else if (row.ckqrzt === '1') {
+            color = 'green';
+            label = '完成';
+          }
+          temp = '<span style="color:black;display:inline-block;background-color:' + color + ';padding:0px 10px;border-radius: 1em 1em 1em 1em;">' + label + '</span><br/>';
+          return temp;
+        } else if (field === 'cklx') {
           temp = row.cklx;
           this.cklxData.some((item) => {
             if (item.dm === row.cklx) {
@@ -705,12 +648,7 @@
               } else {
                 color = 'red';
               }
-              temp =
-                '<span style="color:black;display:inline-block;background-color:' +
-                color +
-                ';padding:0px 10px;border-radius: 1em 1em 1em 1em;">' +
-                item.mc +
-                '</span><br/>';
+              temp = '<span style="color:black;display:inline-block;background-color:' + color + ';padding:0px 10px;border-radius: 1em 1em 1em 1em;">' + item.mc + '</span><br/>';
               return true;
             }
           });
@@ -723,12 +661,7 @@
               } else {
                 color = '#FF69B4';
               }
-              temp =
-                '<span style="color:black;display:inline-block;background-color:' +
-                color +
-                ';padding:0px 10px;border-radius: 1em 1em 1em 1em;">' +
-                item.mc +
-                '</span><br/>';
+              temp = '<span style="color:black;display:inline-block;background-color:' + color + ';padding:0px 10px;border-radius: 1em 1em 1em 1em;">' + item.mc + '</span><br/>';
               return true;
             }
           });
@@ -743,12 +676,7 @@
               } else {
                 color = 'red';
               }
-              temp =
-                '<span style="color:black;display:inline-block;background-color:' +
-                color +
-                ';padding:0px 10px;border-radius: 1em 1em 1em 1em;">' +
-                item.mc +
-                '</span><br/>';
+              temp = '<span style="color:black;display:inline-block;background-color:' + color + ';padding:0px 10px;border-radius: 1em 1em 1em 1em;">' + item.mc + '</span><br/>';
               return true;
             }
           });
@@ -763,12 +691,7 @@
               } else {
                 color = '#2E8B57';
               }
-              temp =
-                '<span style="color:black;display:inline-block;background-color:' +
-                color +
-                ';padding:0px 10px;border-radius: 1em 1em 1em 1em;">' +
-                item.mc +
-                '</span><br/>';
+              temp = '<span style="color:black;display:inline-block;background-color:' + color + ';padding:0px 10px;border-radius: 1em 1em 1em 1em;">' + item.mc + '</span><br/>';
               return true;
             }
           });

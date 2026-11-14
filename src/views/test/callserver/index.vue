@@ -2,12 +2,7 @@
   <div class="ele-body">
     <el-card shadow="never">
       <!-- 搜索表单 -->
-      <el-form
-        :model="form"
-        label-width="77px"
-        class="ele-form-search"
-        @submit.native.prevent
-      >
+      <el-form :model="form" label-width="77px" class="ele-form-search" @submit.native.prevent>
         <el-row :gutter="5">
           <el-col :md="4">
             <el-form-item label="业务代码:">
@@ -21,12 +16,7 @@
           </el-col>
           <el-col :md="4">
             <el-form-item label="参数个数:">
-              <el-input
-                clearable
-                v-model="form.csgs"
-                placeholder="请输入"
-                @change="updateTabe"
-              />
+              <el-input clearable v-model="form.csgs" placeholder="请输入" @change="updateTabe" />
             </el-form-item>
           </el-col>
         </el-row>
@@ -37,13 +27,7 @@
                 >调用
                 <i class="el-icon-upload el-icon--right"></i>
               </el-button>
-              <el-button
-                @click="setNull()"
-                size="small"
-                type="primary"
-                icon="el-icon-delete"
-                >重置
-              </el-button>
+              <el-button @click="setNull()" size="small" type="primary" icon="el-icon-delete">重置 </el-button>
             </el-button-group>
           </el-col>
         </el-row>
@@ -51,7 +35,7 @@
       <el-table
         :data="datasource"
         border
-        style="width: 50%;"
+        style="width: 50%"
         height="calc(100vh - 261px)"
         :header-cell-style="{
           background: '#F5F5F5',
@@ -75,19 +59,8 @@
 
         <el-table-column label="参数类型" align="center">
           <template slot-scope="{ row, $index }">
-            <el-select
-              clearable
-              class="ele-block"
-              v-model="editRow.lx"
-              v-if="$index === editIndex"
-              placeholder="请选择参数类型"
-            >
-              <el-option
-                v-for="item in TypeList"
-                :key="item.status"
-                :label="item.name"
-                :value="item.status"
-              />
+            <el-select clearable class="ele-block" v-model="editRow.lx" v-if="$index === editIndex" placeholder="请选择参数类型">
+              <el-option v-for="item in TypeList" :key="item.status" :label="item.name" :value="item.status" />
             </el-select>
             <span v-else>{{ row.lx }}</span>
           </template>
@@ -95,57 +68,21 @@
 
         <el-table-column label="参数值" align="center">
           <template slot-scope="{ row, $index }">
-            <el-input
-              v-if="$index === editIndex"
-              v-model="editRow.csz"
-              placeholder="请输入参数值"
-            />
+            <el-input v-if="$index === editIndex" v-model="editRow.csz" placeholder="请输入参数值" />
             <span v-else>{{ row.csz }}</span>
           </template>
         </el-table-column>
-        <el-table-column
-          label="操作"
-          width="140px"
-          align="center"
-          :resizable="false"
-        >
+        <el-table-column label="操作" width="140px" align="center" :resizable="false">
           <template slot-scope="{ row, $index }">
             <div v-if="$index === editIndex">
-              <el-link
-                @click="onSave(row, $index)"
-                icon="el-icon-check"
-                type="success"
-                :underline="false"
-                >保存
-              </el-link>
-              <el-link
-                @click="onCancel(row, $index)"
-                icon="el-icon-close"
-                type="warning"
-                :underline="false"
-                >取消
-              </el-link>
+              <el-link @click="onSave(row, $index)" icon="el-icon-check" type="success" :underline="false">保存 </el-link>
+              <el-link @click="onCancel(row, $index)" icon="el-icon-close" type="warning" :underline="false">取消 </el-link>
             </div>
             <div v-else>
-              <el-link
-                @click="onEdit(row, $index)"
-                icon="el-icon-edit"
-                type="primary"
-                :underline="false"
-                >修改
-              </el-link>
+              <el-link @click="onEdit(row, $index)" icon="el-icon-edit" type="primary" :underline="false">修改 </el-link>
               <span class="ele-action">
-                <el-popconfirm
-                  title="确定要删除此物料吗？"
-                  @confirm="onRemove(row, $index)"
-                >
-                  <el-link
-                    slot="reference"
-                    icon="el-icon-delete"
-                    type="danger"
-                    :underline="false"
-                    >删除
-                  </el-link>
+                <el-popconfirm title="确定要删除此物料吗？" @confirm="onRemove(row, $index)">
+                  <el-link slot="reference" icon="el-icon-delete" type="danger" :underline="false">删除 </el-link>
                 </el-popconfirm>
               </span>
             </div>
@@ -158,14 +95,7 @@
 </template>
 
 <script>
-  import {
-    listRkZl,
-    removeRkdZls,
-    finishRkdZls,
-    finishRkdZl,
-    removeRkdZl,
-    postService
-  } from '@/api/callserver';
+  import { listRkZl, removeRkdZls, finishRkdZls, finishRkdZl, removeRkdZl, postService } from '@/api/callserver';
 
   export default {
     name: 'TrayIn',
@@ -173,10 +103,7 @@
     data() {
       return {
         // 表格列配置
-        columns: [
-          {
-          }
-        ],
+        columns: [{}],
         // 表格搜索条件
         form: {},
         // 表格选中数据
@@ -358,9 +285,9 @@
       },
       postService() {
         postService(
-             Object.assign( this.form, {
-              datasource:this.datasource
-            })
+          Object.assign(this.form, {
+            datasource: this.datasource
+          })
         )
           .then((message) => {
             this.loading = false;

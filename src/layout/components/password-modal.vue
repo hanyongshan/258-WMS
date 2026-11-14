@@ -1,41 +1,15 @@
 <!-- 修改密码弹窗 -->
 <template>
-  <ele-modal
-    width="420px"
-    title="修改密码"
-    :visible="visible"
-    :append-to-body="true"
-    :close-on-click-modal="true"
-    @update:visible="updateVisible"
-    @closed="onClose"
-  >
-    <el-form
-      ref="form"
-      :model="form"
-      :rules="rules"
-      label-width="82px"
-      @keyup.enter.native="save"
-    >
+  <ele-modal width="420px" title="修改密码" :visible="visible" :append-to-body="true" :close-on-click-modal="true" @update:visible="updateVisible" @closed="onClose">
+    <el-form ref="form" :model="form" :rules="rules" label-width="82px" @keyup.enter.native="save">
       <el-form-item label="旧密码:" prop="oldPassword">
-        <el-input
-          show-password
-          v-model="form.oldPassword"
-          placeholder="请输入旧密码"
-        />
+        <el-input show-password v-model="form.oldPassword" placeholder="请输入旧密码" />
       </el-form-item>
       <el-form-item label="新密码:" prop="password">
-        <el-input
-          show-password
-          v-model="form.password"
-          placeholder="请输入新密码"
-        />
+        <el-input show-password v-model="form.password" placeholder="请输入新密码" />
       </el-form-item>
       <el-form-item label="确认密码:" prop="password2">
-        <el-input
-          show-password
-          v-model="form.password2"
-          placeholder="请再次输入新密码"
-        />
+        <el-input show-password v-model="form.password2" placeholder="请再次输入新密码" />
       </el-form-item>
     </el-form>
     <div slot="footer">

@@ -4,65 +4,18 @@
       <!-- 搜索表单 -->
       <role-search @search="reload" />
       <!-- 数据表格 -->
-      <ele-pro-table
-        ref="table"
-        :columns="columns"
-        :datasource="datasource"
-        :selection.sync="selection"
-        cache-key="systemroleTable"
-      >
+      <ele-pro-table ref="table" :columns="columns" :datasource="datasource" :selection.sync="selection" cache-key="systemroleTable">
         <!-- 表头工具栏 -->
         <template slot="toolbar">
-          <el-button
-            size="small"
-            type="primary"
-            icon="el-icon-plus"
-            class="ele-btn-icon"
-            @click="openEdit()"
-          >
-            添加
-          </el-button>
-          <el-button
-            size="small"
-            type="danger"
-            icon="el-icon-delete"
-            class="ele-btn-icon"
-            @click="removeBatch"
-          >
-            删除
-          </el-button>
+          <el-button size="small" type="primary" icon="el-icon-plus" class="ele-btn-icon" @click="openEdit()"> 添加 </el-button>
+          <el-button size="small" type="danger" icon="el-icon-delete" class="ele-btn-icon" @click="removeBatch"> 删除 </el-button>
         </template>
         <!-- 操作列 -->
         <template slot="action" slot-scope="{ row }">
-          <el-link
-            type="primary"
-            :underline="false"
-            icon="el-icon-edit"
-            @click="openEdit(row)"
-          >
-            修改
-          </el-link>
-          <el-link
-            type="primary"
-            :underline="false"
-            icon="el-icon-finished"
-            @click="openAuth(row)"
-          >
-            分配权限
-          </el-link>
-          <el-popconfirm
-            class="ele-action"
-            title="确定要删除此角色吗？"
-            @confirm="remove(row)"
-          >
-            <el-link
-              type="danger"
-              slot="reference"
-              :underline="false"
-              icon="el-icon-delete"
-            >
-              删除
-            </el-link>
+          <el-link type="primary" :underline="false" icon="el-icon-edit" @click="openEdit(row)"> 修改 </el-link>
+          <el-link type="primary" :underline="false" icon="el-icon-finished" @click="openAuth(row)"> 分配权限 </el-link>
+          <el-popconfirm class="ele-action" title="确定要删除此角色吗？" @confirm="remove(row)">
+            <el-link type="danger" slot="reference" :underline="false" icon="el-icon-delete"> 删除 </el-link>
           </el-popconfirm>
         </template>
       </ele-pro-table>

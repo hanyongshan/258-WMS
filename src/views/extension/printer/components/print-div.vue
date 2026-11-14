@@ -3,9 +3,7 @@
     <div ref="printRef" class="demo-print-group">
       <div class="demo-print-div">
         <div>示例示例示例示例示例</div>
-        <div class="demo-hide-2" style="font-size: 12px; margin-top: 8px">
-          此段内容不打印
-        </div>
+        <div class="demo-hide-2" style="font-size: 12px; margin-top: 8px"> 此段内容不打印 </div>
       </div>
       <div class="demo-print-right ele-bg-white">
         <div>

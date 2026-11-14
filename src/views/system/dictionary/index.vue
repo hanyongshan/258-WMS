@@ -20,38 +20,9 @@
             <!-- 表头工具栏 -->
             <template slot="toolbar">
               <div style="margin: 5px 0">
-                <el-button
-                  size="small"
-                  type="primary"
-                  icon="el-icon-plus"
-                  class="ele-btn-icon"
-                  @click="openEdit()"
-                  v-permission="'system:dict:add'"
-                >
-                  添加
-                </el-button>
-                <el-button
-                  size="small"
-                  type="warning"
-                  icon="el-icon-edit"
-                  class="ele-btn-icon"
-                  :disabled="!current"
-                  @click="openEdit(current)"
-                  v-permission="'system:dict:edit'"
-                >
-                  修改
-                </el-button>
-                <el-button
-                  size="small"
-                  type="danger"
-                  icon="el-icon-delete"
-                  class="ele-btn-icon"
-                  :disabled="!current"
-                  @click="remove"
-                  v-permission="'system:dict:delete'"
-                >
-                  删除
-                </el-button>
+                <el-button size="small" type="primary" icon="el-icon-plus" class="ele-btn-icon" @click="openEdit()" v-permission="'system:dict:add'"> 添加 </el-button>
+                <el-button size="small" type="warning" icon="el-icon-edit" class="ele-btn-icon" :disabled="!current" @click="openEdit(current)" v-permission="'system:dict:edit'"> 修改 </el-button>
+                <el-button size="small" type="danger" icon="el-icon-delete" class="ele-btn-icon" :disabled="!current" @click="remove" v-permission="'system:dict:delete'"> 删除 </el-button>
               </div>
             </template>
           </ele-pro-table>
@@ -62,7 +33,7 @@
             <dict-data :dict-id="current.dictId" />
           </div>
           <div v-else>
-             <dict-data />
+            <dict-data />
           </div>
         </el-col>
       </el-row>

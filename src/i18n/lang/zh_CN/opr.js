@@ -1,4 +1,4 @@
 export default {
-    add:'增加',
-    modify:'修改',
-}
+  add: '增加',
+  modify: '修改'
+};

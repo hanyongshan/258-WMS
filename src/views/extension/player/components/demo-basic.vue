@@ -4,12 +4,8 @@
     <div style="margin-bottom: 10px" class="ele-action-group">
       <el-button size="mini" :disabled="!ready" @click="play">播放</el-button>
       <el-button size="mini" :disabled="!ready" @click="pause">暂停</el-button>
-      <el-button size="mini" :disabled="!ready" @click="replay">
-        重新播放
-      </el-button>
-      <el-button size="mini" :disabled="!ready" @click="changeSrc">
-        切换视频源
-      </el-button>
+      <el-button size="mini" :disabled="!ready" @click="replay"> 重新播放 </el-button>
+      <el-button size="mini" :disabled="!ready" @click="changeSrc"> 切换视频源 </el-button>
     </div>
     <!-- 播放器 -->
     <xgplayer :config="config" @player="onPlayer" />
@@ -33,8 +29,7 @@
           // 视频地址
           url: 'https://s1.pstatp.com/cdn/expire-1-M/byted-player-videos/1.0.0/xgplayer-demo.mp4',
           // 封面
-          poster:
-            'https://imgcache.qq.com/open_proj/proj_qcloud_v2/gateway/solution/general-video/css/img/scene/1.png',
+          poster: 'https://imgcache.qq.com/open_proj/proj_qcloud_v2/gateway/solution/general-video/css/img/scene/1.png',
           // 开启倍速播放
           playbackRate: [0.5, 1, 1.5, 2],
           // 开启画中画
@@ -72,8 +67,7 @@
       },
       /* 切换视频源 */
       changeSrc() {
-        this.player.src =
-          'https://blz-videos.nosdn.127.net/1/OverWatch/AnimatedShots/Overwatch_TheatricalTeaser_WeAreOverwatch_zhCN.mp4';
+        this.player.src = 'https://blz-videos.nosdn.127.net/1/OverWatch/AnimatedShots/Overwatch_TheatricalTeaser_WeAreOverwatch_zhCN.mp4';
         if (this.player.paused) {
           this.player.play();
         }
