@@ -1,54 +1,21 @@
 <template>
-  <div
-    :class="[
-      'login-wrapper',
-      ['', 'login-form-right', 'login-form-left'][direction]
-    ]"
-  >
-    <el-form
-      ref="form"
-      size="large"
-      :model="form"
-      :rules="rules"
-      class="login-form "
-      @keyup.enter.native="submit"
-    >
+  <div :class="['login-wrapper', ['', 'login-form-right', 'login-form-left'][direction]]">
+    <el-form ref="form" size="large" :model="form" :rules="rules" class="login-form" @keyup.enter.native="submit">
       <h4>{{ $t('login.title') }}</h4>
       <el-form-item prop="username">
-        <el-input
-          clearable
-          v-model="form.username"
-          prefix-icon="el-icon-user"
-          :placeholder="$t('login.username')"
-        />
+        <el-input clearable v-model="form.username" prefix-icon="el-icon-user" :placeholder="$t('login.username')" />
       </el-form-item>
       <el-form-item prop="password">
-        <el-input
-          show-password
-          v-model="form.password"
-          prefix-icon="el-icon-lock"
-          :placeholder="$t('login.password')"
-        />
+        <el-input show-password v-model="form.password" prefix-icon="el-icon-lock" :placeholder="$t('login.password')" />
       </el-form-item>
       <el-form-item prop="code" v-if="false">
         <div class="login-input-group">
-          <el-input
-            clearable
-            v-model="form.code"
-            prefix-icon="el-icon-_vercode"
-            :placeholder="$t('login.code')"
-          />
-          <img
-            alt=""
-            v-if="captcha"
-            :src="captcha"
-            class="login-captcha"
-            @click="changeCaptcha"
-          />
+          <el-input clearable v-model="form.code" prefix-icon="el-icon-_vercode" :placeholder="$t('login.code')" />
+          <img alt="" v-if="captcha" :src="captcha" class="login-captcha" @click="changeCaptcha" />
         </div>
       </el-form-item>
       <div class="el-form-item">
-         <!--<el-checkbox v-model="form.remember">
+        <!--<el-checkbox v-model="form.remember">
           {{ $t('login.remember') }}
         </el-checkbox>
         <el-link
@@ -61,13 +28,7 @@
         </el-link> -->
       </div>
       <div class="el-form-item">
-        <el-button
-          size="large"
-          type="primary"
-          class="login-btn"
-          :loading="loading"
-          @click="submit"
-        >
+        <el-button size="large" type="primary" class="login-btn" :loading="loading" @click="submit">
           {{ loading ? $t('login.loading') : $t('login.login') }}
         </el-button>
       </div>
@@ -83,31 +44,20 @@
         ></i>
       </div> -->
     </el-form>
-    <div class="login-copyright">
-      copyright © 2022 苏州穗柯智能科技有限公司
-    </div>
+    <div class="login-copyright"> copyright © 2022 苏州穗柯智能科技有限公司 </div>
     <!-- 多语言切换 -->
     <div style="position: absolute; right: 30px; top: 20px">
       <el-dropdown placement="bottom-end" @command="changeLanguage">
-        <i
-          class="el-icon-_language"
-          style="font-size: 22px; color: #fff; cursor: pointer"
-        ></i>
+        <i class="el-icon-_language" style="font-size: 22px; color: #fff; cursor: pointer"></i>
         <el-dropdown-menu slot="dropdown">
           <el-dropdown-item command="en">
-            <span :class="{ 'ele-text-primary': language === 'en' }">
-              English
-            </span>
+            <span :class="{ 'ele-text-primary': language === 'en' }"> English </span>
           </el-dropdown-item>
           <el-dropdown-item command="zh_CN">
-            <span :class="{ 'ele-text-primary': language === 'zh_CN' }">
-              简体中文
-            </span>
+            <span :class="{ 'ele-text-primary': language === 'zh_CN' }"> 简体中文 </span>
           </el-dropdown-item>
           <el-dropdown-item command="zh_TW">
-            <span :class="{ 'ele-text-primary': language === 'zh_TW' }">
-              繁體中文
-            </span>
+            <span :class="{ 'ele-text-primary': language === 'zh_TW' }"> 繁體中文 </span>
           </el-dropdown-item>
         </el-dropdown-menu>
       </el-dropdown>
