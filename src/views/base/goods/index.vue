@@ -262,12 +262,12 @@
             showOverflowTooltip: true,
             minWidth: 80
           },
-          {
-            prop: 'jzl',
-            label: '件装数',
-            showOverflowTooltip: true,
-            minWidth: 80
-          },
+          // {
+          //   prop: 'jzl',
+          //   label: '件装数',
+          //   showOverflowTooltip: true,
+          //   minWidth: 80
+          // },
           // {
           //   prop: 'tpxl',
           //   label: '每托数',

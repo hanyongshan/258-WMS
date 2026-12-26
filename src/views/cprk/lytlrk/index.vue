@@ -44,7 +44,7 @@
     components: { rkMain, djyxjSelect },
     data() {
       return {
-        djlx: '03', // 生产退料入库
+        djlx: '02', // 生产退料入库
         showEdit: false,
         loading: false,
         cpkcxx_sfzc: '0', //库存是否暂存 0:否  1:是

@@ -143,12 +143,12 @@
             slot: 'zt',
             width: 80
           },
-          // {
-          //   prop: 'slr',
-          //   label: '库管员',
-          //   showOverflowTooltip: true,
-          //   width: 70
-          // },
+          {
+            prop: 'slr',
+            label: '库管员',
+            showOverflowTooltip: true,
+            width: 70
+          },
           {
             prop: 'shr',
             label: '审核人',
@@ -205,40 +205,40 @@
             // sortable: 'custom',
             width: 70
           },
-          // {
-          //   prop: 'rERPck',
-          //   label: 'ERP仓库',
-          //   showOverflowTooltip: true,
-          //   width: 70
-          // },
+          {
+            prop: 'rERPck',
+            label: 'ERP仓库',
+            showOverflowTooltip: true,
+            width: 70
+          },
           {
             prop: 'djbh',
             label: 'ERP单据编号',
             showOverflowTooltip: true,
             width: 170
           },
-          // {
-          //   prop: 'ddbh',
-          //   label: '质检报告号',
-          //   showOverflowTooltip: true,
-          //   width: 120
-          // },
-          // {
-          //   prop: 'scdw',
-          //   label: '供应商编码',
-          //   showOverflowTooltip: true,
-          //   width: 100
-          // },
+          {
+            prop: 'ddbh',
+            label: '质检报告号',
+            showOverflowTooltip: true,
+            width: 120
+          },
+          {
+            prop: 'scdw',
+            label: '供应商编码',
+            showOverflowTooltip: true,
+            width: 100
+          },
           {
             prop: 'cpbh',
-            label: '物料编号',
+            label: '品号',
             showOverflowTooltip: true,
             sortable: 'custom',
             width: 110
           },
           {
             prop: 'cpmc',
-            label: '物料名称',
+            label: '品名',
             showOverflowTooltip: true,
             width: 150
           },
@@ -264,12 +264,12 @@
             width: 160,
             showOverflowTooltip: true
           },
-          // {
-          //   prop: 'pmh',
-          //   label: '序列号',
-          //   width: 160,
-          //   showOverflowTooltip: true
-          // },
+          {
+            prop: 'pmh',
+            label: '序列号',
+            width: 160,
+            showOverflowTooltip: true
+          },
           {
             prop: 'rksl',
             label: '应收数量',
