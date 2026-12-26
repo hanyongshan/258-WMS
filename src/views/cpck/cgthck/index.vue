@@ -115,11 +115,11 @@
             label: 'ERP单据类型',
             showOverflowTooltip: true
           },
-          {
-            prop: 'llr',
-            label: '库管员',
-            showOverflowTooltip: true
-          },
+          // {
+          //   prop: 'llr',
+          //   label: '库管员',
+          //   showOverflowTooltip: true
+          // },
           {
             prop: 'yxdj',
             label: '优先等级',
