@@ -71,13 +71,13 @@
             </el-select>
           </el-form-item>
         </el-col>
-        <!-- <el-col :sm="12">
+        <el-col :sm="12">
           <el-form-item label="序号管理:" prop="flagSfmj">
             <el-select clearable class="ele-block" v-model="form.flagSfmj" placeholder="请选择序号状态">
               <el-option v-for="item in statusList" :key="item.status" :label="item.name" :value="item.status" />
             </el-select>
           </el-form-item>
-        </el-col> -->
+        </el-col>
       </el-row>
       <el-row :gutter="15">
         <!-- <el-col :sm="12">
